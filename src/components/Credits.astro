@@ -4,14 +4,19 @@
 // titles of videos on Re-play's own Vimeo channel: a list of productions
 // filmed, never presented as a client list.
 import data from "../data/clients.json";
+import { demoLogos } from "../lib/demo-logos";
 
-interface Logo { name: string; relation: string; logo: string; approved: boolean; source: string; width?: number; height?: number }
-const logos = (data.logos as Logo[]).filter((l) => l.approved && l.source && l.logo);
+interface Logo { name: string; relation: string; logo: string; approved: boolean; source: string; approvedBy?: string; approvedAt?: string; width?: number; height?: number }
+const approved = (data.logos as Logo[]).filter((l) => l.approved && l.source && l.logo);
+// Local design preview only: `npm run dev:logos`. Never true in a build.
+const demo = import.meta.env.DEV && process.env.DEMO_LOGOS === "1";
+const logos = demo ? demoLogos : approved;
 const { label, names } = data.productions;
 ---
 <section class="credits" aria-labelledby="credits-title">
   <div class="wrap credits__inner">
     <h2 id="credits-title" class="credits__title">{label}</h2>
+    {demo && <p class="credits__demo" role="note">תצוגת הדגמה מקומית. לוגואים ניטרליים להמחשה בלבד, לא לקוחות אמיתיים</p>}
     {logos.length > 0 && (
       <ul class="credits__logos" role="list">
         {logos.map((l) => (
@@ -53,6 +58,7 @@ const { label, names } = data.productions;
   .credits__logos { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5) var(--s-7); }
   .credits__logos img { height: 32px; width: auto; max-width: 140px; object-fit: contain; }
   .credits__logos + .credits__clip { grid-column: 2; }
+  .credits__demo { grid-column: 1 / -1; border: 1px dashed var(--signal); padding: var(--s-2) var(--s-3); font-size: var(--fs-label); color: var(--signal-ink); }
   @media (max-width: 720px) {
     .credits__inner { grid-template-columns: 1fr; gap: var(--s-3); }
     .credits__logos, .credits__logos + .credits__clip { grid-column: auto; }

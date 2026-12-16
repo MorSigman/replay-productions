@@ -9,6 +9,7 @@ import "../styles/global.css";
 import karantinaHe from "@fontsource/karantina/files/karantina-hebrew-700-normal.woff2?url";
 import plexHe from "@fontsource/ibm-plex-sans-hebrew/files/ibm-plex-sans-hebrew-hebrew-400-normal.woff2?url";
 import site from "../data/site.json";
+import { indexable } from "../lib/indexing";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
@@ -31,7 +32,7 @@ const ogAbs = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {(noindex || !indexable) && <meta name="robots" content={indexable ? "noindex, follow" : "noindex, nofollow"} />}
     <meta name="theme-color" content="#0c0910" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64" />

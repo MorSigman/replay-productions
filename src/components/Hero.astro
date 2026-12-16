@@ -1,28 +1,19 @@
 ---
-import { items, multiview, img, srcset, formatDuration } from "../lib/work";
+import { multiview, img, srcset, formatDuration } from "../lib/work";
 const pgm = multiview[0];
-const years = items.map((i) => i.year);
-const span = `${Math.min(...years)}–${Math.max(...years)}`;
+const pvw = multiview[1];
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <h1 id="hero-title" class="hero__title">
-        <span class="hero__kicker">צילום והפקת וידאו לכנסים, אירועים ומופעים</span>
-        <span class="hero__line">האירוע נגמר<span class="visually-hidden">,</span></span>
-        <span class="hero__line">הריפליי נשאר</span>
-      </h1>
+      <h1 id="hero-title" class="hero__title">וידאו ושידור חי לכנסים, אירועים ומופעים</h1>
       <p class="lead hero__lead">
-        ריפליי מצלמת כנסים, ועידות, אירועי חברות ומופעים בכמה מצלמות במקביל, משדרת אותם בשידור חי ועורכת מהם סרטונים שממשיכים לעבוד גם אחרי שהאולם מתרוקן.
+        ריפליי מצלמת כנסים, ועידות, אירועי חברות ומופעים בכמה מצלמות במקביל. לפי הצורך משדרים את האירוע בזמן אמת ומזינים את מסכי האולם, ואחריו עורכים סרטון סיכום והרצאות מלאות.
       </p>
       <div class="hero__actions">
         <a class="btn btn--signal" href="#contact" data-track="cta_click" data-track-label="hero">שליחת פרטי הפקה</a>
         <a class="btn btn--ghost" href="#work">לעבודות</a>
       </div>
-      <p class="hero__proof">
-        <span class="tally" aria-hidden="true"></span>
-        <span><span class="num">{items.length}</span> הפקות בתיק העבודות, <bdi class="num">{span}</bdi></span>
-      </p>
     </div>
 
     <div class="mv" data-multiview aria-label="מסך מולטי־וויו: עבודות נבחרות" role="region">
@@ -47,7 +38,7 @@ const span = `${Math.min(...years)}–${Math.max(...years)}`;
           <span class="mv__umd-meta num" data-pgm-meta>{formatDuration(pgm.duration)}</span>
         </figcaption>
         <div class="mv__controls">
-          <button class="mv__btn" type="button" data-pgm-pause hidden aria-pressed="false">
+          <button class="mv__btn" type="button" data-pgm-pause hidden>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
             <span data-pause-label>עצירת הווידאו ברקע</span>
           </button>
@@ -75,13 +66,16 @@ const span = `${Math.min(...years)}–${Math.max(...years)}`;
             >
               <img src={img(s.id, 480)} width="480" height="270" alt="" loading={i < 3 ? "eager" : "lazy"} decoding="async" />
               <span class="mv__umd">
-                <span class="visually-hidden">העברה לחלון הראשי: </span><bdi>{s.short}</bdi>
+                <span class="visually-hidden">העברה לחלון הראשי: </span><bdi lang={/^[\x20-\x7E]+$/.test(s.short) ? "en" : undefined}>{s.short}</bdi>
               </span>
             </button>
           </li>
         ))}
-        <li class="mv__cell mv__cell--info" aria-hidden="true">
-          <span>בחרו מקור<br />כדי לחתוך אליו</span>
+        <li class="mv__cell mv__cell--pvw" aria-hidden="true">
+          <span class="mv__pvw">
+            <img data-pvw-img src={img(pvw.id, 480)} width="480" height="270" alt="" loading="lazy" decoding="async" />
+            <span class="mv__umd mv__umd--pvw"><span class="mv__umd-tag">PVW</span><bdi data-pvw-title>{pvw.short}</bdi></span>
+          </span>
         </li>
       </ul>
     </div>
@@ -92,25 +86,14 @@ const span = `${Math.min(...years)}–${Math.max(...years)}`;
   .hero { padding-block: clamp(2rem, 1rem + 3vw, 4.5rem) clamp(3.5rem, 2rem + 5vw, 7rem); border-block-end: 1px solid var(--line); }
   .hero__grid {
     display: grid; gap: clamp(2rem, 1rem + 3vw, 4rem);
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
     align-items: center;
   }
   .hero__title { font-size: var(--fs-display); margin-block-end: var(--s-5); }
-  .hero__line { display: block; white-space: nowrap; }
-  .hero__line + .hero__line { color: var(--signal); }
-  /* the SEO line sits inside the h1 but reads as a slate label above it */
-  .hero__kicker {
-    display: block; margin-block-end: var(--s-4);
-    font-family: var(--font-body); font-size: clamp(0.9rem, 0.85rem + 0.25vw, 1.05rem); font-weight: 600;
-    line-height: 1.4; letter-spacing: 0.02em; color: var(--ink-2); white-space: normal;
-  }
+
   .hero__lead { margin-block-end: var(--s-6); }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
-  .hero__proof {
-    display: flex; align-items: center; gap: var(--s-3); margin-block-start: var(--s-6);
-    padding-block-start: var(--s-4); border-block-start: 1px solid var(--line);
-    font-size: var(--fs-small); color: var(--ink-3); max-width: 30rem;
-  }
+
 
   /* ---------- multiview ---------- */
   .mv {
@@ -153,7 +136,7 @@ const span = `${Math.min(...years)}–${Math.max(...years)}`;
     font-size: 0.92rem; padding: 0.55rem 0.8rem; gap: var(--s-3);
     background: linear-gradient(to top, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.55));
   }
-  .mv__umd-tag { font-weight: 700; letter-spacing: 0.04em; color: var(--signal); }
+  .mv__umd-tag { font-weight: 700; letter-spacing: 0.04em; color: var(--signal); background: #000; padding: 0 0.3em; }
   .mv__umd-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mv__umd-meta { opacity: 0.8; }
 
@@ -179,7 +162,7 @@ const span = `${Math.min(...years)}–${Math.max(...years)}`;
   .mv__cell--1 { grid-row: 1; }
   .mv__cell--2 { grid-row: 2; }
   .mv__cell--3 { grid-row: 3; }
-  .mv__cell--4, .mv__cell--5, .mv__cell--6, .mv__cell--info { grid-row: 4; }
+  .mv__cell--4, .mv__cell--5, .mv__cell--6, .mv__cell--pvw { grid-row: 4; }
 
   .mv__source {
     position: relative; display: block; width: 100%; padding: 0; border: 0;
@@ -190,30 +173,38 @@ const span = `${Math.min(...years)}–${Math.max(...years)}`;
   .mv__source[aria-pressed="true"] { outline: 3px solid var(--signal); outline-offset: -3px; }
   .mv__source[aria-pressed="true"] .mv__umd { background: var(--signal); color: var(--on-signal); }
   .mv__source[aria-pressed="true"] img { opacity: 1; }
-  .mv__source:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  .mv__source:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 2px #000; z-index: 1; }
   @media (hover: hover) { .mv__source:hover img { opacity: 1; transform: scale(1.04); } }
 
-  .mv__cell--info {
-    display: grid; place-items: center; text-align: center;
-    color: var(--ink-3); font-size: var(--fs-tiny); line-height: 1.4;
-    border: 1px dashed var(--line-2); border-radius: 3px; aspect-ratio: 16 / 9;
+  /* PVW: the preview monitor. Shows the source under the pointer or focus,
+     before the cut. Violet is its colour, as orange is PGM's. */
+  .mv__pvw {
+    position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 3px;
+    background: #000; outline: 2px solid var(--violet); outline-offset: -2px;
   }
+  .mv__pvw img { width: 100%; height: 100%; object-fit: cover; }
+  .mv__umd--pvw { position: absolute; inset-inline: 0; bottom: 0; white-space: nowrap; overflow: hidden; }
+  .mv__umd--pvw .mv__umd-tag { color: #c9a8ff; }
+  @media (hover: hover) { .mv__source[aria-pressed="false"]:hover { outline: 2px solid var(--violet); outline-offset: -2px; } }
 
   @media (max-width: 1100px) {
     .hero__grid { grid-template-columns: 1fr; }
     .hero__copy { max-width: 46rem; }
   }
+  /* phones keep the source order (headline, text, actions, reel) so focus order matches what is seen */
+  @media (max-width: 640px) { .hero__grid { gap: var(--s-6); } }
   @media (max-width: 640px) {
     .mv { grid-template-columns: repeat(3, minmax(0, 1fr)); --gap: 4px; }
     .mv { grid-template-rows: auto; }
     .mv__pgm { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 16 / 9; }
     .mv__cell--1, .mv__cell--2, .mv__cell--3 { grid-column: auto; grid-row: 2; }
     .mv__cell--4, .mv__cell--5, .mv__cell--6 { grid-row: 3; }
-    .mv__cell--info { display: none; }
+    .mv__cell--pvw { display: none; }
     .mv__umd--pgm { font-size: 0.8rem; }
     .mv__controls { top: 0.5rem; inset-inline-end: 0.5rem; }
     .mv__btn span { font-size: 0.8rem; }
-    .mv__source .mv__umd { font-size: 0.66rem; padding: 0.2rem 0.3rem; }
+    /* tile names are too small to read at this size: keep them for screen readers only */
+    .mv__source .mv__umd { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
   }
 </style>
 
@@ -296,9 +287,18 @@ const span = `${Math.min(...years)}–${Math.max(...years)}`;
 
     sources.forEach((s) => s.addEventListener("click", () => cut(s)));
 
+    // PVW follows the pointer / keyboard focus, like a director previewing the next shot
+    const pvwImg = root.querySelector<HTMLImageElement>("[data-pvw-img]");
+    const pvwTitle = root.querySelector<HTMLElement>("[data-pvw-title]");
+    const preview = (btn: HTMLButtonElement) => {
+      if (!pvwImg || !pvwTitle || btn.getAttribute("aria-pressed") === "true") return;
+      pvwImg.src = btn.querySelector("img")!.currentSrc || btn.querySelector("img")!.src;
+      pvwTitle.textContent = btn.querySelector("bdi")?.textContent ?? "";
+    };
+    sources.forEach((s) => { s.addEventListener("pointerenter", () => preview(s)); s.addEventListener("focus", () => preview(s)); });
+
     pause.addEventListener("click", () => {
       paused = !paused;
-      pause.setAttribute("aria-pressed", String(paused));
       pauseLabel.textContent = paused ? "הפעלת הווידאו ברקע" : "עצירת הווידאו ברקע";
       if (paused) post("pause");
       else if (frame) post("play");

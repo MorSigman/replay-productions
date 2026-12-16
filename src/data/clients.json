@@ -1,5 +1,14 @@
 {
-  "$comment": "רצועת ההפקות והלקוחות. לוגו מוצג באתר רק אם approved=true, יש לו source (אישור בכתב / מקור רשמי לקשר) והקובץ קיים ב-public/media/clients. relation: client (לקוח ישיר) | production (הפקה שצולמה) | partner (חברת הפקה ששיתפה פעולה). ראו docs/research/clients-and-productions.md ו-docs/legal/logo-permissions.md.",
+  "$comment": "רצועת הלקוחות וההפקות. להוספת לוגו: שמים את הקובץ הרשמי (גרסה לרקע כהה) ב-public/media/clients/ ומוסיפים רשומה ל-logos לפי $template. לוגו מוצג באתר רק כש-approved=true ויש source, approvedBy, approvedAt וקובץ קיים. הבנייה נעצרת אם רשומה מאושרת חסרה אחד מהם (scripts/check-clients.mjs). להסרה: מוחקים את הרשומה או מסמנים approved=false. תצוגת הדגמה מקומית עם לוגואים ניטרליים: npm run dev:logos. ראו docs/legal/logo-permissions.md.",
+  "$template": {
+    "name": "שם החברה כפי שיופיע ב-alt",
+    "relation": "client | production | partner",
+    "logo": "/media/clients/company.svg",
+    "approved": false,
+    "source": "קישור או תיאור של האישור בכתב",
+    "approvedBy": "מי אישר (שם ותפקיד)",
+    "approvedAt": "YYYY-MM-DD"
+  },
   "logos": [],
   "productions": {
     "$comment": "שמות מתוך כותרות סרטונים שריפליי פרסמה בערוץ ה-Vimeo שלה. זו רשימת הפקות שצולמו, לא רשימת לקוחות. רפאל והתעשייה האווירית הוסרו מהרצועה עד אישור בעל העסק.",

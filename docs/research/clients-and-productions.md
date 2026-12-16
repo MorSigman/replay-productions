@@ -84,3 +84,56 @@ No organization has a high-certainty relationship, so no logos qualify. Orgs wit
 5. Testimonials or written client approval to name logos; any awards (none found).
 6. Public social pages (Facebook, Instagram, LinkedIn, YouTube) were not reachable; please provide links.
 7. Whether to keep the journalist.net profile linked at all.
+
+---
+
+## סבב 2 (2026-12-16)
+
+תוצאת הסבב: עדיין 0 קשרי לקוח מאומתים. נמצאו רק אישורים נוספים שהסרטונים הם בערוץ ה-Vimeo של ריפליי, ושמארגן האירוע של Priority Summit הוא Priority עצמה.
+
+### שיטה
+
+כלים: WebSearch ו-WebFetch בלבד (ללא דפדפן). כ-12 חיפושים ו-6 בקשות fetch. כל ממצא מבוסס על כתובת שנפתחה או על תוצאת חיפוש שנראתה בפועל.
+
+שאילתות (עברית ואנגלית):
+- "Re-play Productions" Hermon Azripar
+- "ריפליי הפקות" צילום כנס
+- "Replay Productions" Israel conference filming multi-camera live broadcast Tel Aviv
+- הרמון אזריפר צלם הפקות
+- "רי-פליי" הפקות צילום שידור חי כנס
+- "Re-play" productions youtube "filmed by" MUNI-EXPO
+- ועידת המפרץ 2026 הפקה צילום שידור חי מארגן
+- ועידת הצפון 2025 הפקה חברת הפקות כנס
+- MUNI-EXPO 2025 מרכז השלטון המקומי כנס הפקה
+- "Hermon Azripar" OR "Hermon Azriper" OR "Hermon Azaripar" linkedin OR facebook OR youtube
+- כנס ה-1000 מיזם הפקה 2025 אירוע
+- "Re-Play" vimeo "Hermon" Production Manager
+- Priority Summit 2026 Israel conference organizer
+- בית החולים מאיר 70 שנה סרט מותג אירוע חגיגי
+
+Fetch: Vimeo oEmbed ל-1242736736, 1191876490, 1221150721, 1253259408; en.masham.org.il/news/17/.
+
+### ממצאים
+
+| שם | סוג קשר | מקור/קישור | מה בדיוק נמצא | רמת ודאות |
+|---|---|---|---|---|
+| Priority Summit | הפקה שצולמה (המארגן הוא Priority; המזמין של הסרטון לא ידוע) | https://vimeo.com/api/oembed.json?url=https://vimeo.com/1242736736 ; https://www.ynetnews.com/business/article/r1rwb4inml (תוצאת חיפוש) | הסרטון "Priority Summit", 1:49, הועלה 2026-11-03 בערוץ "Hermon azriper - Re-Play". העיתונות מציגה את Priority כמארגנת הכנס ב-Expo Tel Aviv. לא נמצא קרדיט לחברת הפקה חיצונית. התיאור בסרטון ריק | סביר (הסרטון בערוץ ריפליי); לקוח: לא מאומת |
+| Intuit WiDS Tel Aviv 2026 | הפקה שצולמה | https://vimeo.com/api/oembed.json?url=https://vimeo.com/1191876490 | "Intuit - Wids-TLV _ 2026", 2:02, הועלה 2026-05-13. תיאור ריק | סביר; לקוח: לא מאומת |
+| בית החולים מאיר | הפקה שצולמה | https://vimeo.com/api/oembed.json?url=https://vimeo.com/1221150721 | "ביח מאיר 70", 1:25, הועלה 2026-08-25. החיפוש לא מצא כל אזכור חיצוני לחגיגת 70 של בית החולים | סביר; לקוח: לא מאומת |
+| ועידת המפרץ 2026 | הפקה שצולמה | https://vimeo.com/api/oembed.json?url=https://vimeo.com/1253259408 | "ועידת המפרץ 2026", 2:12, הועלה 2026-12-07. החיפוש החזיר רק אירועים בעולם הערבי (מפרץ פרסי), לא את הכנס הישראלי | סביר; לקוח: לא מאומת |
+| MUNI-EXPO 2025 | הפקה שצולמה | https://www.namrb.org/en/topical-information/exhibition-municipal-expo-2025-a-meeting-between-municipalities-and-businesses-18255 (תוצאת חיפוש); https://en.masham.org.il/news/17/ (נפתח, דף שגיאה) | האירוע קיים, המארגן הוא מרכז השלטון המקומי (לפי תקציר חיפוש). אין קרדיט ליוצר סרטון | האירוע: סביר; קשר לריפליי: לא מאומת |
+| journalist.net / paydesk.co | פלטפורמת רישום (לא לקוח) | https://journalist.net/hermon.azripar ; https://paydesk.co/journalist/hermon.azripar | אותם נתונים כמו בסבב 1: תל אביב-יפו, אולפן נייד עד 8 מצלמות שידור ומצלמות רובוטיות, צוות תאורה/סאונד/במאי/עורכים/מפיקים. תיאור עצמי | סביר (תיאור עצמי) |
+
+### תוצאות שליליות (חיפשנו ולא מצאנו)
+
+- אתר רשמי, דף פייסבוק, אינסטגרם, לינקדאין או ערוץ יוטיוב של ריפליי: לא נמצאו. חיפוש בכל איותי שם הבעלים (Azripar, Azriper, Azaripar, הרמון אזריפר) החזיר רק journalist.net ו-paydesk.co ואנשים לא קשורים.
+- קרדיטים "צילום: ריפליי" או "Video by Replay" בכל אחת מהאירועים: לא נמצאו.
+- ועידת הצפון 2025: נמצאו כנסים בשמות דומים (גלובס "חוזרים לצפון", ישראל היום "מחזקים את הצפון") אך אין ראיה שזה האירוע שבסרטון. לא ידוע מי הפיק.
+- כנס ה-1000, Skillz 2022, תגלית, עדן גולן, אשטרום 60, רפאל, התעשייה האווירית, ZIM, BDO, Peugeot, SodaStream: לא נבדקו מחדש ברשת בסבב זה מעבר לסבב 1; לא נמצא קרדיט.
+- מכרזים, פרוטוקולים עירוניים, "מרכבה", רשם החברות, b144, duns100: לא נמצאו דרך מנוע החיפוש; נדרש חיפוש ידני באתרים עצמם. לא ניחשנו מספרי עוסק.
+- חברות הפקה ששכרו את ריפליי כקבלן משנה: לא נמצאה אף אחת.
+- כל תיאורי הסרטונים ב-Vimeo שנבדקו ריקים, כך שאין בהם קרדיט.
+
+### מסקנה לאתר
+
+אין עדיין שם שמותר להציג כלקוח. אפשר להמשיך להציג "הפקות שצילמנו לאחרונה" כשמות אירועים בלבד. טבלת אישורים לבעל העסק: docs/owner-approvals-clients.md.

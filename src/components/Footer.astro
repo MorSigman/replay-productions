@@ -7,7 +7,7 @@ const c = site.contact;
   <div class="wrap footer__top">
     <div class="footer__brand">
       <div class="footer__logo"><img src="/brand/replay-logo-on-dark-420.webp" srcset="/brand/replay-logo-on-dark-420.webp 420w, /brand/replay-logo-on-dark-840.webp 840w" sizes="180px" width="802" height="312" alt={site.name} loading="lazy" decoding="async" /></div>
-      <p>{site.nameEn}. בית הפקות וידאו לכנסים, אירועים, מופעים ושידורים חיים.</p>
+      <p>האירוע נגמר, הריפליי נשאר. בית הפקות וידאו לכנסים, אירועים, מופעים ושידורים חיים.</p>
     </div>
     <nav class="footer__nav" aria-label="ניווט בתחתית העמוד">
       <ul role="list">
@@ -25,7 +25,7 @@ const c = site.contact;
     </nav>
   </div>
   <div class="wrap footer__bottom">
-    <p>© <span class="num">{year}</span> {site.name}{site.legal.companyId && <> · ח.פ. <span class="num">{site.legal.companyId}</span></>}</p>
+    <p>© <span class="num">{year}</span> {site.name}{site.legal.businessId && <> · {site.legal.businessIdLabel} <span class="num">{site.legal.businessId}</span></>}</p>
     <ul role="list" class="footer__legal">
       <li><a href="/accessibility">הצהרת נגישות</a></li>
       <li><a href="/privacy">מדיניות פרטיות</a></li>

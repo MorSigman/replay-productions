@@ -1,0 +1,7 @@
+---
+// Marks a fact only the business owner can supply. Visible on purpose:
+// the site must not go public while any of these remain (see docs/pre-launch-checklist.md).
+interface Props { what: string }
+const { what } = Astro.props;
+---
+<span class="todo" data-todo>להשלמה לפני פרסום: {what}</span>

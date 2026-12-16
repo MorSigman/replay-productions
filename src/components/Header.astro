@@ -37,7 +37,7 @@ const links = [
   }
   .site-header.is-scrolled { border-color: var(--line); box-shadow: 0 10px 30px -20px rgb(0 0 0 / 0.9); }
   .site-header__bar {
-    height: var(--header-h);
+    min-height: var(--header-h);
     display: flex; align-items: center; justify-content: space-between; gap: var(--s-5);
   }
   .brand { display: block; flex: none; }
@@ -45,13 +45,16 @@ const links = [
 
   .nav__list { display: flex; align-items: center; gap: clamp(0.75rem, 0.2rem + 1.2vw, 1.75rem); margin: 0; }
   .nav__list a:not(.btn) {
-    text-decoration: none; font-weight: 500; font-size: 0.98rem; padding-block: var(--s-2); color: var(--ink-2);
+    white-space: nowrap; text-decoration: none; font-weight: 500; font-size: 0.98rem; padding-block: var(--s-2); color: var(--ink-2);
     transition: color var(--t-fast) ease, background-size var(--t-med) var(--ease-out);
     background: linear-gradient(var(--signal), var(--signal)) no-repeat right bottom / 0 2px;
   }
   @media (hover: hover) { .nav__list a:not(.btn):hover { background-size: 100% 2px; color: var(--ink); } }
   .nav__cta { margin-inline-start: var(--s-3); }
   .nav__cta .btn { min-height: 44px; padding-inline: var(--s-5); }
+  /* desktop: one orange action per screen (the hero's); the header repeats it quietly */
+  @media (min-width: 961px) { .nav__cta .btn { background: transparent; color: var(--ink); border-color: var(--line-2); } }
+  @media (min-width: 961px) and (hover: hover) { .nav__cta .btn:hover { border-color: var(--signal); color: var(--ink); background: transparent; } }
   .nav__toggle { display: none; }
 
   @media (max-width: 960px) {
@@ -93,6 +96,10 @@ const links = [
   };
   toggle?.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
   menu?.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) setOpen(false); });
+  // keyboard: tabbing out of the open menu closes it, so it never covers the focused element
+  menu?.parentElement?.addEventListener("focusout", (e) => {
+    if (toggle?.getAttribute("aria-expanded") === "true" && !menu.parentElement!.contains(e.relatedTarget as Node)) setOpen(false);
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") { setOpen(false); toggle.focus(); }
   });

@@ -1,7 +1,10 @@
 ---
 import site from "../data/site.json";
+import Todo from "./Todo.astro";
 const c = site.contact;
+const pv = site.providers;
 const endpoint = site.form.endpoint;
+const rightsEmail = site.legal.privacyEmail || c.email;
 const types = ["כנס או ועידה", "אירוע חברה או ארגון", "תערוכה", "מופע או הופעה", "סרט תדמית או תוכן שיווקי", "קליפ", "שידור חי בלבד", "אחר"];
 const sizes = ["עד 100 משתתפים", "100–300", "300–1,000", "מעל 1,000", "עדיין לא ידוע"];
 const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת שידור או אולפן נייד", "הזנה למסכי האולם", "סרטון סיכום ועריכה", "גרסאות לרשתות", "בימוי והפקה"];
@@ -10,7 +13,7 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
   <div class="wrap contact__grid">
     <div class="contact__aside">
       <h2 id="contact-title">ספרו לנו על ההפקה</h2>
-      <p class="lead">כמה פרטים על האירוע מספיקים כדי לחזור אליכם עם שאלות נכונות ועם הצעת מחיר מפורטת.</p>
+      <p class="lead">ספרו לנו בקצרה על האירוע, ונחזור אליכם עם כמה שאלות ועם הצעת מחיר.</p>
       <div class="aside__block">
         <h3>מה כדאי לכתוב</h3>
         <ul role="list" class="aside__list">
@@ -20,6 +23,12 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
           <li>מה רוצים לקבל בסוף: סיכום, הרצאות, גרסאות לרשתות</li>
         </ul>
       </div>
+      {!(c.phone || c.email || c.whatsapp) && (
+        <div class="aside__block">
+          <h3>או ישירות</h3>
+          <p><Todo what="טלפון, וואטסאפ ואימייל" /></p>
+        </div>
+      )}
       {(c.phone || c.email || c.whatsapp) && (
         <div class="aside__block">
           <h3>או ישירות</h3>
@@ -37,7 +46,7 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
 
     <div class="form-card">
       <form class="form" novalidate data-lead-form data-endpoint={endpoint} aria-describedby="form-req">
-        <div class="form__summary" role="alert" tabindex="-1" data-error-summary hidden>
+        <div class="form__summary" tabindex="-1" data-error-summary hidden>
           <h3>צריך לתקן כמה שדות:</h3>
           <ul role="list" data-error-list></ul>
         </div>
@@ -58,12 +67,12 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
         <div class="form__row">
           <div class="field">
             <label for="f-phone">טלפון</label>
-            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" aria-describedby="f-phone-err" />
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" aria-describedby="f-phone-err form-req" />
             <p class="field__err" id="f-phone-err" data-err-for="phone"></p>
           </div>
           <div class="field">
             <label for="f-email">אימייל</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" dir="ltr" aria-describedby="f-email-err" />
+            <input id="f-email" name="email" type="email" autocomplete="email" dir="ltr" aria-describedby="f-email-err form-req" />
             <p class="field__err" id="f-email-err" data-err-for="email"></p>
           </div>
         </div>
@@ -118,7 +127,7 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
 
         <label class="consent">
           <input type="checkbox" name="marketing" value="yes" />
-          <span>אשמח לקבל מדי פעם עדכונים מריפליי במייל. אפשר להסיר בכל עת.</span>
+          <span>אשמח לקבל מדי פעם עדכונים ודברי פרסומת מ{site.name} בדואר אלקטרוני לכתובת שמילאתי. זה לא חובה, ואפשר להסיר בכל עת.</span>
         </label>
 
         <div class="form__actions">
@@ -131,7 +140,7 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
         <p class="form__status" role="status" data-status></p>
 
         <p class="form__legal">
-          אין חובה חוקית למסור את הפרטים, ומסירתם תלויה ברצונכם. הפרטים ישמשו למענה לפנייה ולמתן השירות, ויישמרו אצל ריפליי הפקות צילום ואצל ספקי השירות שלה. פרטים נוספים ב<a href="/privacy">מדיניות הפרטיות</a>.
+          הפרטים נמסרים ל{site.name} ({site.owner}) כדי לחזור אליכם בעניין הפנייה ולהכין הצעת מחיר. יחד איתם נשלחים הדף שממנו פניתם ותגי הקמפיין או האתר שהפנה אליכם, אם היו, כדי שנדע איזה ערוץ פרסום הביא את הפנייה. אין חובה חוקית למסור את הפרטים, אבל בלי שם ודרך ליצירת קשר לא נוכל לחזור אליכם. הפרטים יישמרו אצלנו ואצל {pv.form ? <>{pv.form}{pv.formCountry && <> ({pv.formCountry})</>}</> : "ספק שירות הטפסים שלנו"}, שמעביר אלינו את הפניות. אפשר לבקש לעיין בהם, לתקן או למחוק אותם בפנייה ל{rightsEmail ? <a href={`mailto:${rightsEmail}`} dir="ltr">{rightsEmail}</a> : <Todo what="אימייל לפניות פרטיות" />}. כל הפרטים ב<a href="/privacy">מדיניות הפרטיות</a>.
         </p>
       </form>
 
@@ -245,6 +254,7 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
       }],
       ["email", (f) => {
         const e = String(f.get("email") ?? "").trim();
+        if (!e && f.get("marketing")) return "כדי לקבל דיוור במייל צריך למלא אימייל.";
         return e && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) ? "כתובת האימייל לא תקינה. לדוגמה: name@company.co.il." : "";
       }],
       ["type", (f) => (!f.get("type") ? "נא לבחור את סוג ההפקה." : "")],
@@ -307,7 +317,9 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
         return [k, all.length > 1 || k === "needs" ? all : all[0]];
       }));
       const attribution = getAttribution();
-      const body = { ...payload, source: location.origin + location.pathname, ...(Object.keys(attribution).length && { attribution }) };
+      // Marketing consent record (s.30A): when, and which wording was shown. The form provider's own timestamp is the primary record.
+      const consent = data.get("marketing") && { consentAt: new Date().toISOString(), consentTextVersion: "2026-12-16" };
+      const body = { ...payload, ...consent, source: location.origin + location.pathname, ...(Object.keys(attribution).length && { attribution }) };
 
       setBusy(true);
       try {

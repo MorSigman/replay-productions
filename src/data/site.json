@@ -14,12 +14,31 @@
     "city": ""
   },
   "legal": {
-    "companyId": "",
-    "accessibilityCoordinator": "",
-    "accessibilityEmail": ""
+    "$comment": "businessIdLabel: 'עוסק מורשה' / 'עוסק פטור' / 'ח.פ.' לפי סוג העסק. ריק = לא מוצג.",
+    "businessIdLabel": "עוסק מורשה",
+    "businessId": "",
+    "accessibilityContactName": "",
+    "accessibilityEmail": "",
+    "accessibilityPhone": "",
+    "privacyEmail": "",
+    "mailingAddress": "",
+    "lastAccessibilityReview": "16.12.2026"
   },
   "form": {
     "$comment": "כתובת POST שמקבלת JSON (למשל Formspree, Web3Forms או API של העסק). ריק = הטופס מציג שהוא עדיין לא מחובר.",
     "endpoint": ""
+  },
+  "providers": {
+    "$comment": "ספקים שמעבדים מידע של מבקרים. נדרש לסעיף 11 ולמדיניות הפרטיות. ריק = יוצג כ'להשלמה'.",
+    "hosting": "",
+    "hostingCountry": "",
+    "form": "",
+    "formCountry": "",
+    "email": "",
+    "emailCountry": ""
+  },
+  "retention": {
+    "$comment": "כמה חודשים נשמרות פניות שלא הובילו להתקשרות. ריק = להשלמה.",
+    "leadsMonths": ""
   }
 }

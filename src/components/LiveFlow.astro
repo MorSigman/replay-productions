@@ -12,9 +12,9 @@ const outputs = [
 <section id="live" class="live section" aria-labelledby="live-title">
   <div class="wrap">
     <header class="live__head">
-      <h2 id="live-title">שידור חי, מאחורי המסך</h2>
+      <h2 id="live-title">איך בנוי שידור חי</h2>
       <p class="lead">
-        בשידור חי אין טייק שני. כל המקורות נכנסים למערכת ניתוב אחת, ובימוי בזמן אמת קובע מה עולה למסך בכל רגע. המערכת יכולה לעבוד מתוך ניידת השידור או מאולפן נייד שמוקם באולם.
+        כל המצלמות והמקורות נכנסים למערכת ניתוב אחת, והבמאי מחליט בזמן אמת מה עולה למסך. המערכת עובדת מתוך ניידת השידור או מאולפן נייד שמוקם באולם.
       </p>
     </header>
 
@@ -31,9 +31,8 @@ const outputs = [
 
       <div class="flow__core">
         <div class="core">
-          <span class="core__tally"><span class="tally" aria-hidden="true"></span>בשידור</span>
           <h3 class="core__t">ניתוב ובימוי</h3>
-          <p class="core__d">מיקסר וידאו ומערכת ניתוב: הבמאי חותך בין המקורות, מוסיף גרפיקה ושולט בכל יציאה בנפרד.</p>
+          <p class="core__d">בעמדה הזאת הבמאי חותך בין המקורות, מוסיף גרפיקה ושולט בכל יציאה בנפרד.</p>
         </div>
       </div>
 
@@ -104,12 +103,6 @@ const outputs = [
     padding: var(--s-6); box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.9);
     outline: 3px solid var(--signal); outline-offset: 4px;
   }
-  .core__tally {
-    display: inline-flex; align-items: center; gap: var(--s-2);
-    font-size: var(--fs-tiny); font-weight: 600; color: var(--signal); margin-block-end: var(--s-3);
-  }
-  .core__tally .tally { animation: blink 1.6s steps(2, jump-none) 3; /* stops within 5s (WCAG 2.2.2) */ }
-  @keyframes blink { 50% { opacity: 0.35; } }
   .core__t { font-family: var(--font-display); font-size: clamp(2.2rem, 1.6rem + 1.6vw, 3.2rem); line-height: 0.95; margin-block-end: var(--s-3); }
   .core__d { color: var(--ink-2); font-size: 0.98rem; }
 
@@ -126,6 +119,8 @@ const outputs = [
     .flow__core::before { margin-block-end: var(--s-3); }
     .flow__core::after { margin-block-start: var(--s-3); }
     .flow__post { padding-block-start: 0; }
+    /* phones: one continuous signal wire instead of a stack of boxes */
+    .node { background: none; border: 0; border-inline-start: 2px solid var(--wire); border-radius: 0; padding: var(--s-1) var(--s-4); }
     .flow__post::before { display: none; }
   }
 </style>
