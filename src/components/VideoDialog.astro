@@ -1,0 +1,81 @@
+---
+// One shared player for the whole page. Any element with [data-video-open]
+// and data-id / data-title / data-vertical opens it. The Vimeo iframe is only
+// created on open and destroyed on close, so nothing loads until asked.
+---
+<dialog class="vd" aria-labelledby="vd-title" data-video-dialog>
+  <div class="vd__inner">
+    <div class="vd__bar">
+      <h2 id="vd-title" class="vd__title" data-vd-title></h2>
+      <button type="button" class="vd__close" data-vd-close>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>סגירה</span>
+      </button>
+    </div>
+    <div class="vd__frame" data-vd-frame></div>
+  </div>
+</dialog>
+
+<style>
+  .vd {
+    width: min(100vw - 2rem, 1200px); max-width: none; max-height: calc(100dvh - 2rem);
+    padding: 0; border: 0; background: transparent; color: #fff; overflow: visible;
+  }
+  .vd::backdrop { background: rgb(12 8 18 / 0.88); backdrop-filter: blur(6px); }
+  .vd[open] { animation: vd-in 280ms var(--ease-out); }
+  .vd[open]::backdrop { animation: vd-fade 280ms ease; }
+  @keyframes vd-in { from { opacity: 0; transform: scale(0.97); } }
+  @keyframes vd-fade { from { opacity: 0; } }
+  .vd__inner { display: grid; gap: var(--s-3); }
+  .vd__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+  .vd__title { font-family: var(--font-body); font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
+  .vd__close {
+    display: inline-flex; align-items: center; gap: var(--s-2); flex: none;
+    min-height: 44px; padding: 0 var(--s-4);
+    border: 1px solid rgb(255 255 255 / 0.4); border-radius: 999px;
+    background: transparent; color: #fff; font-weight: 600;
+  }
+  .vd__close svg { width: 18px; height: 18px; }
+  @media (hover: hover) { .vd__close:hover { background: #fff; color: var(--ink); } }
+  .vd__frame {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden;
+    max-height: calc(100dvh - 7rem);
+  }
+  .vd--vertical { width: min(100vw - 2rem, 460px); }
+  .vd--vertical .vd__frame { aspect-ratio: 9 / 16; }
+  .vd__frame :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>("[data-video-dialog]");
+  if (dlg) {
+    const frame = dlg.querySelector<HTMLElement>("[data-vd-frame]")!;
+    const title = dlg.querySelector<HTMLElement>("[data-vd-title]")!;
+    let opener: HTMLElement | null = null;
+
+    document.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-video-open]");
+      if (!btn) return;
+      opener = btn;
+      const { id, title: t, vertical } = btn.dataset;
+      title.textContent = t ?? "";
+      dlg.classList.toggle("vd--vertical", vertical === "true");
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=f26b1d`;
+      iframe.title = `נגן וידאו: ${t}`;
+      iframe.allow = "autoplay; fullscreen; picture-in-picture";
+      iframe.allowFullscreen = true;
+      frame.replaceChildren(iframe);
+      dlg.showModal();
+    });
+
+    const close = () => dlg.close();
+    dlg.querySelector("[data-vd-close]")!.addEventListener("click", close);
+    // click on the backdrop (outside the inner box) closes
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+    dlg.addEventListener("close", () => {
+      frame.replaceChildren();
+      opener?.focus();
+    });
+  }
+</script>

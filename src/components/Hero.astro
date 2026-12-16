@@ -1,0 +1,293 @@
+---
+import { multiview, img, srcset, formatDuration } from "../lib/work";
+const pgm = multiview[0];
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <h1 id="hero-title" class="hero__title"><span>האירוע נגמר.</span> <span>הריפליי נשאר.</span></h1>
+      <p class="lead hero__lead">
+        בית הפקות וידאו לכנסים, ועידות, אירועי חברות ומופעים. צילום רב־מצלמתי, שידור חי מהאולם, וסרטונים שממשיכים לעבוד גם אחרי שהקהל הלך הביתה.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--signal" href="#contact">שליחת פרטי הפקה</a>
+        <a class="btn btn--ghost" href="#work">לעבודות</a>
+      </div>
+    </div>
+
+    <div class="mv" data-multiview aria-label="מסך מולטי־וויו: עבודות נבחרות" role="region">
+      <figure class="mv__pgm">
+        <div class="mv__screen" data-pgm-screen>
+          <img
+            class="mv__layer"
+            data-pgm-img
+            src={img(pgm.id, 960)}
+            srcset={srcset(pgm.id)}
+            sizes="(min-width: 1100px) 50vw, 100vw"
+            width="1600" height="900"
+            alt=""
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="mv__umd mv__umd--pgm">
+          <span class="tally" aria-hidden="true"></span>
+          <span class="mv__umd-tag" aria-hidden="true">PGM</span>
+          <span class="mv__umd-title" data-pgm-title aria-live="polite">{pgm.title}</span>
+          <span class="mv__umd-meta num" data-pgm-meta>{formatDuration(pgm.duration)}</span>
+        </figcaption>
+        <div class="mv__controls">
+          <button class="mv__btn" type="button" data-pgm-pause hidden aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <span data-pause-label>עצירת הווידאו ברקע</span>
+          </button>
+          <button class="mv__btn mv__btn--watch" type="button" data-video-open data-id={pgm.id} data-title={pgm.title} data-vertical={String(pgm.vertical)} data-pgm-watch>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            <span>צפייה עם סאונד</span>
+          </button>
+        </div>
+      </figure>
+
+      <ul class="mv__sources" role="list" aria-label="בחירת מקור לחלון הראשי">
+        {multiview.map((s, i) => (
+          <li class={`mv__cell mv__cell--${i + 1}`}>
+            <button
+              class="mv__source"
+              type="button"
+              aria-pressed={i === 0 ? "true" : "false"}
+              data-source
+              data-id={s.id}
+              data-title={s.title}
+              data-meta={formatDuration(s.duration)}
+              data-vertical={String(s.vertical)}
+              data-src={img(s.id, 960)}
+              data-srcset={srcset(s.id)}
+            >
+              <img src={img(s.id, 480)} width="480" height="270" alt="" loading={i < 3 ? "eager" : "lazy"} decoding="async" />
+              <span class="mv__umd">
+                <span class="visually-hidden">העברה לחלון הראשי: </span><bdi>{s.short}</bdi>
+              </span>
+            </button>
+          </li>
+        ))}
+        <li class="mv__cell mv__cell--info" aria-hidden="true">
+          <span>בחרו מקור<br />כדי לחתוך אליו</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(2rem, 1rem + 3vw, 4.5rem) clamp(3rem, 2rem + 4vw, 6rem); }
+  .hero__grid {
+    display: grid; gap: clamp(2rem, 1rem + 3vw, 4rem);
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    align-items: center;
+  }
+  .hero__title { font-size: var(--fs-display); margin-block-end: var(--s-5); }
+  .hero__title span { display: block; white-space: nowrap; }
+  .hero__lead { margin-block-end: var(--s-6); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+
+  /* ---------- multiview ---------- */
+  .mv {
+    --gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    gap: var(--gap);
+    padding: var(--gap);
+    background: var(--ink);
+    border-radius: var(--r-md);
+    box-shadow: 0 28px 48px -32px rgb(34 20 50 / 0.7);
+  }
+  .mv__pgm {
+    grid-column: 1 / 4; grid-row: 1 / 4;
+    position: relative; margin: 0; overflow: hidden;
+    border-radius: 4px; background: #000;
+    outline: 3px solid var(--signal); outline-offset: -3px;
+  }
+  .mv__screen { position: absolute; inset: 0; }
+  .mv__layer, .mv__screen :global(iframe) {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0;
+  }
+  .mv__screen :global(iframe) { opacity: 0; transition: opacity 600ms ease; pointer-events: none; }
+  .mv__screen :global(iframe.is-live) { opacity: 1; }
+  /* the cut: a mixer-style wipe from the start edge */
+  .mv__screen :global(.mv__layer--in) { animation: wipe 520ms var(--ease-out) both; }
+  @keyframes wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+
+  /* UMD label: the under-monitor name tag of a real multiviewer */
+  .mv__umd {
+    display: flex; align-items: center; gap: var(--s-2);
+    background: rgb(0 0 0 / 0.78); color: #fff;
+    font-size: var(--fs-tiny); font-weight: 600; line-height: 1.25;
+    padding: 0.3rem 0.5rem;
+  }
+  .mv__umd--pgm {
+    position: absolute; inset-inline: 0; bottom: 0;
+    font-size: 0.92rem; padding: 0.55rem 0.8rem; gap: var(--s-3);
+    background: linear-gradient(to top, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.55));
+  }
+  .mv__umd-tag { font-weight: 700; letter-spacing: 0.04em; color: var(--signal); }
+  .mv__umd-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mv__umd-meta { opacity: 0.8; }
+
+  .mv__controls { position: absolute; top: 0.7rem; inset-inline-end: 0.7rem; display: flex; gap: var(--s-2); }
+  .mv__btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    min-height: 40px; padding: 0 0.85rem;
+    border: 0; border-radius: 999px;
+    background: rgb(255 255 255 / 0.92); color: var(--ink);
+    font-size: 0.85rem; font-weight: 600;
+    transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) ease;
+  }
+  .mv__btn:active { transform: scale(0.96); }
+  .mv__btn svg { width: 16px; height: 16px; }
+  .mv__btn--watch { background: var(--signal); }
+  @media (hover: hover) { .mv__btn:hover { background: #fff; } .mv__btn--watch:hover { background: #ff7f33; } }
+  .mv__btn[hidden] { display: none; }
+
+  .mv__sources { display: contents; }
+  .mv__cell { min-width: 0; }
+  /* side column: three stacked tiles that set the PGM height */
+  .mv__cell--1, .mv__cell--2, .mv__cell--3 { grid-column: 4; }
+  .mv__cell--1 { grid-row: 1; }
+  .mv__cell--2 { grid-row: 2; }
+  .mv__cell--3 { grid-row: 3; }
+  .mv__cell--4, .mv__cell--5, .mv__cell--6, .mv__cell--info { grid-row: 4; }
+
+  .mv__source {
+    position: relative; display: block; width: 100%; padding: 0; border: 0;
+    aspect-ratio: 16 / 9; overflow: hidden; border-radius: 3px; background: #000; color: #fff;
+  }
+  .mv__source img { width: 100%; height: 100%; object-fit: cover; opacity: 0.82; transition: opacity var(--t-med) ease, transform var(--t-med) var(--ease-out); }
+  .mv__source .mv__umd { position: absolute; inset-inline: 0; bottom: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .mv__source[aria-pressed="true"] { outline: 3px solid var(--signal); outline-offset: -3px; }
+  .mv__source[aria-pressed="true"] .mv__umd { background: var(--signal); color: var(--ink); }
+  .mv__source[aria-pressed="true"] img { opacity: 1; }
+  .mv__source:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  @media (hover: hover) { .mv__source:hover img { opacity: 1; transform: scale(1.04); } }
+
+  .mv__cell--info {
+    display: grid; place-items: center; text-align: center;
+    color: #a9adb6; font-size: var(--fs-tiny); line-height: 1.4;
+    border: 1px dashed #3a3d45; border-radius: 3px; aspect-ratio: 16 / 9;
+  }
+
+  @media (max-width: 1100px) {
+    .hero__grid { grid-template-columns: 1fr; }
+    .hero__copy { max-width: 46rem; }
+  }
+  @media (max-width: 640px) {
+    .mv { grid-template-columns: repeat(3, minmax(0, 1fr)); --gap: 4px; }
+    .mv { grid-template-rows: auto; }
+    .mv__pgm { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 16 / 9; }
+    .mv__cell--1, .mv__cell--2, .mv__cell--3 { grid-column: auto; grid-row: 2; }
+    .mv__cell--4, .mv__cell--5, .mv__cell--6 { grid-row: 3; }
+    .mv__cell--info { display: none; }
+    .mv__umd--pgm { font-size: 0.8rem; }
+    .mv__controls { top: 0.5rem; inset-inline-end: 0.5rem; }
+    .mv__btn span { font-size: 0.8rem; }
+    .mv__source .mv__umd { font-size: 0.66rem; padding: 0.2rem 0.3rem; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-multiview]");
+  if (root) initMultiview(root);
+
+  function initMultiview(root: HTMLElement) {
+    const screen = root.querySelector<HTMLElement>("[data-pgm-screen]")!;
+    const title = root.querySelector<HTMLElement>("[data-pgm-title]")!;
+    const meta = root.querySelector<HTMLElement>("[data-pgm-meta]")!;
+    const watch = root.querySelector<HTMLButtonElement>("[data-pgm-watch]")!;
+    const pause = root.querySelector<HTMLButtonElement>("[data-pgm-pause]")!;
+    const pauseLabel = pause.querySelector<HTMLElement>("[data-pause-label]")!;
+    const sources = [...root.querySelectorAll<HTMLButtonElement>("[data-source]")];
+
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const wantsVideo = !reduceMotion && !saveData && matchMedia("(min-width: 768px)").matches;
+
+    let frame: HTMLIFrameElement | null = null;
+    let paused = false;
+    let currentId = sources[0]?.dataset.id ?? "";
+
+    const post = (method: string) => frame?.contentWindow?.postMessage(JSON.stringify({ method }), "https://player.vimeo.com");
+
+    function loadVideo(id: string) {
+      if (!wantsVideo || paused) return;
+      frame?.remove();
+      frame = document.createElement("iframe");
+      frame.src = `https://player.vimeo.com/video/${id}?background=1&muted=1&dnt=1&quality=720p`;
+      frame.title = "וידאו רקע ללא סאונד";
+      frame.tabIndex = -1;
+      frame.setAttribute("aria-hidden", "true");
+      frame.allow = "autoplay; fullscreen; picture-in-picture";
+      // Revealed only when the player reports actual playback (see the message
+      // listener below). If Vimeo refuses or fails, the poster image stays.
+      screen.appendChild(frame);
+    }
+
+    window.addEventListener("message", (e) => {
+      if (e.origin !== "https://player.vimeo.com" || !frame || e.source !== frame.contentWindow) return;
+      let data: { event?: string };
+      try { data = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
+      if (data?.event === "ready") {
+        frame.contentWindow?.postMessage(JSON.stringify({ method: "addEventListener", value: "play" }), "https://player.vimeo.com");
+      } else if (data?.event === "play" && !frame.classList.contains("is-live")) {
+        frame.classList.add("is-live");
+        pause.hidden = false;
+      }
+    });
+
+    function cut(btn: HTMLButtonElement) {
+      const id = btn.dataset.id!;
+      if (id === currentId) return;
+      currentId = id;
+      sources.forEach((s) => s.setAttribute("aria-pressed", String(s === btn)));
+
+      const next = document.createElement("img");
+      next.className = "mv__layer mv__layer--in";
+      next.alt = "";
+      next.decoding = "async";
+      next.sizes = "(min-width: 1100px) 50vw, 100vw";
+      next.srcset = btn.dataset.srcset!;
+      next.src = btn.dataset.src!;
+      const old = [...screen.querySelectorAll(".mv__layer")];
+      const done = () => old.forEach((o) => o.remove());
+      next.addEventListener("animationend", done, { once: true });
+      if (reduceMotion) next.addEventListener("load", done, { once: true });
+      frame?.remove(); frame = null;
+      screen.appendChild(next);
+
+      title.textContent = btn.dataset.title!;
+      meta.textContent = btn.dataset.meta!;
+      watch.dataset.id = id;
+      watch.dataset.title = btn.dataset.title!;
+      watch.dataset.vertical = btn.dataset.vertical!;
+      if (wantsVideo && !paused) window.setTimeout(() => loadVideo(id), 700);
+    }
+
+    sources.forEach((s) => s.addEventListener("click", () => cut(s)));
+
+    pause.addEventListener("click", () => {
+      paused = !paused;
+      pause.setAttribute("aria-pressed", String(paused));
+      pauseLabel.textContent = paused ? "הפעלת הווידאו ברקע" : "עצירת הווידאו ברקע";
+      if (paused) post("pause");
+      else if (frame) post("play");
+      else loadVideo(currentId);
+    });
+
+    if (wantsVideo) {
+      const start = () => loadVideo(currentId);
+      const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: object) => void }).requestIdleCallback;
+      const later = () => (idle ? idle(start, { timeout: 3000 }) : window.setTimeout(start, 1500));
+      if (document.readyState === "complete") later();
+      else window.addEventListener("load", later, { once: true });
+    }
+  }
+</script>

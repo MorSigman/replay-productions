@@ -1,0 +1,223 @@
+{
+  "$comment": "תיק העבודות. כל פריט = סרטון אמיתי בערוץ ה-Vimeo של ריפליי. להוספת עבודה: מוסיפים פריט עם vimeo id ומריצים npm run media. category: conferences | stage | corporate | brand | social",
+  "categories": [
+    {
+      "key": "conferences",
+      "label": "כנסים וועידות"
+    },
+    {
+      "key": "stage",
+      "label": "במה ומופעים"
+    },
+    {
+      "key": "corporate",
+      "label": "אירועי חברות"
+    },
+    {
+      "key": "brand",
+      "label": "סרטי תדמית ותוכן"
+    },
+    {
+      "key": "social",
+      "label": "גרסאות לרשתות"
+    }
+  ],
+  "items": [
+    {
+      "id": "1120548865",
+      "title": "MUNI-EXPO 2025",
+      "category": "conferences",
+      "year": 2025,
+      "featured": true,
+      "short": "MUNI-EXPO 2025"
+    },
+    {
+      "id": "1242736736",
+      "title": "Priority Summit 2026",
+      "category": "conferences",
+      "year": 2026,
+      "short": "Priority Summit 2026"
+    },
+    {
+      "id": "967945226",
+      "title": "תגלית — עדן גולן על הבמה",
+      "category": "stage",
+      "year": 2024,
+      "featured": true,
+      "short": "תגלית — עדן גולן"
+    },
+    {
+      "id": "1134224240",
+      "title": "BDO — רוקדים עם כוכבים",
+      "category": "stage",
+      "year": 2025,
+      "short": "BDO — רוקדים עם כוכבים"
+    },
+    {
+      "id": "1191876490",
+      "title": "Intuit WiDS Tel Aviv 2026",
+      "category": "conferences",
+      "year": 2026
+    },
+    {
+      "id": "1224947367",
+      "title": "ZIM — ראיונות",
+      "category": "corporate",
+      "year": 2026
+    },
+    {
+      "id": "1221150721",
+      "title": "בית החולים מאיר — 70 שנה",
+      "category": "brand",
+      "year": 2026
+    },
+    {
+      "id": "863281956",
+      "title": "אשטרום — אירוע 60 שנה",
+      "category": "stage",
+      "year": 2023,
+      "short": "אשטרום — 60 שנה"
+    },
+    {
+      "id": "1139760326",
+      "title": "ועידת הצפון 2025",
+      "category": "conferences",
+      "year": 2025
+    },
+    {
+      "id": "1253259408",
+      "title": "ועידת המפרץ 2026",
+      "category": "conferences",
+      "year": 2026
+    },
+    {
+      "id": "1233974931",
+      "title": "Sight vs. Vision",
+      "category": "brand",
+      "year": 2026,
+      "short": "Sight vs. Vision"
+    },
+    {
+      "id": "1227254366",
+      "title": "התעשייה האווירית — סרטון למכרז",
+      "category": "brand",
+      "year": 2026
+    },
+    {
+      "id": "1242843113",
+      "title": "The Society for Advancement of Education",
+      "category": "conferences",
+      "year": 2026
+    },
+    {
+      "id": "1225534961",
+      "title": "ZIM — ברכת שנה טובה",
+      "category": "corporate",
+      "year": 2026
+    },
+    {
+      "id": "1011265969",
+      "title": "רפאל — סרטון סיכום 2023",
+      "category": "corporate",
+      "year": 2024
+    },
+    {
+      "id": "967945664",
+      "title": "תגלית — מי משוגע",
+      "category": "stage",
+      "year": 2024
+    },
+    {
+      "id": "1137358608",
+      "title": "אח גדול לחיילים בודדים",
+      "category": "brand",
+      "year": 2025
+    },
+    {
+      "id": "1199154827",
+      "title": "קוד טק — סרטון סיכום",
+      "category": "conferences",
+      "year": 2026
+    },
+    {
+      "id": "1162990177",
+      "title": "BDO — אירוע הגושרים",
+      "category": "corporate",
+      "year": 2026
+    },
+    {
+      "id": "1125490643",
+      "title": "בית החולים העמק, עפולה",
+      "category": "brand",
+      "year": 2025
+    },
+    {
+      "id": "1024760164",
+      "title": "תגלית — עם ישראל חי 2024",
+      "category": "stage",
+      "year": 2024
+    },
+    {
+      "id": "733918568",
+      "title": "Skillz 2022 — אליפות הסייבר",
+      "category": "conferences",
+      "year": 2022
+    },
+    {
+      "id": "1060831841",
+      "title": "מרכז צים ספנות בשדרות",
+      "category": "brand",
+      "year": 2025
+    },
+    {
+      "id": "1128769199",
+      "title": "כנס ה-1000",
+      "category": "conferences",
+      "year": 2025
+    },
+    {
+      "id": "1026849523",
+      "title": "PEUGEOT 408",
+      "category": "corporate",
+      "year": 2024
+    },
+    {
+      "id": "702784165",
+      "title": "אשמורת — פאנל עם הנשיא",
+      "category": "conferences",
+      "year": 2022
+    },
+    {
+      "id": "630862737",
+      "title": "SodaStream",
+      "category": "corporate",
+      "year": 2021
+    },
+    {
+      "id": "1233975187",
+      "title": "Beyond the Binary",
+      "category": "social",
+      "year": 2026
+    },
+    {
+      "id": "1168039501",
+      "title": "ארגון נכי צה״ל",
+      "category": "social",
+      "year": 2026
+    },
+    {
+      "id": "1125491616",
+      "title": "בית החולים העמק — 60 שניות",
+      "category": "social",
+      "year": 2025
+    }
+  ],
+  "multiview": [
+    "1120548865",
+    "967945226",
+    "1134224240",
+    "863281956",
+    "1242736736",
+    "1233974931"
+  ]
+}

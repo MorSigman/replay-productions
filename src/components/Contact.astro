@@ -1,0 +1,328 @@
+---
+import site from "../data/site.json";
+const c = site.contact;
+const endpoint = site.form.endpoint;
+const types = ["כנס או ועידה", "אירוע חברה או ארגון", "תערוכה", "מופע או הופעה", "סרט תדמית או תוכן שיווקי", "קליפ", "שידור חי בלבד", "אחר"];
+const sizes = ["עד 100 משתתפים", "100–300", "300–1,000", "מעל 1,000", "עדיין לא ידוע"];
+const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת שידור או אולפן נייד", "הזנה למסכי האולם", "סרטון סיכום ועריכה", "גרסאות לרשתות", "בימוי והפקה"];
+---
+<section id="contact" class="contact section" aria-labelledby="contact-title">
+  <div class="wrap contact__grid">
+    <div class="contact__aside">
+      <h2 id="contact-title">ספרו לנו על ההפקה</h2>
+      <p class="lead">כמה פרטים על האירוע מספיקים כדי לחזור אליכם עם שאלות נכונות ועם הצעת מחיר מפורטת.</p>
+      <div class="aside__block">
+        <h3>מה כדאי לכתוב</h3>
+        <ul role="list" class="aside__list">
+          <li>תאריך, מקום ושעות האירוע</li>
+          <li>כמה אולמות או במות מצלמים</li>
+          <li>אם צריך שידור חי או הזנה למסכים</li>
+          <li>מה רוצים לקבל בסוף: סיכום, הרצאות, גרסאות לרשתות</li>
+        </ul>
+      </div>
+      {(c.phone || c.email || c.whatsapp) && (
+        <div class="aside__block">
+          <h3>או ישירות</h3>
+          <ul role="list" class="aside__list aside__list--plain">
+            {c.phone && <li><a href={`tel:${c.phone}`}><span dir="ltr" class="num">{c.phoneDisplay || c.phone}</span></a></li>}
+            {c.whatsapp && <li><a href={`https://wa.me/${c.whatsapp}?text=${encodeURIComponent("היי, הגעתי מהאתר ואשמח לדבר על הפקה")}`} target="_blank" rel="noopener">וואטסאפ</a></li>}
+            {c.email && <li><a href={`mailto:${c.email}`} dir="ltr">{c.email}</a></li>}
+          </ul>
+        </div>
+      )}
+      <p class="aside__vimeo">
+        רוצים לראות עוד לפני שכותבים? <a href={site.vimeo} target="_blank" rel="noopener">הארכיון המלא ב־Vimeo<span class="visually-hidden"> (נפתח בלשונית חדשה)</span></a>
+      </p>
+    </div>
+
+    <div class="form-card">
+      <form class="form" novalidate data-lead-form data-endpoint={endpoint} aria-describedby="form-req">
+        <div class="form__summary" role="alert" tabindex="-1" data-error-summary hidden>
+          <h3>צריך לתקן כמה שדות:</h3>
+          <ul role="list" data-error-list></ul>
+        </div>
+        <p id="form-req" class="form__req">שדות עם <span aria-hidden="true">*</span><span class="visually-hidden">כוכבית</span> הם חובה. מספיק טלפון או אימייל.</p>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="f-name">שם מלא <span aria-hidden="true">*</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" />
+            <p class="field__err" id="f-name-err" data-err-for="name"></p>
+          </div>
+          <div class="field">
+            <label for="f-company">חברה או ארגון</label>
+            <input id="f-company" name="company" type="text" autocomplete="organization" />
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="f-phone">טלפון</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" aria-describedby="f-phone-err" />
+            <p class="field__err" id="f-phone-err" data-err-for="phone"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">אימייל</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" dir="ltr" aria-describedby="f-email-err" />
+            <p class="field__err" id="f-email-err" data-err-for="email"></p>
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="f-type">סוג ההפקה <span aria-hidden="true">*</span></label>
+            <select id="f-type" name="type" required aria-describedby="f-type-err">
+              <option value="">בחירה</option>
+              {types.map((t) => <option>{t}</option>)}
+            </select>
+            <p class="field__err" id="f-type-err" data-err-for="type"></p>
+          </div>
+          <div class="field">
+            <label for="f-date">תאריך משוער</label>
+            <input id="f-date" name="date" type="date" />
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="f-venue">מקום האירוע</label>
+            <input id="f-venue" name="venue" type="text" placeholder="עיר או אולם" />
+          </div>
+          <div class="field">
+            <label for="f-size">היקף קהל</label>
+            <select id="f-size" name="audience">
+              <option value="">בחירה</option>
+              {sizes.map((t) => <option>{t}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="field field--set">
+          <legend>מה צריך? <span class="field__hint">אפשר לבחור כמה</span></legend>
+          <div class="chips">
+            {needs.map((n, i) => (
+              <label class="chip"><input type="checkbox" name="needs" value={n} id={`f-need-${i}`} /><span>{n}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-details">עוד פרטים</label>
+          <textarea id="f-details" name="details" rows="4" placeholder="לוח זמנים, מספר במות, דוברים מרחוק, כל מה שחשוב לדעת"></textarea>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">אתר</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" name="marketing" value="yes" />
+          <span>אשמח לקבל מדי פעם עדכונים מריפליי במייל. אפשר להסיר בכל עת.</span>
+        </label>
+
+        <div class="form__actions">
+          <button class="btn btn--signal form__submit" type="submit" data-submit>
+            <span data-submit-label>שליחת פרטי ההפקה</span>
+          </button>
+          {!endpoint && <p class="form__demo" data-demo-note>גרסת תצוגה: הטופס עדיין לא מחובר לתיבת דואר.</p>}
+        </div>
+
+        <p class="form__status" role="status" data-status></p>
+
+        <p class="form__legal">
+          אין חובה חוקית למסור את הפרטים, ומסירתם תלויה ברצונכם. הפרטים ישמשו למענה לפנייה ולמתן השירות, ויישמרו אצל ריפליי הפקות צילום ואצל ספקי השירות שלה. פרטים נוספים ב<a href="/privacy">מדיניות הפרטיות</a>.
+        </p>
+      </form>
+
+      <div class="form__done" data-done hidden tabindex="-1">
+        <span class="tally" aria-hidden="true"></span>
+        <h3>הפרטים התקבלו</h3>
+        <p>תודה. נעבור על הבריף ונחזור אליכם בטלפון או במייל שהשארתם.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact { background: var(--paper); }
+  .contact__grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; }
+  .contact__aside h2 { margin-block-end: var(--s-5); }
+  .contact__aside .lead { margin-block-end: var(--s-7); }
+  .aside__block { padding-block: var(--s-5); border-block-start: 1px solid var(--line); }
+  .aside__block h3 { font-size: 1rem; margin-block-end: var(--s-3); }
+  .aside__list { display: grid; gap: var(--s-2); margin: 0; color: var(--ink-2); }
+  .aside__list li { display: flex; gap: var(--s-3); align-items: baseline; }
+  .aside__list li::before { content: ""; width: 0.5rem; height: 2px; background: var(--signal); flex: none; transform: translateY(-0.3em); }
+  .aside__list--plain li::before { display: none; }
+  .aside__list--plain a { font-weight: 600; color: var(--ink); }
+  .aside__vimeo { color: var(--ink-2); padding-block-start: var(--s-5); border-block-start: 1px solid var(--line); }
+  .aside__vimeo a { color: var(--ink); font-weight: 600; }
+
+  .form-card { background: var(--surface); border-radius: var(--r-md); padding: clamp(1.25rem, 0.8rem + 2vw, 2.75rem); box-shadow: 0 30px 70px -50px rgb(21 22 26 / 0.6); }
+  .form { display: grid; gap: var(--s-5); }
+  .form__req { font-size: var(--fs-small); color: var(--ink-2); }
+  .form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+  .field { display: grid; gap: 0.4rem; align-content: start; }
+  .field label, .field legend { font-weight: 600; font-size: 0.95rem; }
+  .field__hint { font-weight: 400; color: var(--ink-2); font-size: var(--fs-small); margin-inline-start: var(--s-2); }
+  .field input, .field select, .field textarea {
+    width: 100%; min-height: 50px; padding: 0.7rem 0.9rem;
+    border: 1.5px solid #80868f; border-radius: 8px; background: var(--surface);
+    font-size: 16px; /* prevents iOS zoom */
+    transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
+  }
+  .field textarea { resize: vertical; min-height: 120px; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 45%, transparent); }
+  .field [aria-invalid="true"] { border-color: var(--danger); }
+  .field__err { color: var(--danger); font-size: var(--fs-small); font-weight: 500; min-height: 0; }
+  .field__err:empty { display: none; }
+  ::placeholder { color: #666c76; }
+
+  .field--set { border: 0; padding: 0; margin: 0; }
+  .field--set legend { padding: 0; margin-block-end: var(--s-3); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4);
+    border: 1.5px solid #80868f; border-radius: 999px; font-size: 0.93rem; font-weight: 500;
+    transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease;
+  }
+  .chip input:checked + span { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .chip input:checked + span::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--signal); margin-inline-end: var(--s-2); }
+  .chip input:focus-visible + span { outline: 3px solid var(--signal); outline-offset: 2px; }
+  @media (hover: hover) { .chip input:not(:checked):hover + span { border-color: var(--ink); } }
+
+  .hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .consent { display: flex; gap: var(--s-3); align-items: flex-start; font-size: var(--fs-small); color: var(--ink-2); cursor: pointer; }
+  .consent input { width: 20px; height: 20px; margin-block-start: 0.15rem; accent-color: var(--ink); flex: none; }
+
+  .form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+  .form__submit { min-width: 220px; }
+  .form__submit[aria-busy="true"] { opacity: 0.75; cursor: progress; }
+  .form__demo { font-size: var(--fs-small); color: var(--signal-ink); font-weight: 500; }
+  .form__status:empty { display: none; }
+  .form__status { padding: var(--s-3) var(--s-4); border-radius: 8px; background: #fdecea; color: var(--danger); font-weight: 500; }
+  .form__legal { font-size: var(--fs-tiny); color: var(--ink-2); line-height: 1.55; }
+  .form__summary { border: 2px solid var(--danger); border-radius: 8px; padding: var(--s-4) var(--s-5); }
+  .form__summary h3 { font-size: 1rem; color: var(--danger); margin-block-end: var(--s-2); }
+  .form__summary ul { display: grid; gap: var(--s-1); margin: 0; }
+  .form__summary a { color: var(--danger); font-weight: 500; }
+
+  .form__done { display: grid; gap: var(--s-3); justify-items: start; padding-block: var(--s-7); }
+  .form__done h3 { font-family: var(--font-display); font-size: var(--fs-h2); line-height: 0.95; }
+  .form__done p { color: var(--ink-2); max-width: 40ch; }
+  .form__done:focus { outline: none; }
+
+  @media (max-width: 960px) { .contact__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .form__row { grid-template-columns: 1fr; } .form__submit { width: 100%; } }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-lead-form]");
+  if (form) initForm(form);
+
+  function initForm(form: HTMLFormElement) {
+    const summary = form.querySelector<HTMLElement>("[data-error-summary]")!;
+    const list = form.querySelector<HTMLElement>("[data-error-list]")!;
+    const status = form.querySelector<HTMLElement>("[data-status]")!;
+    const submit = form.querySelector<HTMLButtonElement>("[data-submit]")!;
+    const submitLabel = form.querySelector<HTMLElement>("[data-submit-label]")!;
+    const done = document.querySelector<HTMLElement>("[data-done]")!;
+    const endpoint = form.dataset.endpoint ?? "";
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement;
+
+    const rules: [string, (f: FormData) => string][] = [
+      ["name", (f) => (String(f.get("name") ?? "").trim().length < 2 ? "נא לכתוב שם מלא." : "")],
+      ["phone", (f) => {
+        const p = String(f.get("phone") ?? "").trim();
+        const e = String(f.get("email") ?? "").trim();
+        if (!p && !e) return "נא להשאיר טלפון או אימייל, כדי שנוכל לחזור אליכם.";
+        if (p && (p.replace(/\D/g, "").length < 9 || /[^\d\s\-+()]/.test(p))) return "מספר הטלפון לא תקין. לדוגמה: 050-1234567.";
+        return "";
+      }],
+      ["email", (f) => {
+        const e = String(f.get("email") ?? "").trim();
+        return e && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) ? "כתובת האימייל לא תקינה. לדוגמה: name@company.co.il." : "";
+      }],
+      ["type", (f) => (!f.get("type") ? "נא לבחור את סוג ההפקה." : "")],
+    ];
+
+    function showErrors(errs: [string, string][]) {
+      form.querySelectorAll("[data-err-for]").forEach((p) => (p.textContent = ""));
+      form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+      list.replaceChildren();
+      for (const [name, msg] of errs) {
+        const el = field(name);
+        el.setAttribute("aria-invalid", "true");
+        const p = form.querySelector(`[data-err-for="${name}"]`);
+        if (p) p.textContent = msg;
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = `#${el.id}`; a.textContent = msg;
+        a.addEventListener("click", (e) => { e.preventDefault(); el.focus(); });
+        li.append(a); list.append(li);
+      }
+      summary.hidden = errs.length === 0;
+      if (errs.length) summary.focus();
+    }
+
+    // re-validate a field once it was marked invalid
+    form.addEventListener("input", (e) => {
+      const t = e.target as HTMLElement;
+      if (t.getAttribute("aria-invalid") !== "true") return;
+      const f = new FormData(form);
+      const rule = rules.find(([n]) => n === (t as HTMLInputElement).name);
+      if (rule && !rule[1](f)) {
+        t.removeAttribute("aria-invalid");
+        const p = form.querySelector(`[data-err-for="${rule[0]}"]`);
+        if (p) p.textContent = "";
+      }
+    });
+
+    function setBusy(busy: boolean) {
+      submit.setAttribute("aria-busy", String(busy));
+      submit.disabled = busy;
+      submitLabel.textContent = busy ? "שולחים…" : "שליחת פרטי ההפקה";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      status.textContent = "";
+      const data = new FormData(form);
+      const errs = rules.map(([n, fn]) => [n, fn(data)] as [string, string]).filter(([, m]) => m);
+      showErrors(errs);
+      if (errs.length) return;
+      if (data.get("website")) return; // honeypot: silently drop bots
+
+      if (!endpoint) {
+        status.textContent = "הטופס עדיין לא מחובר לתיבת דואר, ולכן הפרטים לא נשלחו. זו גרסת תצוגה של האתר.";
+        return;
+      }
+
+      const payload = Object.fromEntries([...new Set(data.keys())].filter((k) => k !== "website").map((k) => {
+        const all = data.getAll(k).map(String);
+        return [k, all.length > 1 || k === "needs" ? all : all[0]];
+      }));
+      payload.source = location.href;
+
+      setBusy(true);
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch {
+        status.textContent = "השליחה נכשלה בגלל תקלה בחיבור. הפרטים שמילאתם נשמרו בטופס. נסו שוב בעוד רגע.";
+      } finally {
+        setBusy(false);
+      }
+    });
+  }
+</script>

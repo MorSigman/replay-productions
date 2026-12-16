@@ -4,3 +4,9 @@ dist/
 .env.*
 !.env.example
 .vercel/
+.astro/
+.playwright-mcp/
+.impeccable/
+*.log
+.DS_Store
+replay-productions/

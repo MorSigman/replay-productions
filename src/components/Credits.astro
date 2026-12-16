@@ -1,0 +1,45 @@
+---
+// A factual "recent productions" strip: names taken from the titles of
+// videos published on Re-play's Vimeo channel. Not presented as a client list.
+const names = [
+  "ועידת המפרץ 2026",
+  "Priority Summit 2026",
+  "Intuit WiDS Tel Aviv",
+  "MUNI-EXPO",
+  "ועידת הצפון",
+  "ZIM",
+  "BDO",
+  "בית החולים מאיר",
+  "התעשייה האווירית",
+  "תגלית",
+  "רפאל",
+];
+---
+<section class="credits" aria-labelledby="credits-title">
+  <div class="wrap credits__inner">
+    <h2 id="credits-title" class="credits__title">צילמנו לאחרונה</h2>
+    <ul class="credits__list" role="list">
+      {names.map((n) => <li><bdi>{n}</bdi></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .credits { border-block: 1px solid var(--line); background: var(--surface); }
+  .credits__inner {
+    display: grid; grid-template-columns: auto 1fr; align-items: baseline;
+    gap: var(--s-6); padding-block: var(--s-5);
+  }
+  .credits__title {
+    font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+    line-height: 1.4; color: var(--ink-2); white-space: nowrap;
+  }
+  .credits__list {
+    display: flex; flex-wrap: wrap; gap: var(--s-2) clamp(1.25rem, 0.6rem + 1.8vw, 2.5rem);
+    font-weight: 600; font-size: 1.02rem;
+  }
+  @media (max-width: 720px) {
+    .credits__inner { grid-template-columns: 1fr; gap: var(--s-3); }
+    .credits__list { font-size: 0.95rem; }
+  }
+</style>

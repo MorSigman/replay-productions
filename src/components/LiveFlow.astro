@@ -1,0 +1,131 @@
+---
+const inputs = [
+  { t: "מצלמות באולם", d: "כמה עמדות צילום במקביל: במה, דוברים, קהל ותקריבים." },
+  { t: "מקורות נוספים", d: "מצגות, סרטונים, גרפיקה ודוברים שמצטרפים מרחוק." },
+];
+const outputs = [
+  { t: "שידור חי", d: "לאתר, ליוטיוב, לרשתות או לפלטפורמה של הארגון." },
+  { t: "מסכי האולם והבמה", d: "התמונה מהבמה מוגדלת על המסכים, בזמן אמת." },
+  { t: "הקלטה לעריכה", d: "כל החומר נשמר לסרטון הסיכום ולהרצאות המלאות." },
+];
+---
+<section id="live" class="live section" aria-labelledby="live-title">
+  <div class="wrap">
+    <header class="live__head">
+      <h2 id="live-title">שידור חי, מאחורי המסך</h2>
+      <p class="lead">
+        בשידור חי אין טייק שני. כל המקורות נכנסים למערכת ניתוב אחת, ובימוי בזמן אמת קובע מה עולה למסך בכל רגע. המערכת יכולה לעבוד מתוך ניידת השידור או מאולפן נייד שמוקם באולם.
+      </p>
+    </header>
+
+    <figure class="flow" aria-labelledby="flow-cap">
+      <figcaption id="flow-cap" class="visually-hidden">
+        תרשים זרימת האות בשידור חי: מצלמות ומקורות נוספים נכנסים למערכת הניתוב והבימוי; ממנה האות יוצא לשידור חי, למסכי האולם ולהקלטה; ההקלטה עוברת לעריכה.
+      </figcaption>
+
+      <ol class="flow__col flow__col--in" role="list">
+        {inputs.map((n) => (
+          <li class="node"><h3 class="node__t">{n.t}</h3><p class="node__d">{n.d}</p></li>
+        ))}
+      </ol>
+
+      <div class="flow__core">
+        <div class="core">
+          <span class="core__tally"><span class="tally" aria-hidden="true"></span>בשידור</span>
+          <h3 class="core__t">ניתוב ובימוי</h3>
+          <p class="core__d">מיקסר וידאו ומערכת ניתוב: הבמאי חותך בין המקורות, מוסיף גרפיקה ושולט בכל יציאה בנפרד.</p>
+        </div>
+      </div>
+
+      <ol class="flow__col flow__col--out" role="list">
+        {outputs.map((n) => (
+          <li class="node node--out"><h3 class="node__t">{n.t}</h3><p class="node__d">{n.d}</p></li>
+        ))}
+      </ol>
+
+      <div class="flow__post">
+        <div class="node node--post">
+          <h3 class="node__t">עריכה ופוסט־פרודקשן</h3>
+          <p class="node__d">סרטון סיכום קצר, גרסה ארוכה, הרצאות מלאות וגרסאות אנכיות לרשתות.</p>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .live { background: var(--surface); border-block: 1px solid var(--line); }
+  .live__head {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end;
+    gap: var(--s-5) var(--s-8); margin-block-end: var(--s-8);
+  }
+  .live__head .lead { max-width: 52ch; }
+
+  .flow {
+    --wire: var(--ink);
+    margin: 0;
+    display: grid; align-items: center;
+    grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1.15fr) 72px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+  .flow__col { display: grid; gap: var(--s-4); margin: 0; }
+  .flow__col--in { grid-column: 1; grid-row: 1; }
+  .flow__core { grid-column: 3; grid-row: 1; position: relative; }
+  .flow__col--out { grid-column: 5; grid-row: 1; }
+  .flow__post { grid-column: 5; grid-row: 2; padding-block-start: var(--s-7); position: relative; }
+
+  .node {
+    position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md);
+    padding: var(--s-4) var(--s-5);
+  }
+  .node__t { font-size: 1.05rem; margin-block-end: 0.2rem; }
+  .node__d { color: var(--ink-2); font-size: var(--fs-small); line-height: 1.5; }
+
+  /* wires: a horizontal stub from each node toward the core */
+  .flow__col--in .node::after, .flow__col--out .node::before {
+    content: ""; position: absolute; top: 50%; width: 72px; height: 2px; background: var(--wire);
+  }
+  .flow__col--in .node::after { inset-inline-start: 100%; }
+  .flow__col--out .node::before { inset-inline-end: 100%; }
+  /* the bus bars that gather the stubs */
+  .flow__col--in, .flow__col--out { position: relative; }
+  .flow__col--in::after, .flow__col--out::before {
+    content: ""; position: absolute; top: 25%; bottom: 25%; width: 2px; background: var(--wire);
+  }
+  .flow__col--in::after { inset-inline-start: calc(100% + 72px); }
+  .flow__col--out::before { inset-inline-end: calc(100% + 72px); top: 16%; bottom: 16%; }
+  /* recording → edit */
+  .flow__post::before {
+    content: ""; position: absolute; top: 0; height: var(--s-7); inset-inline-start: 50%; width: 2px; background: var(--wire);
+  }
+
+  .core {
+    background: var(--ink); color: var(--surface); border-radius: var(--r-md);
+    padding: var(--s-6); box-shadow: 0 30px 60px -40px rgb(21 22 26 / 0.8);
+    outline: 3px solid var(--signal); outline-offset: 4px;
+  }
+  .core__tally {
+    display: inline-flex; align-items: center; gap: var(--s-2);
+    font-size: var(--fs-tiny); font-weight: 600; color: var(--signal); margin-block-end: var(--s-3);
+  }
+  .core__tally .tally { animation: blink 1.6s steps(2, jump-none) 3; /* stops within 5s (WCAG 2.2.2) */ }
+  @keyframes blink { 50% { opacity: 0.35; } }
+  .core__t { font-family: var(--font-display); font-size: clamp(2.2rem, 1.6rem + 1.6vw, 3.2rem); line-height: 0.95; margin-block-end: var(--s-3); }
+  .core__d { color: #c9ccd3; font-size: 0.98rem; }
+
+  @media (max-width: 1000px) {
+    .live__head { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; gap: var(--s-6); }
+    .flow__col--in, .flow__core, .flow__col--out, .flow__post { grid-column: 1; grid-row: auto; }
+    .flow__col--in .node::after, .flow__col--out .node::before,
+    .flow__col--in::after, .flow__col--out::before { display: none; }
+    .flow__col--in, .flow__col--out { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+    .flow__core::before, .flow__core::after, .flow__col--out::after {
+      content: ""; display: block; width: 2px; height: var(--s-5); background: var(--wire); margin-inline: auto;
+    }
+    .flow__core::before { margin-block-end: var(--s-3); }
+    .flow__core::after { margin-block-start: var(--s-3); }
+    .flow__post { padding-block-start: 0; }
+    .flow__post::before { display: none; }
+  }
+</style>

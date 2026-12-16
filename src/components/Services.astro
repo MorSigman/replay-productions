@@ -1,0 +1,88 @@
+---
+import { img } from "../lib/work";
+const groups = [
+  {
+    title: "כנסים, ועידות ואירועים עסקיים",
+    text: "צוות צילום שמכיר את סדר היום של כנס: מליאה, פאנלים, אולמות מקבילים, תערוכה ומסדרונות. מתעדים את מה שקורה על הבמה וגם את מה שקורה סביבה.",
+    list: ["כנסים גדולים וועידות מקצועיות", "כנסי הייטק", "תערוכות ואירועים עסקיים", "אירועי חברות וארגונים", "צילום רב־מצלמתי"],
+    image: "1242736736",
+  },
+  {
+    title: "שידור חי וניידת שידור",
+    text: "כשהאירוע צריך להגיע גם למי שלא באולם: שידור חי לפלטפורמות, הזנה למסכי האולם, וניתוב בין מצלמות, מצגות ודוברים מרחוק.",
+    list: ["שידורים חיים", "ניידת שידור", "מערכות ניתוב וידאו", "אולפן נייד"],
+    image: "702784165",
+  },
+  {
+    title: "מופעים, הופעות והפקות במה",
+    text: "צילום הופעה דורש לקרוא את הבמה: תאורה שמשתנה, אמן שזז, קהל שמגיב. מצלמים בכמה זוויות כדי שבעריכה יהיה ממה לבחור.",
+    list: ["מופעים והופעות מוזיקליות", "הפקות במה", "קליפים מוזיקליים", "תוכן וידאו למסכי הבמה"],
+    image: "967945226",
+  },
+  {
+    title: "הפקה, בימוי ועריכה",
+    text: "מהתסריט ועד הקובץ הסופי: סרטי תדמית, תוכן שיווקי וכתבות, וגם עריכה של חומרים שצולמו באירוע לסרטון סיכום ולגרסאות קצרות.",
+    list: ["בימוי והפקה", "סרטי תדמית ותוכן שיווקי", "צילום כתבות חדשותיות", "עריכת וידאו ופוסט־פרודקשן", "גרסאות קצרות ואנכיות לרשתות"],
+    image: "733918568",
+  },
+];
+---
+<section id="services" class="services section" aria-labelledby="services-title">
+  <div class="wrap">
+    <header class="services__head">
+      <h2 id="services-title">מה מפיקים איתנו</h2>
+      <p class="lead">אפשר להזמין צילום בלבד, ואפשר להעביר אלינו את כל שרשרת הווידאו של האירוע: מהמצלמה, דרך השידור והמסכים, ועד הסרטון הערוך.</p>
+    </header>
+
+    <ol class="rows" role="list">
+      {groups.map((g) => (
+        <li class="row">
+          <div class="row__media">
+            <img src={img(g.image, 480)} srcset={`${img(g.image, 480)} 480w, ${img(g.image, 960)} 960w`} sizes="(min-width: 900px) 22vw, 40vw" width="480" height="270" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="row__body">
+            <h3 class="row__title">{g.title}</h3>
+            <p class="row__text">{g.text}</p>
+          </div>
+          <ul class="row__list" role="list">
+            {g.list.map((x) => <li>{x}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+    <p class="services__no">לא מצלמים חתונות ואירועים פרטיים. ההתמחות היא אירועים מקצועיים, במה ומסך.</p>
+  </div>
+</section>
+
+<style>
+  .services__head {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end;
+    gap: var(--s-5) var(--s-8); margin-block-end: var(--s-7);
+  }
+  .rows { border-block-start: 2px solid var(--ink); margin: 0; }
+  .row {
+    display: grid; align-items: start;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr) minmax(0, 1.1fr);
+    gap: var(--s-6);
+    padding-block: var(--s-6);
+    border-block-end: 1px solid var(--line);
+  }
+  .row__media { border-radius: 6px; overflow: hidden; background: var(--line); aspect-ratio: 16 / 9; }
+  .row__media img { width: 100%; height: 100%; object-fit: cover; }
+  .row__title { font-family: var(--font-display); font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem); font-weight: 700; line-height: 0.95; margin-block-end: var(--s-3); }
+  .row__text { color: var(--ink-2); max-width: 48ch; }
+  .row__list { display: grid; gap: var(--s-2); margin: 0; padding-block-start: 0.4rem; }
+  .row__list li { display: flex; gap: var(--s-3); align-items: baseline; font-weight: 500; }
+  .row__list li::before { content: ""; width: 0.5rem; height: 2px; background: var(--signal); flex: none; transform: translateY(-0.3em); }
+  .services__no { margin-block-start: var(--s-6); color: var(--ink-2); font-size: var(--fs-small); }
+
+  @media (max-width: 960px) {
+    .services__head { grid-template-columns: 1fr; }
+    .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+    .row__list { grid-column: 2; }
+  }
+  @media (max-width: 600px) {
+    .row { grid-template-columns: 1fr; gap: var(--s-4); }
+    .row__list { grid-column: auto; }
+  }
+</style>

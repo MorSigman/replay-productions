@@ -1,0 +1,61 @@
+---
+import "@fontsource/ibm-plex-sans-hebrew/hebrew-400.css";
+import "@fontsource/ibm-plex-sans-hebrew/hebrew-600.css";
+import "@fontsource/ibm-plex-sans-hebrew/latin-400.css";
+import "@fontsource/ibm-plex-sans-hebrew/latin-600.css";
+import "@fontsource/karantina/hebrew-700.css";
+import "@fontsource/karantina/latin-700.css";
+import "../styles/global.css";
+import karantinaHe from "@fontsource/karantina/files/karantina-hebrew-700-normal.woff2?url";
+import plexHe from "@fontsource/ibm-plex-sans-hebrew/files/ibm-plex-sans-hebrew-hebrew-400-normal.woff2?url";
+import site from "../data/site.json";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  jsonLd?: object[];
+  ogImage?: string;
+}
+const { title, description, noindex = false, jsonLd = [], ogImage = "/og.jpg" } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
+const ogAbs = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#eceef1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="he_IL" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogAbs} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={karantinaHe} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexHe} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    {jsonLd.map((d: object) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">דילוג לתוכן</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "$comment": "פרטי העסק. שדה ריק = לא מוצג באתר. יש למלא רק מידע מאומת מבעל העסק.",
+  "name": "ריפליי הפקות צילום",
+  "nameEn": "Re-play Productions",
+  "owner": "הרמון אזריפר",
+  "ownerRole": "צלם וידאו, במאי ומפיק",
+  "url": "",
+  "vimeo": "https://vimeo.com/user7974986",
+  "contact": {
+    "phone": "",
+    "phoneDisplay": "",
+    "whatsapp": "",
+    "email": "",
+    "city": ""
+  },
+  "legal": {
+    "companyId": "",
+    "accessibilityCoordinator": "",
+    "accessibilityEmail": ""
+  },
+  "form": {
+    "$comment": "כתובת POST שמקבלת JSON (למשל Formspree, Web3Forms או API של העסק). ריק = הטופס מציג שהוא עדיין לא מחובר.",
+    "endpoint": ""
+  }
+}

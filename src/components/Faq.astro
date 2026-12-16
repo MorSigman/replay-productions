@@ -1,0 +1,40 @@
+---
+import { faqs } from "../data/faq";
+---
+<section id="faq" class="faq section" aria-labelledby="faq-title">
+  <div class="wrap faq__grid">
+    <h2 id="faq-title">שאלות לפני שמתחילים</h2>
+    <div class="faq__list">
+      {faqs.map((f) => (
+        <details class="qa">
+          <summary class="qa__q">
+            <span>{f.q}</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          </summary>
+          <p class="qa__a">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s-6) var(--s-8); align-items: start; }
+  .faq__grid h2 { position: sticky; top: calc(var(--header-h) + var(--s-6)); }
+  .faq__list { border-block-start: 2px solid var(--ink); }
+  .qa { border-block-end: 1px solid var(--line); }
+  .qa__q {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+    min-height: 64px; padding-block: var(--s-4); cursor: pointer; list-style: none;
+    font-size: 1.12rem; font-weight: 600;
+  }
+  .qa__q::-webkit-details-marker { display: none; }
+  .qa__q svg { width: 22px; height: 22px; flex: none; transition: transform var(--t-med) var(--ease-out); }
+  .qa[open] .qa__q svg { transform: rotate(45deg); }
+  .qa__a { color: var(--ink-2); padding-block-end: var(--s-5); max-width: 60ch; }
+  @media (hover: hover) { .qa__q:hover span { text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; } }
+  @media (max-width: 900px) {
+    .faq__grid { grid-template-columns: 1fr; }
+    .faq__grid h2 { position: static; }
+  }
+</style>

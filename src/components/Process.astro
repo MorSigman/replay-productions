@@ -1,0 +1,64 @@
+---
+const steps = [
+  {
+    t: "לפני האירוע",
+    d: "שיחת בריף, לוח זמנים ותוכנית צילום: כמה מצלמות, איפה הן עומדות, מה משודר ולאן. מתאמים עם ההפקה, התאורה, ההגברה והמסכים, ובודקים את האולם מראש כשצריך.",
+    out: ["תוכנית צילום ועמדות", "תיאום טכני עם ההפקה", "הצעת מחיר מפורטת"],
+  },
+  {
+    t: "ביום ההפקה",
+    d: "הקמה ובדיקת אות וחיבורים לפני שהקהל נכנס. במהלך האירוע הבימוי חי: חיתוך בין מצלמות, הזנה למסכים ושידור.",
+    out: ["צילום רב־מצלמתי", "שידור חי והזנה למסכים", "בימוי בזמן אמת"],
+  },
+  {
+    t: "אחרי האירוע",
+    d: "עריכה של מה שנשאר: סרטון סיכום קצר שאפשר להפיץ, גרסה ארוכה, הרצאות מלאות וגרסאות אנכיות לרשתות, לפי מה שסוכם מראש.",
+    out: ["סרטון סיכום", "הרצאות וגרסאות מלאות", "גרסאות לרשתות"],
+  },
+];
+---
+<section id="process" class="process section" aria-labelledby="process-title">
+  <div class="wrap">
+    <header class="process__head">
+      <h2 id="process-title">מהבריף ועד הקובץ האחרון</h2>
+      <p class="lead">הפקת וידאו לאירוע מתחילה הרבה לפני שהמצלמה נדלקת, וממשיכה אחרי שהאולם מתרוקן.</p>
+    </header>
+    <ol class="steps" role="list">
+      {steps.map((s, i) => (
+        <li class="step">
+          <span class="step__n num" aria-hidden="true">{i + 1}</span>
+          <h3 class="step__t">{s.t}</h3>
+          <p class="step__d">{s.d}</p>
+          <ul class="step__out" role="list" aria-label="מה מקבלים בשלב הזה">
+            {s.out.map((o) => <li>{o}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process__head {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end;
+    gap: var(--s-5) var(--s-8); margin-block-end: var(--s-7);
+  }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin: 0; counter-reset: s; }
+  .step { position: relative; padding-block-start: var(--s-5); border-block-start: 2px solid var(--ink); }
+  .step__n {
+    display: block; font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(4rem, 3rem + 3vw, 6.5rem); line-height: 0.8; color: var(--signal-ink);
+    margin-block-end: var(--s-4);
+  }
+  .step__t { font-family: var(--font-display); font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem); line-height: 0.95; margin-block-end: var(--s-3); }
+  .step__d { color: var(--ink-2); margin-block-end: var(--s-5); max-width: 42ch; }
+  .step__out { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; }
+  .step__out li {
+    font-size: var(--fs-small); font-weight: 500; padding: 0.3rem 0.75rem;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  }
+  @media (max-width: 900px) {
+    .process__head { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: var(--s-7); }
+  }
+</style>
