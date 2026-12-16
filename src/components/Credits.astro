@@ -33,32 +33,25 @@ const { label, names } = data.productions;
 </section>
 
 <style>
-  .credits { background: var(--surface); border-block-end: 1px solid var(--line); }
+  .credits { border-block: 1px solid var(--line); background: var(--surface); }
   .credits__inner {
     display: grid; grid-template-columns: auto 1fr; align-items: baseline;
-    gap: var(--s-4) var(--s-7); padding-block: var(--s-6);
+    gap: var(--s-4) var(--s-6); padding-block: var(--s-5);
   }
   .credits__title {
-    font-family: var(--font-body); font-size: var(--fs-label); font-weight: 600;
-    letter-spacing: 0.08em; line-height: 1.4; color: var(--ink-3); white-space: nowrap;
+    font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+    line-height: 1.4; color: var(--ink-2); white-space: nowrap;
   }
-  /* thin vertical rules between names, like credits on a slate. Every item has
-     a leading rule; the list is pulled past the start edge and clipped, so no
-     row ever starts with a rule, however the names wrap. */
-  .credits__clip { overflow: hidden; }
   .credits__list {
-    --pad: clamp(0.9rem, 0.4rem + 1.2vw, 1.6rem);
-    display: flex; flex-wrap: wrap; gap: var(--s-3) 0;
-    margin-inline-start: calc(-1 * var(--pad) - 1px);
-    font-weight: 600; font-size: 1.05rem; color: var(--ink-2);
+    display: flex; flex-wrap: wrap; gap: var(--s-2) clamp(1.25rem, 0.6rem + 1.8vw, 2.5rem);
+    font-weight: 600; font-size: 1.02rem;
   }
-  .credits__list li { padding-inline: var(--pad); border-inline-start: 1px solid var(--line-2); line-height: 1.2; }
-  /* approved client logos: one optical height. Use each brand's official
-     dark-background (reversed) file: no CSS filters on someone else's mark. */
-  .credits__logos { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5) var(--s-7); }
+  /* approved client logos (src/data/clients.json): one optical height. Use the
+     brand's official file for each mode; no CSS filters on someone else's mark. */
+  .credits__logos { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5) var(--s-7); margin: 0; }
   .credits__logos img { height: 32px; width: auto; max-width: 140px; object-fit: contain; }
   .credits__logos + .credits__clip { grid-column: 2; }
-  .credits__demo { grid-column: 1 / -1; border: 1px dashed var(--signal); padding: var(--s-2) var(--s-3); font-size: var(--fs-label); color: var(--signal-ink); }
+  .credits__demo { grid-column: 1 / -1; border: 1px dashed var(--signal); border-radius: var(--r-sm); padding: var(--s-2) var(--s-3); font-size: var(--fs-small); color: var(--signal-ink); }
   @media (max-width: 720px) {
     .credits__inner { grid-template-columns: 1fr; gap: var(--s-3); }
     .credits__logos, .credits__logos + .credits__clip { grid-column: auto; }

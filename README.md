@@ -20,6 +20,8 @@ Marketing site and landing page for an Israeli event-video production company: m
 | `npm run build` | production build into `dist/` |
 | `npm run preview` | serve `dist/` at http://localhost:4322 |
 | `npm run check` | Astro + TypeScript type check |
+| `npm run dev:logos` | dev server at http://localhost:4323 with neutral placeholder logos in the client strip (local preview only, never in a build) |
+| `npm run check:clients` | validate `src/data/clients.json`; also runs before every build |
 | `npm run media` | download Vimeo posters for `src/data/work.json` (needs ffmpeg). Add `-- --force` to refresh |
 | `python scripts/build-logo.py` | rebuild logo variants and favicons from the original (needs Pillow) |
 
@@ -33,7 +35,9 @@ Marketing site and landing page for an Israeli event-video production company: m
 | `src/data/faq.ts` | FAQ, also emitted as FAQPage JSON-LD |
 | `src/components/` | one component per page section |
 | `src/lib/track.ts` | measurement layer: events to `window.dataLayer` only, no tags loaded |
-| `src/styles/global.css` | design tokens (colour, type, space) and base styles |
+| `src/styles/global.css` | design tokens for day (`:root`) and night (`[data-theme="dark"]`), accessibility settings, base styles |
+| `src/components/A11yMenu.astro` | accessibility settings menu in the header |
+| `src/lib/indexing.ts` | noindex unless `site.url` is set and the build is not a Preview |
 | `public/brand/` | the original logo (unchanged) and generated web versions |
 | `docs/` | research, legal, design decisions, reports, owner approvals |
 

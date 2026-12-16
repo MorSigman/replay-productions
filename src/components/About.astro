@@ -1,36 +1,49 @@
 ---
 import site from "../data/site.json";
+import { img } from "../lib/work";
 ---
 <section id="about" class="about section" aria-labelledby="about-title">
   <div class="wrap about__grid">
-    <figure class="about__portrait">
-      <img src="/media/people/hermon.webp" width="300" height="300" alt={`${site.owner}, מייסד ${site.name}`} loading="lazy" decoding="async" />
-      <figcaption>{site.ownerRole}</figcaption>
-    </figure>
+    <div class="about__media">
+      <img class="about__wide" src={img("1134224240", 960)} srcset={`${img("1134224240", 960)} 960w, ${img("1134224240", 1600)} 1600w`} sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="900" alt="רקדנים על במה מוארת באירוע של BDO, מתוך סרטון של ריפליי" loading="lazy" decoding="async" />
+      <figure class="about__portrait">
+        <img src="/media/people/hermon.webp" width="300" height="300" alt={`${site.owner}, מייסד ${site.name}`} loading="lazy" decoding="async" />
+        <figcaption><strong>{site.owner}</strong><br />{site.ownerRole}</figcaption>
+      </figure>
+    </div>
     <div class="about__text">
-      <h2 id="about-title">{site.owner}</h2>
-      <p class="lead">ריפליי הפקות צילום היא בית ההפקות של הרמון אזריפר, צלם וידאו, במאי ומפיק.</p>
+      <h2 id="about-title">מאחורי המצלמה: הרמון אזריפר</h2>
+      <p class="lead">
+        ריפליי הפקות צילום היא בית ההפקות של הרמון אזריפר, צלם וידאו, במאי ומפיק.
+      </p>
       <p>
-        הרמון מלווה כל הפקה בעצמו, מהתכנון ויום הצילום ועד העריכה. בארכיון של ריפליי יש כנסים מקצועיים, אירועים של חברות הייטק ותעשייה, סרטים לבתי חולים ולעמותות והופעות.
+        כצלם, כבמאי וכמפיק, הרמון מעורב בהפקה מהתכנון, דרך יום הצילום ועד העריכה. בארכיון של ריפליי יש כנסים מקצועיים גדולים, אירועים של חברות הייטק ותעשייה, סרטים לבתי חולים ולעמותות, והופעות על במות גדולות.
+      </p>
+      <p>
+        השם אומר את זה: האירוע קורה פעם אחת. התפקיד שלנו הוא שיהיה לו ריפליי שווה צפייה.
       </p>
     </div>
   </div>
 </section>
 
 <style>
-  .about { border-block-start: 1px solid var(--line); }
-  .about__grid {
-    display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-    gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: center;
+  .about__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: center; }
+  .about__media { position: relative; padding-block-end: var(--s-8); }
+  .about__wide { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-md); }
+  .about__portrait {
+    position: absolute; inset-inline-end: calc(-1 * var(--s-5)); bottom: 0; margin: 0;
+    width: min(46%, 230px); background: var(--surface); padding: var(--s-2) var(--s-2) var(--s-3);
+    border-radius: var(--r-md); box-shadow: 0 24px 50px -30px rgb(var(--shadow-rgb) / 0.55);
   }
-  .about__portrait { margin: 0; }
-  .about__portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-md); filter: saturate(0.9); }
-  .about__portrait figcaption { margin-block-start: var(--s-3); font-size: var(--fs-small); color: var(--ink-3); }
+  .about__portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; margin-block-end: var(--s-2); }
+  .about__portrait figcaption { font-size: var(--fs-tiny); line-height: 1.4; color: var(--ink-2); padding-inline: var(--s-1); }
+  .about__portrait strong { color: var(--ink); font-size: 0.9rem; }
   .about__text h2 { margin-block-end: var(--s-5); }
   .about__text .lead { margin-block-end: var(--s-4); color: var(--ink); }
+  .about__text p + p { margin-block-start: var(--s-4); }
   .about__text p { max-width: 54ch; color: var(--ink-2); }
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .about__grid { grid-template-columns: 1fr; }
-    .about__portrait { max-width: 220px; }
+    .about__portrait { inset-inline-end: var(--s-4); }
   }
 </style>

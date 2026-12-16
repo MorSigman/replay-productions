@@ -6,7 +6,7 @@ const c = site.contact;
   <div class="mcta__bar">
     {c.whatsapp && <a class="mcta__alt" tabindex="-1" href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener">וואטסאפ</a>}
     {c.phone && <a class="mcta__alt" tabindex="-1" href={`tel:${c.phone}`}>התקשרו</a>}
-    <a class="btn btn--signal mcta__main" tabindex="-1" href="#contact" data-track="cta_click" data-track-label="mobile_bar">שליחת פרטי הפקה</a>
+    <a class="btn btn--signal mcta__main" tabindex="-1" href="#contact" data-track="cta_click" data-track-label="mobile_bar">להשארת פרטים</a>
   </div>
 </div>
 
@@ -17,7 +17,7 @@ const c = site.contact;
       display: block; position: fixed; inset-inline: 0; bottom: 0; z-index: 40;
       padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom));
       background: var(--surface); /* solid: a fixed backdrop-filter cost ~1s of main thread on high-DPR phones */
-      box-shadow: 0 -10px 30px -16px rgb(0 0 0 / 0.9);
+      box-shadow: 0 -8px 24px -16px rgb(var(--shadow-rgb) / 0.35);
       border-block-start: 1px solid var(--line);
       transform: translateY(110%); visibility: hidden;
       transition: transform var(--t-med) var(--ease-out), visibility 0s linear var(--t-med);
@@ -25,7 +25,7 @@ const c = site.contact;
     .mcta.is-on { transform: none; visibility: visible; transition-delay: 0s; }
     .mcta__bar { display: flex; gap: var(--s-2); }
     .mcta__main { flex: 1; }
-    .mcta__alt { display: inline-flex; align-items: center; padding: 0 var(--s-4); min-height: 52px; border: 1.5px solid var(--line-2); border-radius: var(--r-sm); font-weight: 600; text-decoration: none; }
+    .mcta__alt { display: inline-flex; align-items: center; padding: 0 var(--s-4); min-height: 52px; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 600; text-decoration: none; }
   }
 </style>
 

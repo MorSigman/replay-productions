@@ -14,6 +14,7 @@ Method (no colour filters on the brand mark):
 Outputs (public/brand/):
   replay-logo-transparent.png   original colours, transparent background
   replay-logo-on-dark.png/.webp reversed type for dark backgrounds (+ 420/840 webp)
+  replay-logo-day-420/840.webp   original colours, transparent, for day mode
   replay-mark.png               the orb alone, transparent (favicons, social)
 and favicons in public/: favicon-32.png, favicon-64.png, apple-touch-icon.png,
 icon-512.png, favicon.ico
@@ -77,6 +78,8 @@ on_dark.save(OUT / "replay-logo-on-dark.png", optimize=True)
 for w in (420, 840):
     h = round(on_dark.height * w / on_dark.width)
     on_dark.resize((w, h), Image.Resampling.LANCZOS).save(OUT / f"replay-logo-on-dark-{w}.webp", quality=92, method=6)
+    # day mode: the original colours on a transparent background
+    transparent.resize((w, round(transparent.height * w / transparent.width)), Image.Resampling.LANCZOS).save(OUT / f"replay-logo-day-{w}.webp", quality=92, method=6)
 
 # The orb alone: a clean circular cut, fully opaque inside, anti-aliased edge (4x supersampled mask)
 box = (round(CX - R), round(CY - R), round(CX + R), round(CY + R))

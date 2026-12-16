@@ -7,7 +7,9 @@ Hebrew RTL marketing site for an event-video production company (owner: Hermon A
 - **Never invent business facts.** No clients, numbers, awards, testimonials, phone numbers, IDs or addresses. Owner-only facts go in `src/data/site.json`; when one is empty, show `<Todo what="…" />` (a visible "להשלמה לפני פרסום" marker), never a plausible placeholder.
 - **Client logos:** only through `src/data/clients.json` with `approved: true` and a `source`. Use the brand's official dark-background file and no CSS filters. Productions are not clients. See `docs/legal/logo-permissions.md`.
 - **The original logo `public/brand/replay-logo.png` is never edited.** Regenerate variants with `python scripts/build-logo.py`.
-- **Orange (`--signal`) is for action, PGM and focus only.** Violet marks PVW and hover. Keep corners at 2–4px and avoid pills, glows, decorative gradients, numbered eyebrows and step numerals. See `docs/design/decisions.md`.
+- **Design = the original light design (commit `de80f45`), chosen by the owner on 2026-12-16.** Do not invent a new direction. Day mode is `:root` in `src/styles/global.css`; night mode is `:root[data-theme="dark"]` with the same token names. A colour used in a component must be a token that exists in both modes (never a raw `var(--ink)` as a dark panel: use `--stage`; text on orange is `--on-signal`; focus rings use `--focus`). Check both modes and both 1440/390 after any visual change.
+- **Hero multiview:** PGM plus six tiles, all different videos (`work.json` → `multiview`, 7 ids). A cut swaps the tile with the PGM. Never show the same video twice.
+- **Header tools:** day/night toggle and the accessibility menu (`A11yMenu.astro`) live in the header, not as floating buttons. Their settings are applied before paint by the inline script in `Base.astro` (localStorage `replay:theme`, `replay:a11y`).
 - **Copy:** plain Hebrew. No full stops at the end of headings, no slogan rhythm, no colon-led lists, no dramatic dashes.
 - **CSP:** inline scripts are hashed automatically. Do not add `style="…"` attributes (they are blocked). A new third-party origin must be added in `astro.config.mjs`.
 - **Tracking:** `src/lib/track.ts` only pushes to `dataLayer`. Do not load GA/GTM/Meta without a consent mechanism and an updated privacy page. Never put form PII into events or URLs.
@@ -18,5 +20,7 @@ Hebrew RTL marketing site for an event-video production company (owner: Hermon A
 `npm run check` (0 errors) → `npm run build` → `npm run preview` → check desktop 1440 and mobile 390 in the browser, with the Console free of CSP errors → update the relevant `docs/reports/*.md`.
 
 ## Git
+
+- **The GitHub repository is public and GitHub Pages builds from `upgrade/premium-dark`.** A push to that branch is a publication attempt. Push only with the owner's explicit approval, or to a branch Pages does not build.
 
 Work happens on branch `upgrade/premium-dark`. Do not push to `main` or deploy to Production without explicit approval: it may auto-deploy.

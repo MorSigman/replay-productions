@@ -1,5 +1,6 @@
 ---
 import site from "../data/site.json";
+import A11yMenu from "./A11yMenu.astro";
 const links = [
   { href: "/#work", label: "עבודות" },
   { href: "/#services", label: "שירותים" },
@@ -12,7 +13,8 @@ const links = [
 <header class="site-header" data-header>
   <div class="site-header__bar wrap">
     <a class="brand" href="/" aria-label={`${site.name} — לדף הבית`}>
-      <img src="/brand/replay-logo-on-dark-420.webp" srcset="/brand/replay-logo-on-dark-420.webp 420w, /brand/replay-logo-on-dark-840.webp 840w" sizes="170px" width="802" height="312" alt={site.name} decoding="async" fetchpriority="high" />
+      <img class="logo-day" src="/brand/replay-logo-day-420.webp" srcset="/brand/replay-logo-day-420.webp 420w, /brand/replay-logo-day-840.webp 840w" sizes="160px" width="840" height="326" alt={site.name} decoding="async" />
+      <img class="logo-night" src="/brand/replay-logo-on-dark-420.webp" srcset="/brand/replay-logo-on-dark-420.webp 420w, /brand/replay-logo-on-dark-840.webp 840w" sizes="160px" width="802" height="312" alt={site.name} decoding="async" />
     </a>
 
     <nav class="nav" aria-label="ניווט ראשי">
@@ -22,62 +24,86 @@ const links = [
       </button>
       <ul id="nav-menu" class="nav__list" role="list" data-nav-menu>
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-        <li class="nav__cta"><a class="btn btn--signal" href="/#contact" data-track="cta_click" data-track-label="header">שליחת פרטי הפקה</a></li>
+        <li class="nav__cta"><a class="btn btn--signal" href="/#contact" data-track="cta_click" data-track-label="header">להשארת פרטים</a></li>
       </ul>
     </nav>
+
+    <div class="tools">
+      <button class="tool" type="button" data-theme-toggle aria-label="מעבר למצב לילה">
+        <svg class="tool__moon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" /></svg>
+        <svg class="tool__sun" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+      </button>
+      <A11yMenu />
+    </div>
   </div>
 </header>
 
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 50;
-    background: rgb(12 9 16 / 0.94);
+    background: var(--header-bg);
     border-block-end: 1px solid transparent;
     transition: border-color var(--t-med) ease, box-shadow var(--t-med) ease;
   }
-  .site-header.is-scrolled { border-color: var(--line); box-shadow: 0 10px 30px -20px rgb(0 0 0 / 0.9); }
+  .site-header.is-scrolled { border-color: var(--line); box-shadow: 0 6px 24px -18px rgb(var(--shadow-rgb) / 0.45); }
   .site-header__bar {
     min-height: var(--header-h);
     display: flex; align-items: center; justify-content: space-between; gap: var(--s-5);
   }
-  .brand { display: block; flex: none; }
-  .brand img { width: auto; height: 64px; }
+  .brand { display: block; flex: 0 1 auto; min-width: 0; }
+  .brand img { width: auto; height: 60px; max-width: 100%; object-fit: contain; object-position: right center; }
 
   .nav__list { display: flex; align-items: center; gap: clamp(0.75rem, 0.2rem + 1.2vw, 1.75rem); margin: 0; }
   .nav__list a:not(.btn) {
-    white-space: nowrap; text-decoration: none; font-weight: 500; font-size: 0.98rem; padding-block: var(--s-2); color: var(--ink-2);
-    transition: color var(--t-fast) ease, background-size var(--t-med) var(--ease-out);
+    white-space: nowrap; text-decoration: none; font-weight: 500; font-size: 0.98rem; padding-block: var(--s-2);
     background: linear-gradient(var(--signal), var(--signal)) no-repeat right bottom / 0 2px;
+    transition: background-size var(--t-med) var(--ease-out);
   }
-  @media (hover: hover) { .nav__list a:not(.btn):hover { background-size: 100% 2px; color: var(--ink); } }
+  @media (hover: hover) { .nav__list a:not(.btn):hover { background-size: 100% 2px; } }
   .nav__cta { margin-inline-start: var(--s-3); }
   .nav__cta .btn { min-height: 44px; padding-inline: var(--s-5); }
-  /* desktop: one orange action per screen (the hero's); the header repeats it quietly */
-  @media (min-width: 961px) { .nav__cta .btn { background: transparent; color: var(--ink); border-color: var(--line-2); } }
-  @media (min-width: 961px) and (hover: hover) { .nav__cta .btn:hover { border-color: var(--signal); color: var(--ink); background: transparent; } }
   .nav__toggle { display: none; }
+  .nav { margin-inline-start: auto; }
+
+  /* day/night and accessibility: two quiet icon buttons at the end of the bar */
+  .tools { display: flex; align-items: center; gap: var(--s-1); margin-inline-start: var(--s-2); }
+  .tools :global(.tool) {
+    display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    border: 0; border-radius: 50%; background: transparent; color: var(--ink);
+    transition: background-color var(--t-fast) ease;
+  }
+  @media (hover: hover) { .tools :global(.tool:hover) { background: color-mix(in srgb, var(--ink) 9%, transparent); } }
+  .tool__sun { display: none; }
+  :global(:root[data-theme="dark"]) .tool__sun { display: block; }
+  :global(:root[data-theme="dark"]) .tool__moon { display: none; }
 
   @media (max-width: 960px) {
     .nav__toggle {
       display: inline-flex; align-items: center; gap: var(--s-2);
       min-height: 44px; padding: 0 var(--s-4);
-      background: transparent; border: 1.5px solid var(--line-2); border-radius: var(--r-sm); font-weight: 600;
+      background: transparent; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 600;
     }
     .nav__list {
       position: absolute; inset-inline: 0; top: var(--header-h);
       flex-direction: column; align-items: stretch; gap: 0;
       padding: var(--s-3) var(--gutter) var(--s-6);
-      background: var(--paper); border-block-end: 1px solid var(--line);
-      box-shadow: 0 30px 40px -24px rgb(0 0 0 / 0.8);
+      background: var(--surface); border-block-end: 1px solid var(--line);
+      box-shadow: 0 24px 40px -24px rgb(var(--shadow-rgb) / 0.35);
       visibility: hidden; opacity: 0; transform: translateY(-8px);
       transition: opacity var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out), visibility 0s linear var(--t-med);
     }
     .nav__list.is-open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
     .nav__list li { border-block-end: 1px solid var(--line); }
-    .nav__list a:not(.btn) { display: block; padding-block: var(--s-4); font-size: 1.15rem; background: none; color: var(--ink); }
+    .nav__list a:not(.btn) { display: block; padding-block: var(--s-4); font-size: 1.15rem; background: none; }
     .nav__cta { margin: var(--s-5) 0 0; border: 0 !important; }
     .nav__cta .btn { width: 100%; min-height: 52px; }
-    .brand img { height: 52px; }
+    .brand img { height: 50px; }
+  }
+  /* narrow phones, or large text: the menu button keeps its name for screen readers and shows the icon only */
+  @media (max-width: 480px) {
+    .nav__toggle { padding: 0; width: 44px; justify-content: center; }
+    .nav__toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .site-header__bar { gap: var(--s-3); }
   }
 </style>
 
@@ -100,6 +126,22 @@ const links = [
   menu?.parentElement?.addEventListener("focusout", (e) => {
     if (toggle?.getAttribute("aria-expanded") === "true" && !menu.parentElement!.contains(e.relatedTarget as Node)) setOpen(false);
   });
+
+  // day / night. The first visit follows the system setting (applied before paint in Base.astro);
+  // an explicit choice is remembered in localStorage ("replay:theme").
+  const themeBtn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const syncTheme = () => {
+    const dark = document.documentElement.dataset.theme === "dark";
+    themeBtn?.setAttribute("aria-label", dark ? "מעבר למצב יום" : "מעבר למצב לילה");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0c0910" : "#ffffff");
+  };
+  themeBtn?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("replay:theme", next); } catch { /* private mode */ }
+    syncTheme();
+  });
+  syncTheme();
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") { setOpen(false); toggle.focus(); }
   });

@@ -33,7 +33,23 @@ const ogAbs = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
     {(noindex || !indexable) && <meta name="robots" content={indexable ? "noindex, follow" : "noindex, nofollow"} />}
-    <meta name="theme-color" content="#0c0910" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Before first paint: day/night (saved choice, else the system setting) and the
+         accessibility settings, so neither the colours nor the text size jump on load. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, t = null, a = {};
+        try { t = localStorage.getItem("replay:theme"); a = JSON.parse(localStorage.getItem("replay:a11y") || "{}"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        d.dataset.theme = t;
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0c0910");
+        if (a.text > 0 && a.text < 4) d.dataset.text = String(a.text);
+        if (a.contrast) d.dataset.contrast = "high";
+        if (a.links) d.dataset.links = "on";
+        if (a.anim) d.dataset.anim = "off";
+        if (a.motion) d.dataset.motion = "off";
+      })();
+    </script>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
