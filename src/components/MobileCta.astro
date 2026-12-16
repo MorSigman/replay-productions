@@ -6,7 +6,7 @@ const c = site.contact;
   <div class="mcta__bar">
     {c.whatsapp && <a class="mcta__alt" tabindex="-1" href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener">וואטסאפ</a>}
     {c.phone && <a class="mcta__alt" tabindex="-1" href={`tel:${c.phone}`}>התקשרו</a>}
-    <a class="btn btn--signal mcta__main" tabindex="-1" href="#contact">שליחת פרטי הפקה</a>
+    <a class="btn btn--signal mcta__main" tabindex="-1" href="#contact" data-track="cta_click" data-track-label="mobile_bar">שליחת פרטי הפקה</a>
   </div>
 </div>
 

@@ -58,5 +58,10 @@ const ogAbs = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
       <slot />
     </main>
     <Footer />
+    <script>
+      import { captureAttribution, initClickTracking } from "../lib/track";
+      captureAttribution();
+      initClickTracking();
+    </script>
   </body>
 </html>

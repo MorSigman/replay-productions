@@ -220,6 +220,7 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
 </style>
 
 <script>
+  import { track, getAttribution } from "../lib/track";
   const form = document.querySelector<HTMLFormElement>("[data-lead-form]");
   if (form) initForm(form);
 
@@ -305,20 +306,23 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
         const all = data.getAll(k).map(String);
         return [k, all.length > 1 || k === "needs" ? all : all[0]];
       }));
-      payload.source = location.href;
+      const attribution = getAttribution();
+      const body = { ...payload, source: location.origin + location.pathname, ...(Object.keys(attribution).length && { attribution }) };
 
       setBusy(true);
       try {
         const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(payload),
+          body: JSON.stringify(body),
         });
         if (!res.ok) throw new Error(String(res.status));
+        track("lead_form_success", { production_type: String(data.get("type") ?? "") });
         form.hidden = true;
         done.hidden = false;
         done.focus();
-      } catch {
+      } catch (err) {
+        track("lead_form_error", { reason: err instanceof Error ? err.message : "network" });
         status.textContent = "השליחה נכשלה בגלל תקלה בחיבור. הפרטים שמילאתם נשמרו בטופס. נסו שוב בעוד רגע.";
       } finally {
         setBusy(false);
