@@ -23,7 +23,8 @@ const jsonLd = [
     name: site.name,
     alternateName: site.nameEn,
     ...(Astro.site && { url: Astro.site.href }),
-    logo: abs("/brand/replay-logo.png"),
+    logo: abs("/brand/replay-logo-transparent.png"),
+    image: abs("/og.jpg"),
     founder: { "@type": "Person", name: site.owner, jobTitle: site.ownerRole },
     sameAs: [site.vimeo],
     knowsAbout: ["הפקות וידאו", "צילום כנסים", "צילום רב־מצלמתי", "שידור חי", "ניידת שידור", "צילום מופעים", "סרטי תדמית", "עריכת וידאו"],
@@ -57,8 +58,8 @@ const jsonLd = [
 ];
 ---
 <Base
-  title="ריפליי הפקות צילום | הפקות וידאו לכנסים, אירועים, מופעים ושידור חי"
-  description="בית הפקות וידאו לכנסים, ועידות, אירועי חברות ומופעים: צילום רב־מצלמתי, שידור חי, ניידת שידור, בימוי ועריכה. צפו בעבודות ושלחו פרטי הפקה."
+  title="ריפליי הפקות צילום | וידאו ושידור חי לכנסים ואירועים"
+  description="צילום רב־מצלמתי, שידור חי וניידת שידור לכנסים, ועידות ואירועי חברות. צפו בעבודות ושלחו פרטי הפקה, ונחזור עם הצעת מחיר מפורטת."
   jsonLd={jsonLd}
 >
   <link slot="head" rel="preload" as="image" href={img(multiview[0].id, 960)} imagesrcset={`${img(multiview[0].id, 480)} 480w, ${img(multiview[0].id, 960)} 960w, ${img(multiview[0].id, 1600)} 1600w`} imagesizes="(min-width: 1100px) 50vw, 100vw" fetchpriority="high" />

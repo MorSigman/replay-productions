@@ -62,7 +62,7 @@ const outputs = [
   .live__head .lead { max-width: 52ch; }
 
   .flow {
-    --wire: var(--ink);
+    --wire: var(--ink-3);
     margin: 0;
     display: grid; align-items: center;
     grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1.15fr) 72px minmax(0, 1fr);
@@ -100,8 +100,8 @@ const outputs = [
   }
 
   .core {
-    background: var(--ink); color: var(--surface); border-radius: var(--r-md);
-    padding: var(--s-6); box-shadow: 0 30px 60px -40px rgb(21 22 26 / 0.8);
+    background: #050307; color: var(--ink); border-radius: var(--r-md);
+    padding: var(--s-6); box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.9);
     outline: 3px solid var(--signal); outline-offset: 4px;
   }
   .core__tally {
@@ -111,7 +111,7 @@ const outputs = [
   .core__tally .tally { animation: blink 1.6s steps(2, jump-none) 3; /* stops within 5s (WCAG 2.2.2) */ }
   @keyframes blink { 50% { opacity: 0.35; } }
   .core__t { font-family: var(--font-display); font-size: clamp(2.2rem, 1.6rem + 1.6vw, 3.2rem); line-height: 0.95; margin-block-end: var(--s-3); }
-  .core__d { color: #c9ccd3; font-size: 0.98rem; }
+  .core__d { color: var(--ink-2); font-size: 0.98rem; }
 
   @media (max-width: 1000px) {
     .live__head { grid-template-columns: 1fr; }

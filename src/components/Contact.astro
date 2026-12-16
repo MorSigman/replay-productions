@@ -145,7 +145,7 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
 </section>
 
 <style>
-  .contact { background: var(--paper); }
+  .contact { background: var(--room); border-block-start: 1px solid var(--line); }
   .contact__grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; }
   .contact__aside h2 { margin-block-end: var(--s-5); }
   .contact__aside .lead { margin-block-end: var(--s-7); }
@@ -153,13 +153,13 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
   .aside__block h3 { font-size: 1rem; margin-block-end: var(--s-3); }
   .aside__list { display: grid; gap: var(--s-2); margin: 0; color: var(--ink-2); }
   .aside__list li { display: flex; gap: var(--s-3); align-items: baseline; }
-  .aside__list li::before { content: ""; width: 0.5rem; height: 2px; background: var(--signal); flex: none; transform: translateY(-0.3em); }
+  .aside__list li::before { content: ""; width: 0.5rem; height: 2px; background: var(--ink-3); flex: none; transform: translateY(-0.3em); }
   .aside__list--plain li::before { display: none; }
   .aside__list--plain a { font-weight: 600; color: var(--ink); }
   .aside__vimeo { color: var(--ink-2); padding-block-start: var(--s-5); border-block-start: 1px solid var(--line); }
   .aside__vimeo a { color: var(--ink); font-weight: 600; }
 
-  .form-card { background: var(--surface); border-radius: var(--r-md); padding: clamp(1.25rem, 0.8rem + 2vw, 2.75rem); box-shadow: 0 30px 70px -50px rgb(21 22 26 / 0.6); }
+  .form-card { background: var(--surface); border-radius: var(--r-md); padding: clamp(1.25rem, 0.8rem + 2vw, 2.75rem); border: 1px solid var(--line); box-shadow: 0 40px 80px -50px rgb(0 0 0 / 0.9); }
   .form { display: grid; gap: var(--s-5); }
   .form__req { font-size: var(--fs-small); color: var(--ink-2); }
   .form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
@@ -168,16 +168,16 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
   .field__hint { font-weight: 400; color: var(--ink-2); font-size: var(--fs-small); margin-inline-start: var(--s-2); }
   .field input, .field select, .field textarea {
     width: 100%; min-height: 50px; padding: 0.7rem 0.9rem;
-    border: 1.5px solid #80868f; border-radius: 8px; background: var(--surface);
+    border: 1.5px solid var(--line-2); border-radius: var(--r-md); background: var(--surface-2);
     font-size: 16px; /* prevents iOS zoom */
     transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
   }
   .field textarea { resize: vertical; min-height: 120px; }
-  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 45%, transparent); }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--signal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 45%, transparent); }
   .field [aria-invalid="true"] { border-color: var(--danger); }
   .field__err { color: var(--danger); font-size: var(--fs-small); font-weight: 500; min-height: 0; }
   .field__err:empty { display: none; }
-  ::placeholder { color: #666c76; }
+  ::placeholder { color: var(--ink-3); opacity: 1; }
 
   .field--set { border: 0; padding: 0; margin: 0; }
   .field--set legend { padding: 0; margin-block-end: var(--s-3); }
@@ -186,26 +186,26 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
   .chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
   .chip span {
     display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4);
-    border: 1.5px solid #80868f; border-radius: 999px; font-size: 0.93rem; font-weight: 500;
+    border: 1.5px solid var(--line-2); border-radius: var(--r-sm); font-size: 0.93rem; font-weight: 500;
     transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease;
   }
-  .chip input:checked + span { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .chip input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .chip input:checked + span::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--signal); margin-inline-end: var(--s-2); }
   .chip input:focus-visible + span { outline: 3px solid var(--signal); outline-offset: 2px; }
   @media (hover: hover) { .chip input:not(:checked):hover + span { border-color: var(--ink); } }
 
   .hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .consent { display: flex; gap: var(--s-3); align-items: flex-start; font-size: var(--fs-small); color: var(--ink-2); cursor: pointer; }
-  .consent input { width: 20px; height: 20px; margin-block-start: 0.15rem; accent-color: var(--ink); flex: none; }
+  .consent input { width: 20px; height: 20px; margin-block-start: 0.15rem; accent-color: var(--signal); flex: none; }
 
   .form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
   .form__submit { min-width: 220px; }
   .form__submit[aria-busy="true"] { opacity: 0.75; cursor: progress; }
   .form__demo { font-size: var(--fs-small); color: var(--signal-ink); font-weight: 500; }
   .form__status:empty { display: none; }
-  .form__status { padding: var(--s-3) var(--s-4); border-radius: 8px; background: #fdecea; color: var(--danger); font-weight: 500; }
+  .form__status { padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--danger-bg); color: var(--danger); font-weight: 500; }
   .form__legal { font-size: var(--fs-tiny); color: var(--ink-2); line-height: 1.55; }
-  .form__summary { border: 2px solid var(--danger); border-radius: 8px; padding: var(--s-4) var(--s-5); }
+  .form__summary { border: 2px solid var(--danger); border-radius: var(--r-md); background: var(--danger-bg); padding: var(--s-4) var(--s-5); }
   .form__summary h3 { font-size: 1rem; color: var(--danger); margin-block-end: var(--s-2); }
   .form__summary ul { display: grid; gap: var(--s-1); margin: 0; }
   .form__summary a { color: var(--danger); font-weight: 500; }

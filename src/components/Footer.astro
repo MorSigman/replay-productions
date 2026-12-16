@@ -6,7 +6,7 @@ const c = site.contact;
 <footer class="footer">
   <div class="wrap footer__top">
     <div class="footer__brand">
-      <div class="footer__logo"><img src="/brand/replay-logo-420.webp" srcset="/brand/replay-logo-420.webp 420w, /brand/replay-logo-840.webp 840w" sizes="160px" width="840" height="332" alt={site.name} loading="lazy" decoding="async" /></div>
+      <div class="footer__logo"><img src="/brand/replay-logo-on-dark-420.webp" srcset="/brand/replay-logo-on-dark-420.webp 420w, /brand/replay-logo-on-dark-840.webp 840w" sizes="180px" width="802" height="312" alt={site.name} loading="lazy" decoding="async" /></div>
       <p>{site.nameEn}. בית הפקות וידאו לכנסים, אירועים, מופעים ושידורים חיים.</p>
     </div>
     <nav class="footer__nav" aria-label="ניווט בתחתית העמוד">
@@ -34,19 +34,19 @@ const c = site.contact;
 </footer>
 
 <style>
-  .footer { background: var(--ink); color: #d6d8dd; padding-block: var(--s-8) var(--s-5); }
-  .footer a { color: #fff; text-decoration: none; }
+  .footer { background: var(--paper-2); color: var(--ink-2); border-block-start: 1px solid var(--line); padding-block: var(--s-8) var(--s-5); }
+  .footer a { color: var(--ink); text-decoration: none; }
   @media (hover: hover) { .footer a:hover { text-decoration: underline; text-decoration-color: var(--signal); } }
   .footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-7); padding-block-end: var(--s-7); }
   .footer__brand { max-width: 26rem; display: grid; gap: var(--s-4); }
-  .footer__logo { background: #fff; border-radius: var(--r-md); padding: var(--s-3) var(--s-4); width: fit-content; }
-  .footer__logo img { height: 44px; width: auto; }
+  .footer__logo { width: fit-content; }
+  .footer__logo img { height: 60px; width: auto; }
   .footer__brand p { font-size: var(--fs-small); }
   .footer__nav { display: flex; gap: var(--s-8); }
   .footer__nav ul { display: grid; gap: var(--s-3); margin: 0; align-content: start; }
   .footer__bottom {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3);
-    padding-block-start: var(--s-5); border-block-start: 1px solid #33353b; font-size: var(--fs-small);
+    padding-block-start: var(--s-5); border-block-start: 1px solid var(--line); font-size: var(--fs-small);
   }
   .footer__legal { display: flex; gap: var(--s-5); margin: 0; }
   /* leave room for the mobile CTA bar */

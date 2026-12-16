@@ -1,0 +1,19 @@
+{
+  "$comment": "רצועת ההפקות והלקוחות. לוגו מוצג באתר רק אם approved=true, יש לו source (אישור בכתב / מקור רשמי לקשר) והקובץ קיים ב-public/media/clients. relation: client (לקוח ישיר) | production (הפקה שצולמה) | partner (חברת הפקה ששיתפה פעולה). ראו docs/research/clients-and-productions.md ו-docs/legal/logo-permissions.md.",
+  "logos": [],
+  "productions": {
+    "$comment": "שמות מתוך כותרות סרטונים שריפליי פרסמה בערוץ ה-Vimeo שלה. זו רשימת הפקות שצולמו, לא רשימת לקוחות. רפאל והתעשייה האווירית הוסרו מהרצועה עד אישור בעל העסק.",
+    "label": "הפקות שצילמנו לאחרונה",
+    "names": [
+      "ועידת המפרץ 2026",
+      "Priority Summit 2026",
+      "Intuit WiDS Tel Aviv",
+      "MUNI-EXPO",
+      "ועידת הצפון",
+      "ZIM",
+      "BDO",
+      "בית החולים מאיר",
+      "תגלית"
+    ]
+  }
+}

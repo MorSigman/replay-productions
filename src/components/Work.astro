@@ -83,7 +83,7 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
 </section>
 
 <style>
-  .work { background: var(--violet); color: var(--on-dark); }
+  .work { background: var(--room); color: var(--ink); border-block: 1px solid var(--line); }
   .work__head {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end;
     gap: var(--s-5) var(--s-8); margin-block-end: var(--s-7);
@@ -94,12 +94,12 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
   .filter {
     display: inline-flex; align-items: center; gap: var(--s-2);
     min-height: 44px; padding: 0 var(--s-4);
-    border: 1px solid rgb(243 241 246 / 0.28); border-radius: 999px;
+    border: 1px solid var(--line-2); border-radius: var(--r-sm);
     background: transparent; color: var(--on-dark); font-weight: 500; font-size: 0.95rem;
     transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease;
   }
   .filter__count { font-size: 0.78rem; opacity: 0.7; }
-  .filter[aria-pressed="true"] { background: var(--on-dark); color: var(--violet); border-color: var(--on-dark); }
+  .filter[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   @media (hover: hover) { .filter[aria-pressed="false"]:hover { border-color: var(--on-dark); } }
 
   .grid {
@@ -115,7 +115,7 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
     width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: start;
   }
   .card__media {
-    position: relative; display: block; overflow: hidden; border-radius: 6px; background: var(--violet-2);
+    position: relative; display: block; overflow: hidden; border-radius: var(--r-md); background: var(--room-2);
     aspect-ratio: 16 / 9;
   }
   .card--feature .card__media { aspect-ratio: auto; flex: 1; min-height: 0; }
@@ -123,7 +123,7 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
   .card__play {
     position: absolute; inset-inline-start: 0.75rem; bottom: 0.75rem;
     display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-    background: var(--signal); color: var(--ink);
+    background: var(--signal); color: var(--on-signal);
     transform: scale(0.86); opacity: 0;
     transition: transform var(--t-med) var(--ease-out), opacity var(--t-med) ease;
   }
@@ -132,7 +132,7 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
   .card__dur {
     position: absolute; inset-inline-end: 0.6rem; bottom: 0.6rem;
     background: rgb(0 0 0 / 0.72); color: #fff; font-size: var(--fs-tiny); font-weight: 600;
-    padding: 0.1rem 0.45rem; border-radius: 3px;
+    padding: 0.1rem 0.45rem; border-radius: var(--r-sm);
   }
   .card__text { display: grid; gap: 0.15rem; }
   .card__title { font-weight: 600; line-height: 1.35; }
@@ -150,7 +150,7 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
   .work__more {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4);
     margin-block-start: var(--s-8); padding-block-start: var(--s-6);
-    border-block-start: 1px solid rgb(243 241 246 / 0.18);
+    border-block-start: 1px solid var(--line-2);
     color: var(--on-dark-2);
   }
 

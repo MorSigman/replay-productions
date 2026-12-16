@@ -12,7 +12,7 @@ const links = [
 <header class="site-header" data-header>
   <div class="site-header__bar wrap">
     <a class="brand" href="/" aria-label={`${site.name} — לדף הבית`}>
-      <img src="/brand/replay-logo-420.webp" srcset="/brand/replay-logo-420.webp 420w, /brand/replay-logo-840.webp 840w" sizes="160px" width="840" height="332" alt={site.name} decoding="async" />
+      <img src="/brand/replay-logo-on-dark-420.webp" srcset="/brand/replay-logo-on-dark-420.webp 420w, /brand/replay-logo-on-dark-840.webp 840w" sizes="170px" width="802" height="312" alt={site.name} decoding="async" fetchpriority="high" />
     </a>
 
     <nav class="nav" aria-label="ניווט ראשי">
@@ -31,25 +31,25 @@ const links = [
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 50;
-    background: var(--surface);
+    background: rgb(12 9 16 / 0.94);
     border-block-end: 1px solid transparent;
     transition: border-color var(--t-med) ease, box-shadow var(--t-med) ease;
   }
-  .site-header.is-scrolled { border-color: var(--line); box-shadow: 0 6px 24px -18px rgb(21 22 26 / 0.45); }
+  .site-header.is-scrolled { border-color: var(--line); box-shadow: 0 10px 30px -20px rgb(0 0 0 / 0.9); }
   .site-header__bar {
     height: var(--header-h);
     display: flex; align-items: center; justify-content: space-between; gap: var(--s-5);
   }
   .brand { display: block; flex: none; }
-  .brand img { width: auto; height: 60px; }
+  .brand img { width: auto; height: 64px; }
 
   .nav__list { display: flex; align-items: center; gap: clamp(0.75rem, 0.2rem + 1.2vw, 1.75rem); margin: 0; }
   .nav__list a:not(.btn) {
-    text-decoration: none; font-weight: 500; font-size: 0.98rem; padding-block: var(--s-2);
+    text-decoration: none; font-weight: 500; font-size: 0.98rem; padding-block: var(--s-2); color: var(--ink-2);
+    transition: color var(--t-fast) ease, background-size var(--t-med) var(--ease-out);
     background: linear-gradient(var(--signal), var(--signal)) no-repeat right bottom / 0 2px;
-    transition: background-size var(--t-med) var(--ease-out);
   }
-  @media (hover: hover) { .nav__list a:not(.btn):hover { background-size: 100% 2px; } }
+  @media (hover: hover) { .nav__list a:not(.btn):hover { background-size: 100% 2px; color: var(--ink); } }
   .nav__cta { margin-inline-start: var(--s-3); }
   .nav__cta .btn { min-height: 44px; padding-inline: var(--s-5); }
   .nav__toggle { display: none; }
@@ -58,23 +58,23 @@ const links = [
     .nav__toggle {
       display: inline-flex; align-items: center; gap: var(--s-2);
       min-height: 44px; padding: 0 var(--s-4);
-      background: transparent; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 600;
+      background: transparent; border: 1.5px solid var(--line-2); border-radius: var(--r-sm); font-weight: 600;
     }
     .nav__list {
       position: absolute; inset-inline: 0; top: var(--header-h);
       flex-direction: column; align-items: stretch; gap: 0;
       padding: var(--s-3) var(--gutter) var(--s-6);
-      background: var(--surface); border-block-end: 1px solid var(--line);
-      box-shadow: 0 24px 40px -24px rgb(21 22 26 / 0.35);
+      background: var(--paper); border-block-end: 1px solid var(--line);
+      box-shadow: 0 30px 40px -24px rgb(0 0 0 / 0.8);
       visibility: hidden; opacity: 0; transform: translateY(-8px);
       transition: opacity var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out), visibility 0s linear var(--t-med);
     }
     .nav__list.is-open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
     .nav__list li { border-block-end: 1px solid var(--line); }
-    .nav__list a:not(.btn) { display: block; padding-block: var(--s-4); font-size: 1.15rem; background: none; }
+    .nav__list a:not(.btn) { display: block; padding-block: var(--s-4); font-size: 1.15rem; background: none; color: var(--ink); }
     .nav__cta { margin: var(--s-5) 0 0; border: 0 !important; }
     .nav__cta .btn { width: 100%; min-height: 52px; }
-    .brand img { height: 50px; }
+    .brand img { height: 52px; }
   }
 </style>
 
