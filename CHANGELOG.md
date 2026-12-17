@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: layout, typography and hero fixes (2026-12-17)
+
+- Hero multiview: fixed a bug where the live side-tile iframes (created by script) missed the scoped CSS, rendered in normal flow and stretched the whole wall past the screen. The wall's width is now capped by the dynamic viewport height (`100svh` minus header), so it never runs below the fold or under the header. The main screen keeps the player box exactly 16:9 (container query units), and stills use `object-fit: contain`; there is no crop or zoom (hover scale removed). Two columns are kept on landscape screens from 900 px up. The heading size follows its own column (`cqi`), so it never touches the wall. Checked at 3840×2160 to 390×844.
+- Section heads: one shared `.section-head` (script line, Hebrew heading, intro, stacked on the same edge) replaces the two-column heads in Work, Services, Process and Capabilities.
+- Process: the white pill tags are now a plain "כולל:" line in the same colour as "מתאים ל" in Services.
+- About: removed the portfolio counts block ("מה יש בתיק העבודות") and its note.
+- Script headings use the logo orange (`--script`: #d4580e by day, the night signal orange by night). "Behind the Lens" was grey because a section rule overrode it.
+- Brand name: `<Brand prefix="ו" />` joins a Hebrew prefix with a mid-height hyphen (the maqaf sits at cap height and read as an inverted dash next to "RE-"). The Latin part is in `<bdi dir="ltr">`, and the whole name never breaks across lines.
+
 ## Unreleased: brand and content upgrade (2026-12-17)
 
 - Brand name everywhere is "RE- PLAY הפקות צילום" (title, description, Open Graph, WebSite + Organization JSON-LD, content, forms, footer, legal pages). `Brand.astro` keeps the Latin part isolated so the order stays right in RTL.

@@ -19,10 +19,10 @@ const steps = [
 ---
 <section id="process" class="process section" aria-labelledby="process-title">
   <div class="wrap">
-    <header class="process__head">
+    <header class="section-head">
       <p class="script" aria-hidden="true" lang="en" dir="ltr">Our Process</p>
       <h2 id="process-title">איך אנחנו עובדים</h2>
-      <p class="lead">הפקת וידאו לאירוע מתחילה הרבה לפני שהמצלמה נדלקת, וממשיכה אחרי שהאולם מתרוקן.</p>
+      <p class="section-head__lead">הפקת וידאו לאירוע מתחילה הרבה לפני שהמצלמה נדלקת, וממשיכה אחרי שהאולם מתרוקן.</p>
     </header>
     <ol class="steps" role="list">
       {steps.map((s, i) => (
@@ -30,9 +30,7 @@ const steps = [
           <span class="step__n num" aria-hidden="true">{i + 1}</span>
           <h3 class="step__t">{s.t}</h3>
           <p class="step__d">{s.d}</p>
-          <ul class="step__out" role="list" aria-label="מה מקבלים בשלב הזה">
-            {s.out.map((o) => <li>{o}</li>)}
-          </ul>
+          <p class="step__out"><span class="step__out-t">כולל:</span> {s.out.join(", ")}</p>
         </li>
       ))}
     </ol>
@@ -40,11 +38,6 @@ const steps = [
 </section>
 
 <style>
-  /* same background as Services right above it: one section gap, not two */
-  .process__head {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end;
-    gap: var(--s-5) var(--s-8); margin-block-end: var(--s-7);
-  }
   .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin: 0; counter-reset: s; }
   .step { position: relative; padding-block-start: var(--s-5); border-block-start: 2px solid var(--ink); }
   .step__n {
@@ -54,13 +47,10 @@ const steps = [
   }
   .step__t { font-family: var(--font-display); font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem); line-height: 0.95; margin-block-end: var(--s-3); }
   .step__d { color: var(--ink-2); margin-block-end: var(--s-5); max-width: 42ch; }
-  .step__out { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; }
-  .step__out li {
-    font-size: var(--fs-small); font-weight: 500; padding: 0.3rem 0.75rem;
-    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
-  }
+  /* same voice as the "מתאים ל" line in Services: plain text, no chips */
+  .step__out { color: var(--ink-2); max-width: 42ch; }
+  .step__out-t { font-weight: 600; }
   @media (max-width: 900px) {
-    .process__head { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; gap: var(--s-7); }
   }
 </style>

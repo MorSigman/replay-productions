@@ -8,7 +8,7 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <h1 id="hero-title" class="hero__title"><span>האירוע נגמר</span> <span>ה־<span lang="en">RE- PLAY</span> נשאר</span></h1>
+      <h1 id="hero-title" class="hero__title"><span>האירוע נגמר</span> <span>ה-<bdi lang="en" dir="ltr">RE- PLAY</bdi> נשאר</span></h1>
       <p class="lead hero__lead">
         בית הפקות וידאו לכנסים, ועידות, אירועי חברות ומופעים. צילום רב־מצלמתי, שידור חי מהאולם, וסרטונים שממשיכים לעבוד גם אחרי שהקהל הלך הביתה.
       </p>
@@ -79,15 +79,21 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
 </section>
 
 <style>
-  .hero { padding-block: clamp(2rem, 1rem + 3vw, 4.5rem) clamp(3rem, 2rem + 4vw, 6rem); }
+  /* the hero fits the real viewport: dynamic height minus the sticky header */
+  .hero { --hero-pad: clamp(1.25rem, 4svh, 4rem); padding-block: var(--hero-pad) calc(var(--hero-pad) * 1.25); }
   .hero__grid {
     display: grid; gap: clamp(2rem, 1rem + 3vw, 4rem);
     grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
     align-items: center;
   }
+  @media (min-width: 1101px), (min-width: 900px) and (orientation: landscape) {
+    .hero__grid { min-height: min(calc(100svh - var(--header-h) - 2.25 * var(--hero-pad)), 42rem); }
+  }
   .hero__title { font-size: var(--fs-display); margin-block-end: var(--s-5); }
   /* two columns: the Latin "RE- PLAY" line is wider, keep it clear of the multiview */
-  @media (min-width: 1101px) { .hero__title { font-size: clamp(3.4rem, 1.2rem + 6vw, 7.6rem); } }
+  /* sized by its own column (the "ה-RE- PLAY נשאר" line is about 5em wide), so it never reaches the multiview */
+  .hero__copy { container-type: inline-size; }
+  @media (min-width: 1101px), (min-width: 900px) and (orientation: landscape) { .hero__title { font-size: min(7.6rem, 18cqi); } }
   .hero__title > span { display: block; white-space: nowrap; }
   .hero__lead { margin-block-end: var(--s-6); }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
@@ -103,6 +109,15 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
     background: var(--stage);
     border-radius: var(--r-md);
     box-shadow: 0 28px 48px -32px rgb(34 20 50 / 0.7);
+    width: 100%;
+  }
+  /* every tile is 16:9, so the whole wall is about 9/16 of its width (+ gaps):
+     cap the width so the wall is never taller than the space under the header */
+  @media (min-width: 641px) {
+    .mv {
+      max-inline-size: max(22rem, calc((100svh - var(--header-h) - 2.25 * var(--hero-pad) - 1.5rem) * 16 / 9));
+      justify-self: end;
+    }
   }
   .mv__pgm {
     grid-column: 1 / 4; grid-row: 1 / 4;
@@ -110,9 +125,12 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
     border-radius: 4px; background: #000;
     outline: 3px solid var(--signal); outline-offset: -3px;
   }
-  .mv__screen { position: absolute; inset: 0; }
-  .mv__layer, .mv__screen :global(iframe) {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0;
+  .mv__screen { position: absolute; inset: 0; container-type: size; }
+  /* whole frame, never cropped or stretched: the player box is exactly 16:9 and centred */
+  .mv__layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border: 0; }
+  .mv__screen :global(iframe) {
+    position: absolute; inset: 0; margin: auto; border: 0;
+    width: min(100cqw, 100cqh * 16 / 9); height: min(100cqh, 100cqw * 9 / 16);
   }
   .mv__screen :global(iframe) { opacity: 0; transition: opacity 600ms ease; pointer-events: none; }
   .mv__screen :global(iframe.is-live) { opacity: 1; }
@@ -153,9 +171,10 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
 
   .mv__sources { display: contents; }
   .mv__cell { min-width: 0; position: relative; }
-  /* live tile: a muted player under the button; the still stays until playback starts */
-  .mv__tile-video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 3px; opacity: 0; pointer-events: none; transition: opacity 600ms ease; }
-  .mv__cell.is-live .mv__tile-video { opacity: 1; }
+  /* live tile: a muted player under the button; the still stays until playback starts.
+     :global because the iframe is created by the script and has no scope attribute */
+  .mv__cell :global(.mv__tile-video) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 3px; opacity: 0; pointer-events: none; transition: opacity 600ms ease; }
+  .mv__cell.is-live :global(.mv__tile-video) { opacity: 1; }
   .mv__cell.is-live .mv__source { background: transparent; }
   .mv__cell.is-live .mv__source img { opacity: 0; }
   /* side column: three stacked tiles that set the PGM height */
@@ -169,16 +188,17 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
     position: relative; display: block; width: 100%; padding: 0; border: 0;
     aspect-ratio: 16 / 9; overflow: hidden; border-radius: 3px; background: #000; color: #fff;
   }
-  .mv__source img { width: 100%; height: 100%; object-fit: cover; opacity: 0.82; transition: opacity var(--t-med) ease, transform var(--t-med) var(--ease-out); }
+  .mv__source img { width: 100%; height: 100%; object-fit: contain; opacity: 0.82; transition: opacity var(--t-med) ease; }
   .mv__source .mv__umd { position: absolute; inset-inline: 0; bottom: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
   /* Latin titles truncate at their own end, not at the start */
   .mv__umd bdi[lang="en"], .mv__umd-title bdi[lang="en"] { display: block; direction: ltr; overflow: hidden; text-overflow: ellipsis; }
   .mv__source:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 2px #000; z-index: 1; }
-  @media (hover: hover) { .mv__source:hover img { opacity: 1; transform: scale(1.04); } }
+  @media (hover: hover) { .mv__source:hover img { opacity: 1; } }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 899px), (max-width: 1100px) and (orientation: portrait) {
     .hero__grid { grid-template-columns: 1fr; }
     .hero__copy { max-width: 46rem; }
+    .mv { justify-self: center; }
   }
   @media (max-width: 640px) {
     .mv { grid-template-columns: repeat(3, minmax(0, 1fr)); --gap: 4px; }

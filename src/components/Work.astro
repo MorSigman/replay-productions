@@ -9,12 +9,10 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
 ---
 <section id="work" class="work section" aria-labelledby="work-title">
   <div class="wrap">
-    <header class="work__head">
-      <div>
-        <p class="script script--stage" aria-hidden="true" lang="en" dir="ltr">Selected Work</p>
-        <h2 id="work-title">עבודות נבחרות</h2>
-      </div>
-      <p class="work__intro">
+    <header class="section-head">
+      <p class="script script--stage" aria-hidden="true" lang="en" dir="ltr">Selected Work</p>
+      <h2 id="work-title">עבודות נבחרות</h2>
+      <p class="section-head__lead work__intro">
         מבחר מהארכיון של <Brand />: סיכומי כנסים, הופעות, אירועי חברות וסרטי תדמית. לחיצה על עבודה פותחת אותה כאן, עם סאונד.
       </p>
     </header>
@@ -82,11 +80,7 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
 
 <style>
   .work { background: var(--violet); color: var(--on-dark); }
-  .work__head {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end;
-    gap: var(--s-5) var(--s-8); margin-block-end: var(--s-7);
-  }
-  .work__intro { color: var(--on-dark-2); max-width: 46ch; font-size: var(--fs-lead); line-height: 1.6; }
+  .work__intro { color: var(--on-dark-2); }
 
   .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-block-end: var(--s-6); }
   .filter {
@@ -153,7 +147,6 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
 
   @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
-    .work__head { grid-template-columns: 1fr; }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .card__title { font-size: 0.95rem; }
     .card--feature { grid-row: auto; }

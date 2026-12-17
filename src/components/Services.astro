@@ -29,12 +29,10 @@ const groups = [
 ---
 <section id="services" class="services section" aria-labelledby="services-title">
   <div class="wrap">
-    <header class="services__head">
-      <div>
-        <p class="script" aria-hidden="true" lang="en" dir="ltr">Our Expertise</p>
-        <h2 id="services-title">מה מפיקים איתנו</h2>
-      </div>
-      <p class="lead">אפשר להזמין צילום בלבד, ואפשר להעביר אלינו את כל שרשרת הווידאו של האירוע: מהמצלמה, דרך השידור והמסכים, ועד הסרטון הערוך.</p>
+    <header class="section-head">
+      <p class="script" aria-hidden="true" lang="en" dir="ltr">Our Expertise</p>
+      <h2 id="services-title">מה מפיקים איתנו</h2>
+      <p class="section-head__lead">אפשר להזמין צילום בלבד, ואפשר להעביר אלינו את כל שרשרת הווידאו של האירוע: מהמצלמה, דרך השידור והמסכים, ועד הסרטון הערוך.</p>
     </header>
 
     <ol class="rows" role="list">
@@ -64,10 +62,6 @@ const groups = [
 </section>
 
 <style>
-  .services__head {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end;
-    gap: var(--s-5) var(--s-8); margin-block-end: var(--s-7);
-  }
   .rows { border-block-start: 2px solid var(--ink); margin: 0; }
   .row {
     display: grid; align-items: start;
@@ -90,7 +84,6 @@ const groups = [
   .services__cta a { color: var(--ink); text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
   @media (max-width: 960px) {
-    .services__head { grid-template-columns: 1fr; }
     .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
     .row__fits { grid-column: 2; }
   }
