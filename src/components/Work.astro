@@ -1,5 +1,4 @@
 ---
-import Brand from "./Brand.astro";
 import site from "../data/site.json";
 import { items, categories, img, srcset, formatDuration } from "../lib/work";
 // One swipeable row so the section fits one screen. "נבחרות" shows the first 14;
@@ -12,9 +11,6 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
     <header class="section-head">
       <p class="script script--stage" aria-hidden="true" lang="en" dir="ltr">Selected Work</p>
       <h2 id="work-title">עבודות נבחרות</h2>
-      <p class="section-head__lead work__intro">
-        מבחר מהארכיון של <Brand />: סיכומי כנסים, הופעות, אירועי חברות וסרטי תדמית. לחיצה על עבודה פותחת אותה כאן, עם סאונד.
-      </p>
     </header>
 
     <div class="filters" role="group" aria-label="סינון לפי סוג הפקה" data-filters>
@@ -44,7 +40,7 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
               <img
                 src={img(w.id, 960)}
                 srcset={srcset(w.id)}
-                sizes="(min-width: 700px) 36vw, 80vw"
+                sizes="(min-width: 1100px) 25vw, (min-width: 761px) 33vw, 80vw"
                 width={w.vertical ? 1080 : 1600}
                 height={w.vertical ? 1920 : 900}
                 alt=""
@@ -83,7 +79,6 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
 
 <style>
   .work { background: var(--violet); color: var(--on-dark); }
-  .work__intro { color: var(--on-dark-2); }
 
   .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-block-end: var(--s-6); }
   .filter {
@@ -98,15 +93,16 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
   @media (hover: hover) { .filter[aria-pressed="false"]:hover { border-color: var(--on-dark); } }
 
   /* one row that scrolls sideways */
-  .work { --thumb-h: clamp(10rem, 3rem + 15vw, 16rem); }
+  /* four cards per view on desktop, three on tablets, one and a bit on phones */
+  .work { --rail-gap: clamp(0.75rem, 0.4rem + 1vw, 1.25rem); --per-view: 4; }
   .grid {
-    display: flex; gap: clamp(0.75rem, 0.4rem + 1vw, 1.25rem);
+    display: flex; gap: var(--rail-gap);
     overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
     margin-inline: calc(-1 * var(--gutter)); padding: 0.4rem var(--gutter) 0.6rem; scroll-padding-inline: var(--gutter);
     scrollbar-width: thin; scrollbar-color: rgb(243 241 246 / 0.35) transparent;
   }
   .grid:focus-visible { outline: 3px solid var(--signal); outline-offset: -3px; }
-  .card { position: relative; /* keeps the visually-hidden text inside the scroller */ flex: none; inline-size: min(calc(var(--thumb-h) * 16 / 9), 82vw); scroll-snap-align: start; }
+  .card { position: relative; /* keeps the visually-hidden text inside the scroller */ flex: none; inline-size: calc((100% - (var(--per-view) - 1) * var(--rail-gap)) / var(--per-view)); scroll-snap-align: start; }
   .card[hidden] { display: none; }
 
   .card__btn {
@@ -149,6 +145,7 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
     color: var(--on-dark-2);
   }
 
+  @media (max-width: 1100px) { .work { --per-view: 3; } }
   .rail-nav { display: flex; gap: var(--s-2); }
   .rail-btn {
     display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
@@ -159,7 +156,7 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
   .rail-btn:disabled { opacity: 0.35; cursor: default; }
   @media (hover: hover) { .rail-btn:not(:disabled):hover { background: rgb(243 241 246 / 0.12); } }
   @media (max-width: 760px) {
-    .work { --thumb-h: 11rem; }
+    .work { --per-view: 1.25; }
     .card__title { font-size: 0.95rem; }
     .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
     .filter { flex: none; }

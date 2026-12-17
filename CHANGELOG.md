@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: four works per view (2026-12-17)
+
+- Work: the intro line ("מבחר מהארכיון…") removed; the row shows 4 cards per view on desktop, 3 up to 1100px, about 1.25 on phones (`--per-view`). axe 0.
+
 ## Unreleased: standard footer (2026-12-17)
 
 - Footer rebuilt as four columns: brand (logo, one-line description, "להשארת פרטים" button), navigation, services, contact (contact links + Vimeo). Bottom bar: copyright, privacy and accessibility links, and a "לראש העמוד" button (scrolls up and clears the #section). Orange top rule; two columns on tablets and phones. axe 0 (day/night × 1440/390).
