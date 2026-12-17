@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: black, orange and white palette (2026-12-17)
+
+- Owner decision: no blue or violet. Day: page #f2f2f2, white surfaces, band #e4e4e4, ink #111, the Work band black (#0b0b0b). Night: #0a0a0a / #161616 / #1f1f1f, white text, the Work band and footer pure black. All tinted greys (#eceef1, #dde2ea, #15161a, the plum night values, the violet overlays) replaced; an automated scan finds no blue/violet colour left in src. The logo file is unchanged (it keeps its ring). axe 0 (day/night × 1440/390).
+
 ## Unreleased: four works per view (2026-12-17)
 
 - Work: the intro line ("מבחר מהארכיון…") removed; the row shows 4 cards per view on desktop, 3 up to 1100px, about 1.25 on phones (`--per-view`). axe 0.

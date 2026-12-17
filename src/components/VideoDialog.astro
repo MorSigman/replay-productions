@@ -21,7 +21,7 @@
     width: min(100vw - 2rem, 1200px); max-width: none; max-height: calc(100dvh - 2rem);
     padding: 0; border: 0; background: transparent; color: #fff; overflow: visible;
   }
-  .vd::backdrop { background: rgb(12 8 18 / 0.88); backdrop-filter: blur(6px); }
+  .vd::backdrop { background: rgb(10 10 10 / 0.88); backdrop-filter: blur(6px); }
   .vd[open] { animation: vd-in 280ms var(--ease-out); }
   .vd[open]::backdrop { animation: vd-fade 280ms ease; }
   @keyframes vd-in { from { opacity: 0; transform: scale(0.97); } }
@@ -36,7 +36,7 @@
     background: transparent; color: #fff; font-weight: 600;
   }
   .vd__close svg { width: 18px; height: 18px; }
-  @media (hover: hover) { .vd__close:hover { background: #fff; color: #15161a; } }
+  @media (hover: hover) { .vd__close:hover { background: #fff; color: #111111; } }
   .vd__frame {
     position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden;
     max-height: calc(100dvh - 7rem);

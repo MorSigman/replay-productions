@@ -84,7 +84,7 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
   .filter {
     display: inline-flex; align-items: center; gap: var(--s-2);
     min-height: 44px; padding: 0 var(--s-4);
-    border: 1px solid rgb(243 241 246 / 0.28); border-radius: 999px;
+    border: 1px solid rgb(245 245 245 / 0.28); border-radius: 999px;
     background: transparent; color: var(--on-dark); font-weight: 500; font-size: 0.95rem;
     transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease;
   }
@@ -99,7 +99,7 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
     display: flex; gap: var(--rail-gap);
     overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
     margin-inline: calc(-1 * var(--gutter)); padding: 0.4rem var(--gutter) 0.6rem; scroll-padding-inline: var(--gutter);
-    scrollbar-width: thin; scrollbar-color: rgb(243 241 246 / 0.35) transparent;
+    scrollbar-width: thin; scrollbar-color: rgb(245 245 245 / 0.35) transparent;
   }
   .grid:focus-visible { outline: 3px solid var(--signal); outline-offset: -3px; }
   .card { position: relative; /* keeps the visually-hidden text inside the scroller */ flex: none; inline-size: calc((100% - (var(--per-view) - 1) * var(--rail-gap)) / var(--per-view)); scroll-snap-align: start; }
@@ -141,7 +141,7 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
   .work__more {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4);
     margin-block-start: var(--s-8); padding-block-start: var(--s-6);
-    border-block-start: 1px solid rgb(243 241 246 / 0.18);
+    border-block-start: 1px solid rgb(245 245 245 / 0.18);
     color: var(--on-dark-2);
   }
 
@@ -149,12 +149,12 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
   .rail-nav { display: flex; gap: var(--s-2); }
   .rail-btn {
     display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
-    border: 1px solid rgb(243 241 246 / 0.4); background: transparent; color: var(--on-dark);
+    border: 1px solid rgb(245 245 245 / 0.4); background: transparent; color: var(--on-dark);
     transition: background-color var(--t-fast) ease, opacity var(--t-fast) ease;
   }
   .rail-btn svg { width: 22px; height: 22px; }
   .rail-btn:disabled { opacity: 0.35; cursor: default; }
-  @media (hover: hover) { .rail-btn:not(:disabled):hover { background: rgb(243 241 246 / 0.12); } }
+  @media (hover: hover) { .rail-btn:not(:disabled):hover { background: rgb(245 245 245 / 0.12); } }
   @media (max-width: 760px) {
     .work { --per-view: 1.25; }
     .card__title { font-size: 0.95rem; }

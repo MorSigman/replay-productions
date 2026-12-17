@@ -142,7 +142,7 @@ const links = [
   const syncTheme = () => {
     const dark = document.documentElement.dataset.theme === "dark";
     themeBtn?.setAttribute("aria-label", dark ? "מעבר למצב יום" : "מעבר למצב לילה");
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0c0910" : "#ffffff");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0a0a0a" : "#ffffff");
   };
   themeBtn?.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";

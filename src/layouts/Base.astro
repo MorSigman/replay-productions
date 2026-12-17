@@ -56,7 +56,7 @@ const ogAbs = Astro.site ? new URL(u(ogImage), Astro.site).href : u(ogImage);
         try { t = localStorage.getItem("replay:theme"); a = JSON.parse(localStorage.getItem("replay:a11y") || "{}"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         d.dataset.theme = t;
-        if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0c0910");
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0a0a0a");
         if (a.text > 0 && a.text < 4) d.dataset.text = String(a.text);
         if (a.contrast) d.dataset.contrast = "high";
         if (a.links) d.dataset.links = "on";
