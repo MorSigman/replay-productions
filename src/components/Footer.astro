@@ -8,31 +8,55 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="wrap footer__top">
     <div class="footer__brand">
-      <div class="footer__logo"><img src={u("/brand/replay-logo-on-dark-420.webp")} srcset={`${u("/brand/replay-logo-on-dark-420.webp")} 420w, ${u("/brand/replay-logo-on-dark-840.webp")} 840w`} sizes="200px" width="802" height="312" alt={site.name} loading="lazy" decoding="async" /></div>
-      <p class="footer__name"><Brand /></p>
-      <p>בית הפקות וידאו לכנסים, אירועים, מופעים ושידורים חיים.</p>
+      <a class="footer__logo" href={u("/")} data-to-top aria-label={`${site.name}, לראש העמוד`}><img src={u("/brand/replay-logo-on-dark-420.webp")} srcset={`${u("/brand/replay-logo-on-dark-420.webp")} 420w, ${u("/brand/replay-logo-on-dark-840.webp")} 840w`} sizes="200px" width="802" height="312" alt="" loading="lazy" decoding="async" /></a>
+      <p class="footer__about">בית הפקות וידאו לכנסים, אירועים, מופעים ושידורים חיים: צילום, שידור, הזנה למסכים ועריכה.</p>
+      <a class="btn btn--signal footer__cta" href={u("/#contact")} data-track="cta_click" data-track-label="footer">להשארת פרטים</a>
     </div>
-    <nav class="footer__nav" aria-label="ניווט בתחתית העמוד">
-      <ul role="list">
+
+    <nav class="footer__col" aria-labelledby="f-nav">
+      <h2 class="footer__h" id="f-nav">ניווט</h2>
+      <ul role="list" class="footer__list">
         <li><a href={u("/#work")}>עבודות</a></li>
         <li><a href={u("/#services")}>שירותים</a></li>
         <li><a href={u("/#capabilities")}>יכולות</a></li>
+        <li><a href={u("/#about")}>הרמון</a></li>
         <li><a href={u("/#process")}>איך אנחנו עובדים</a></li>
         <li><a href={u("/#faq")}>שאלות נפוצות</a></li>
       </ul>
     </nav>
-    <div class="footer__contact">
+
+    <nav class="footer__col" aria-labelledby="f-svc">
+      <h2 class="footer__h" id="f-svc">שירותים</h2>
+      <ul role="list" class="footer__list">
+        <li><a href={u("/#services")}>כנסים ואירועים עסקיים</a></li>
+        <li><a href={u("/#services")}>שידור חי וניידת שידור</a></li>
+        <li><a href={u("/#services")}>מופעים והפקות במה</a></li>
+        <li><a href={u("/#services")}>הפקה, בימוי ועריכה</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__col footer__contact">
       <h2 class="footer__h">יצירת קשר</h2>
       <ContactLinks onDark compact />
-      <p class="footer__vimeo"><a href={site.vimeo} target="_blank" rel="noopener">הערוץ שלנו ב־Vimeo<span class="visually-hidden"> (נפתח בלשונית חדשה)</span></a></p>
+      <a class="footer__vimeo" href={site.vimeo} target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/><rect x="2.75" y="4.75" width="18.5" height="14.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        הערוץ שלנו ב־Vimeo<span class="visually-hidden"> (נפתח בלשונית חדשה)</span>
+      </a>
     </div>
   </div>
-  <div class="wrap footer__bottom">
-    <p>© <span class="num">{year}</span> <Brand />. כל הזכויות שמורות.{site.legal.businessId && <> {site.legal.businessIdLabel} <span class="num">{site.legal.businessId}</span>.</>}</p>
-    <ul role="list" class="footer__legal">
-      <li><a href={u("/privacy")}>מדיניות פרטיות</a></li>
-      <li><a href={u("/accessibility")}>הצהרת נגישות</a></li>
-    </ul>
+
+  <div class="footer__bar">
+    <div class="wrap footer__bottom">
+      <p class="footer__copy">© <span class="num">{year}</span> <Brand />. כל הזכויות שמורות.{site.legal.businessId && <> {site.legal.businessIdLabel} <span class="num">{site.legal.businessId}</span>.</>}</p>
+      <ul role="list" class="footer__legal">
+        <li><a href={u("/privacy")}>מדיניות פרטיות</a></li>
+        <li><a href={u("/accessibility")}>הצהרת נגישות</a></li>
+      </ul>
+      <button type="button" class="footer__top-btn" data-to-top>
+        לראש העמוד
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
   </div>
 </footer>
 
@@ -46,26 +70,55 @@ const year = new Date().getFullYear();
 </dialog>
 
 <style>
-  .footer { background: var(--footer-bg); color: var(--footer-ink); padding-block: var(--s-8) var(--s-5); }
-  .footer a { color: #fff; text-decoration: none; }
-  @media (hover: hover) { .footer a:hover { text-decoration: underline; text-decoration-color: var(--signal); } }
-  .footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-7); padding-block-end: var(--s-7); }
-  .footer__brand { max-width: 26rem; display: grid; gap: var(--s-4); }
-  .footer__logo { width: fit-content; }
-  .footer__logo img { height: 72px; width: auto; }
-  .footer__brand p { font-size: var(--fs-small); }
-  .footer__nav ul { display: grid; gap: var(--s-3); margin: 0; align-content: start; }
-  .footer__name { font-weight: 600; color: #fff; font-size: 1.05rem; }
-  .footer__contact { display: grid; gap: var(--s-4); align-content: start; max-width: 22rem; }
-  .footer__h { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; letter-spacing: 0.02em; color: var(--footer-ink); }
-  .footer__vimeo { font-size: var(--fs-small); }
-  .footer__bottom {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3);
-    padding-block-start: var(--s-5); border-block-start: 1px solid var(--footer-line); font-size: var(--fs-small);
+  .footer { background: var(--footer-bg); color: var(--footer-ink); border-block-start: 3px solid var(--signal); }
+  .footer a:not(.btn) { color: #fff; text-decoration: none; }
+  @media (hover: hover) { .footer a:not(.btn):hover { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 4px; } }
+
+  .footer__top {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.3fr);
+    gap: var(--s-7) var(--s-6); padding-block: var(--s-8) var(--s-7);
   }
-  .footer__legal { display: flex; gap: var(--s-5); margin: 0; }
-  /* leave room for the mobile CTA bar */
-  @media (max-width: 760px) { .footer { padding-block-end: calc(var(--s-5) + 76px); } }
+  .footer__brand { display: grid; gap: var(--s-4); align-content: start; justify-items: start; max-width: 24rem; }
+  .footer__logo { display: block; }
+  .footer__logo img { height: 64px; width: auto; }
+  .footer__about { font-size: var(--fs-small); line-height: 1.65; }
+  .footer__cta { margin-block-start: var(--s-1); }
+
+  .footer__col { display: grid; gap: var(--s-4); align-content: start; }
+  .footer__h { font-family: var(--font-body); font-size: 1rem; font-weight: 700; color: #fff; letter-spacing: 0; }
+  .footer__list { display: grid; gap: var(--s-1); margin: 0; }
+  .footer .footer__list a { display: inline-block; padding-block: 0.3rem; font-size: 0.95rem; color: var(--footer-ink); }
+  @media (hover: hover) { .footer .footer__list a:hover { color: #fff; } }
+
+  .footer__contact { max-width: 22rem; }
+  .footer__vimeo { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--fs-small); font-weight: 600; }
+  .footer__vimeo svg { width: 22px; height: 22px; color: var(--script-on-stage); }
+
+  .footer__bar { border-block-start: 1px solid var(--footer-line); }
+  .footer__bottom { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); padding-block: var(--s-4); font-size: var(--fs-small); }
+  .footer__copy { margin-inline-end: auto; }
+  .footer__legal { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; }
+  .footer__legal a { display: inline-block; padding-block: 0.3rem; }
+  .footer__top-btn {
+    display: inline-flex; align-items: center; gap: var(--s-2); min-height: 40px; padding: 0 var(--s-4);
+    border: 1px solid var(--footer-line); border-radius: 999px; background: transparent; color: #fff; font-weight: 600; font-size: var(--fs-small);
+  }
+  .footer__top-btn svg { width: 18px; height: 18px; }
+  @media (hover: hover) { .footer__top-btn:hover { border-color: #fff; } }
+  .footer :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+
+  @media (max-width: 1000px) {
+    .footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer__brand, .footer__contact { grid-column: 1 / -1; max-width: none; }
+    .footer__contact { order: 3; }
+  }
+  @media (max-width: 760px) {
+    .footer__top { padding-block: var(--s-7) var(--s-6); gap: var(--s-6) var(--s-4); }
+    .footer__bottom { flex-direction: column; align-items: flex-start; }
+    .footer__copy { margin: 0; }
+    /* leave room for the mobile CTA bar */
+    .footer__bar { padding-block-end: 76px; }
+  }
 
   .tel { border: 0; border-radius: var(--r-md); padding: var(--s-6); max-width: min(24rem, calc(100% - 2rem)); background: var(--surface); color: var(--ink); border-block-start: 4px solid var(--signal); }
   .tel::backdrop { background: rgb(12 8 18 / 0.6); }
@@ -88,5 +141,14 @@ const year = new Date().getFullYear();
     dlg.showModal();
   });
   go?.addEventListener("click", () => dlg?.close());
+
+  // "to the top" (button and footer logo on this page): scroll up and clear any #section from the address
+  document.querySelectorAll<HTMLElement>("[data-to-top]").forEach((el) => el.addEventListener("click", (e) => {
+    if (el instanceof HTMLAnchorElement && el.pathname.replace(/\/$/, "") !== location.pathname.replace(/\/$/, "")) return;
+    e.preventDefault();
+    history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    document.querySelector<HTMLElement>(".brand")?.focus({ preventScroll: true });
+  }));
   dlg?.querySelector("[data-tel-cancel]")?.addEventListener("click", () => dlg.close());
 </script>

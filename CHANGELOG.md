@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: standard footer (2026-12-17)
+
+- Footer rebuilt as four columns: brand (logo, one-line description, "להשארת פרטים" button), navigation, services, contact (contact links + Vimeo). Bottom bar: copyright, privacy and accessibility links, and a "לראש העמוד" button (scrolls up and clears the #section). Orange top rule; two columns on tablets and phones. axe 0 (day/night × 1440/390).
+
 ## Unreleased: back to the roomy layout, works row, hover tiles, top on reload (2026-12-17)
 
 - The "every section fits one screen" change was undone at the owner's request (too crowded): services rows, process, capabilities, about, contact and section spacing are back to the previous version.
