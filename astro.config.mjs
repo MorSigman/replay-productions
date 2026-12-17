@@ -7,7 +7,10 @@ const formOrigin = site.form.endpoint ? new URL(site.form.endpoint).origin : "";
 
 // Static output only: every page is plain HTML + CSS + a few small scripts.
 export default defineConfig({
-  site: site.url || undefined,
+  // GitHub Pages demo build sets PAGES_SITE/PAGES_BASE (.github/workflows/pages.yml).
+  // Indexing still follows site.json url only (src/lib/indexing.ts), so the demo stays noindex.
+  site: process.env.PAGES_SITE || site.url || undefined,
+  base: process.env.PAGES_BASE || undefined,
   output: "static",
   build: { inlineStylesheets: "always" }, // ~14KB of CSS: inlining removes the render-blocking request
   devToolbar: { enabled: false },

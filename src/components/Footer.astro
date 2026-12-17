@@ -1,4 +1,5 @@
 ---
+import { u } from "../lib/url";
 import site from "../data/site.json";
 const year = new Date().getFullYear();
 const c = site.contact;
@@ -6,16 +7,16 @@ const c = site.contact;
 <footer class="footer">
   <div class="wrap footer__top">
     <div class="footer__brand">
-      <div class="footer__logo"><img src="/brand/replay-logo-on-dark-420.webp" srcset="/brand/replay-logo-on-dark-420.webp 420w, /brand/replay-logo-on-dark-840.webp 840w" sizes="160px" width="802" height="312" alt={site.name} loading="lazy" decoding="async" /></div>
+      <div class="footer__logo"><img src={u("/brand/replay-logo-on-dark-420.webp")} srcset={`${u("/brand/replay-logo-on-dark-420.webp")} 420w, ${u("/brand/replay-logo-on-dark-840.webp")} 840w`} sizes="160px" width="802" height="312" alt={site.name} loading="lazy" decoding="async" /></div>
       <p>{site.nameEn}. בית הפקות וידאו לכנסים, אירועים, מופעים ושידורים חיים.</p>
     </div>
     <nav class="footer__nav" aria-label="ניווט בתחתית העמוד">
       <ul role="list">
-        <li><a href="/#work">עבודות</a></li>
-        <li><a href="/#services">שירותים</a></li>
-        <li><a href="/#live">שידור חי</a></li>
-        <li><a href="/#process">איך עובדים</a></li>
-        <li><a href="/#contact">שליחת פרטי הפקה</a></li>
+        <li><a href={u("/#work")}>עבודות</a></li>
+        <li><a href={u("/#services")}>שירותים</a></li>
+        <li><a href={u("/#live")}>שידור חי</a></li>
+        <li><a href={u("/#process")}>איך עובדים</a></li>
+        <li><a href={u("/#contact")}>שליחת פרטי הפקה</a></li>
       </ul>
       <ul role="list">
         <li><a href={site.vimeo} target="_blank" rel="noopener">Vimeo<span class="visually-hidden"> (נפתח בלשונית חדשה)</span></a></li>
@@ -27,8 +28,8 @@ const c = site.contact;
   <div class="wrap footer__bottom">
     <p>© <span class="num">{year}</span> {site.name}{site.legal.businessId && <> · {site.legal.businessIdLabel} <span class="num">{site.legal.businessId}</span></>}</p>
     <ul role="list" class="footer__legal">
-      <li><a href="/accessibility">הצהרת נגישות</a></li>
-      <li><a href="/privacy">מדיניות פרטיות</a></li>
+      <li><a href={u("/accessibility")}>הצהרת נגישות</a></li>
+      <li><a href={u("/privacy")}>מדיניות פרטיות</a></li>
     </ul>
   </div>
 </footer>

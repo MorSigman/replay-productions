@@ -52,3 +52,5 @@ Marketing site and landing page for an Israeli event-video production company: m
 ## Deploying
 
 Built for Vercel (headers in `vercel.json`). On another host, move the headers to that host's format (for example `_headers` on Netlify or Cloudflare Pages). Deploy a Preview first; promote to Production only after the pre-launch checklist is closed.
+
+**GitHub Pages demo** (noindex): `.github/workflows/pages.yml` builds with `PAGES_SITE=https://morsigman.github.io` and `PAGES_BASE=/replay-productions`. Every site-relative path goes through `u()` in `src/lib/url.ts`, so the same code works at `/` (local, Vercel) and under the base. A push only builds; publishing is a manual "Run workflow" after the owner approves the content. One-time setup: Settings → Pages → Source: GitHub Actions. Pages cannot send HTTP headers, so only the `<meta>` CSP applies there (frame-ancestors and the rest in `vercel.json` do not).

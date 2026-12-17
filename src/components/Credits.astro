@@ -1,4 +1,5 @@
 ---
+import { u } from "../lib/url";
 // Recent productions strip, and a logo row that appears only once the owner
 // has approved specific logos (src/data/clients.json). Names come from the
 // titles of videos on Re-play's own Vimeo channel: a list of productions
@@ -20,7 +21,7 @@ const { label, names } = data.productions;
     {logos.length > 0 && (
       <ul class="credits__logos" role="list">
         {logos.map((l) => (
-          <li><img src={l.logo} alt={l.name} width={l.width ?? 160} height={l.height ?? 48} loading="lazy" decoding="async" /></li>
+          <li><img src={u(l.logo)} alt={l.name} width={l.width ?? 160} height={l.height ?? 48} loading="lazy" decoding="async" /></li>
         ))}
       </ul>
     )}

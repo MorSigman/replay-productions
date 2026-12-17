@@ -1,20 +1,21 @@
 ---
+import { u } from "../lib/url";
 import site from "../data/site.json";
 import A11yMenu from "./A11yMenu.astro";
 const links = [
-  { href: "/#work", label: "עבודות" },
-  { href: "/#services", label: "שירותים" },
-  { href: "/#live", label: "שידור חי" },
-  { href: "/#process", label: "איך עובדים" },
-  { href: "/#about", label: "הרמון" },
-  { href: "/#faq", label: "שאלות" },
+  { href: u("/#work"), label: "עבודות" },
+  { href: u("/#services"), label: "שירותים" },
+  { href: u("/#live"), label: "שידור חי" },
+  { href: u("/#process"), label: "איך עובדים" },
+  { href: u("/#about"), label: "הרמון" },
+  { href: u("/#faq"), label: "שאלות" },
 ];
 ---
 <header class="site-header" data-header>
   <div class="site-header__bar wrap">
-    <a class="brand" href="/" aria-label={`${site.name} — לדף הבית`}>
-      <img class="logo-day" src="/brand/replay-logo-day-420.webp" srcset="/brand/replay-logo-day-420.webp 420w, /brand/replay-logo-day-840.webp 840w" sizes="160px" width="840" height="326" alt={site.name} decoding="async" />
-      <img class="logo-night" src="/brand/replay-logo-on-dark-420.webp" srcset="/brand/replay-logo-on-dark-420.webp 420w, /brand/replay-logo-on-dark-840.webp 840w" sizes="160px" width="802" height="312" alt={site.name} decoding="async" />
+    <a class="brand" href={u("/")} aria-label={`${site.name} — לדף הבית`}>
+      <img class="logo-day" src={u("/brand/replay-logo-day-420.webp")} srcset={`${u("/brand/replay-logo-day-420.webp")} 420w, ${u("/brand/replay-logo-day-840.webp")} 840w`} sizes="160px" width="840" height="326" alt={site.name} decoding="async" />
+      <img class="logo-night" src={u("/brand/replay-logo-on-dark-420.webp")} srcset={`${u("/brand/replay-logo-on-dark-420.webp")} 420w, ${u("/brand/replay-logo-on-dark-840.webp")} 840w`} sizes="160px" width="802" height="312" alt={site.name} decoding="async" />
     </a>
 
     <nav class="nav" aria-label="ניווט ראשי">
@@ -24,7 +25,7 @@ const links = [
       </button>
       <ul id="nav-menu" class="nav__list" role="list" data-nav-menu>
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-        <li class="nav__cta"><a class="btn btn--signal" href="/#contact" data-track="cta_click" data-track-label="header">להשארת פרטים</a></li>
+        <li class="nav__cta"><a class="btn btn--signal" href={u("/#contact")} data-track="cta_click" data-track-label="header">להשארת פרטים</a></li>
       </ul>
     </nav>
 

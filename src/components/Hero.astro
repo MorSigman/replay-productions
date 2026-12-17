@@ -195,6 +195,7 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
 </style>
 
 <script>
+  import { u } from "../lib/url";
   const root = document.querySelector<HTMLElement>("[data-multiview]");
   if (root) initMultiview(root);
 
@@ -219,7 +220,7 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
     let paused = false;
 
     // what the PGM is showing now; swapped into a tile on every cut
-    const thumb = (id: string) => `/media/work/${id}-480.webp`;
+    const thumb = (id: string) => u(`/media/work/${id}-480.webp`);
     let current = {
       id: watch.dataset.id!, title: watch.dataset.title!, vertical: watch.dataset.vertical!,
       meta: meta.textContent ?? "", short: title.dataset.short ?? watch.dataset.title!,
@@ -266,7 +267,7 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
 
       // the tile takes the video that was on the PGM
       Object.assign(d, { id: prev.id, title: prev.title, vertical: prev.vertical, meta: prev.meta, short: prev.short,
-        src: `/media/work/${prev.id}-960.webp`,
+        src: u(`/media/work/${prev.id}-960.webp`),
         srcset: `${thumb(prev.id)} 480w, /media/work/${prev.id}-960.webp 960w, /media/work/${prev.id}-1600.webp 1600w` });
       btn.querySelector("img")!.src = thumb(prev.id);
       const label = btn.querySelector("bdi")!;
@@ -278,8 +279,8 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
       layer.alt = "";
       layer.decoding = "async";
       layer.sizes = "(min-width: 1100px) 50vw, 100vw";
-      layer.srcset = `${thumb(next.id)} 480w, /media/work/${next.id}-960.webp 960w, /media/work/${next.id}-1600.webp 1600w`;
-      layer.src = `/media/work/${next.id}-960.webp`;
+      layer.srcset = `${thumb(next.id)} 480w, ${u(`/media/work/${next.id}-960.webp`)} 960w, ${u(`/media/work/${next.id}-1600.webp`)} 1600w`;
+      layer.src = u(`/media/work/${next.id}-960.webp`);
       const old = [...screen.querySelectorAll(".mv__layer")];
       const done = () => old.forEach((o) => o.remove());
       layer.addEventListener("animationend", done, { once: true });

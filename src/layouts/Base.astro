@@ -1,4 +1,5 @@
 ---
+import { u } from "../lib/url";
 import "@fontsource/ibm-plex-sans-hebrew/hebrew-400.css";
 import "@fontsource/ibm-plex-sans-hebrew/hebrew-600.css";
 import "@fontsource/ibm-plex-sans-hebrew/latin-400.css";
@@ -22,7 +23,7 @@ interface Props {
 }
 const { title, description, noindex = false, jsonLd = [], ogImage = "/og.jpg" } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
-const ogAbs = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
+const ogAbs = Astro.site ? new URL(u(ogImage), Astro.site).href : u(ogImage);
 ---
 <!doctype html>
 <html lang="he" dir="rtl">
@@ -50,9 +51,9 @@ const ogAbs = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
         if (a.motion) d.dataset.motion = "off";
       })();
     </script>
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={u("/favicon.ico")} sizes="48x48" />
+    <link rel="icon" href={u("/favicon-64.png")} type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href={u("/apple-touch-icon.png")} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="he_IL" />
     <meta property="og:site_name" content={site.name} />

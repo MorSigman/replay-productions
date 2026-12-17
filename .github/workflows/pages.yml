@@ -1,0 +1,51 @@
+# Builds the Astro site and deploys it to GitHub Pages (demo, noindex).
+# Based on https://docs.astro.build/en/guides/deploy/github/ and
+# https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+# Requires Settings → Pages → Source: "GitHub Actions".
+# A push only builds and checks. Publishing is manual (Actions → "Deploy to GitHub Pages" →
+# Run workflow) and happens only after the owner approves the content for public view.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [upgrade/premium-dark]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+        env:
+          PAGES_SITE: https://morsigman.github.io
+          PAGES_BASE: /replay-productions
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

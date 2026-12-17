@@ -1,3 +1,4 @@
+import { u } from "./url";
 import work from "../data/work.json";
 import meta from "../data/vimeo-meta.json";
 
@@ -50,5 +51,5 @@ export function formatDuration(sec: number): string {
 /** ISO-8601 duration for schema.org */
 export const isoDuration = (sec: number) => `PT${Math.floor(sec / 60)}M${sec % 60}S`;
 
-export const img = (id: string, w: 480 | 960 | 1600) => `/media/work/${id}-${w}.webp`;
+export const img = (id: string, w: 480 | 960 | 1600) => u(`/media/work/${id}-${w}.webp`);
 export const srcset = (id: string) => `${img(id, 480)} 480w, ${img(id, 960)} 960w, ${img(id, 1600)} 1600w`;

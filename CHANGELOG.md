@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: GitHub Pages deployment
+
+- The old Pages build failed because Pages ran Jekyll on the raw Astro source. Added `.github/workflows/pages.yml` (official Astro/GitHub flow: build with Node, upload `dist`, `deploy-pages`). Push = build and `astro check`; deploy = manual run.
+- `site`/`base` come from `PAGES_SITE`/`PAGES_BASE` in that build only; local and Vercel builds are unchanged. All paths (images, logos, favicons, links, hero script, JSON-LD) go through `u()` in `src/lib/url.ts`.
+- noindex stays on: indexing still depends on `url` in `site.json`, which is empty.
+- Accessibility statement shows the accessibility phone number it dials.
+
 ## Unreleased: original design restored, day/night mode, accessibility menu
 
 The owner preferred the original light design. It is back as day mode; the dark rounds are archived in Git (tag `restore/round2-dark-2026-12-16`). Everything that was not visual stayed: CSP and headers, accessibility fixes, legal pages and form notice, noindex guard, measurement layer, logo-approval pipeline, logo without the white box.

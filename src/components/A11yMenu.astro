@@ -1,4 +1,5 @@
 ---
+import { u } from "../lib/url";
 // Accessibility settings, opened from a button in the header (never a floating
 // widget). It adds user options on top of the site's built-in accessibility;
 // it is not a substitute for it. Settings live in localStorage ("replay:a11y")
@@ -34,7 +35,7 @@
 
     <div class="a11y__foot">
       <button type="button" class="a11y__reset" data-a11y-reset>איפוס הגדרות</button>
-      <a href="/accessibility">הצהרת הנגישות</a>
+      <a href={u("/accessibility")}>הצהרת הנגישות</a>
     </div>
   </div>
 </div>

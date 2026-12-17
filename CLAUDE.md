@@ -21,6 +21,7 @@ Hebrew RTL marketing site for an event-video production company (owner: Hermon A
 
 ## Git
 
-- **The GitHub repository is public and GitHub Pages builds from `upgrade/premium-dark`.** A push to that branch is a publication attempt. Push only with the owner's explicit approval, or to a branch Pages does not build.
+- **The GitHub repository is public.** GitHub Pages deploys through `.github/workflows/pages.yml`: a push to `upgrade/premium-dark` only builds; the deploy job runs only on a manual "Run workflow", after the owner approves the content. Never make it deploy on push without that approval.
+- **Paths:** write site-relative URLs through `u()` from `src/lib/url.ts` (`u("/brand/x.webp")`, `u("/#contact")`), never a bare `"/..."`: the Pages build lives under `/replay-productions`.
 
 Work happens on branch `upgrade/premium-dark`. Do not push to `main` or deploy to Production without explicit approval: it may auto-deploy.

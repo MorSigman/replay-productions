@@ -1,4 +1,5 @@
 ---
+import { u } from "../lib/url";
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import Credits from "../components/Credits.astro";
@@ -15,7 +16,7 @@ import site from "../data/site.json";
 import { faqs } from "../data/faq";
 import { items, multiview, img, isoDuration } from "../lib/work";
 
-const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+const abs = (p: string) => (Astro.site ? new URL(u(p), Astro.site).href : u(p));
 const jsonLd = [
   {
     "@context": "https://schema.org",
