@@ -1,22 +1,31 @@
 ---
-// Short lead form that opens once per visit, 5 seconds after arrival.
+// A small panel in the bottom-left corner, 5 seconds after arrival, once per visit.
+// Not a modal: no backdrop, no focus move, the page stays usable behind it.
 // Submission, validation and the "not connected" message come from the shared
 // form script in Contact.astro (it drives every [data-lead-form]).
 import site from "../data/site.json";
 import { u } from "../lib/url";
+import Brand from "./Brand.astro";
+import ContactLinks from "./ContactLinks.astro";
 const endpoint = site.form.endpoint;
 ---
-<dialog class="lead" aria-labelledby="lead-title" aria-describedby="lead-text" data-lead-popup>
-  <div class="lead__card">
-    <button class="lead__close" type="button" aria-label="סגירת החלון" data-lead-close>
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<aside class="lead" aria-labelledby="lead-title" hidden data-lead-popup>
+  <button class="lead__close" type="button" aria-label="סגירת החלונית" data-lead-close>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <div class="lead__body">
+    <h2 id="lead-title" class="lead__title">נדבר על האירוע שלכם?</h2>
+    <p class="lead__text">השאירו פרטים או פנו ישירות, ונחזור עם הצעת מחיר.</p>
+
+    <ContactLinks compact />
+
+    <button class="lead__toggle" type="button" aria-expanded="false" aria-controls="lead-form-wrap" data-lead-toggle>
+      להשארת פרטים
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
 
-    <div class="lead__body">
-      <p class="lead__kicker"><span class="tally" aria-hidden="true"></span><span lang="en">{site.name}</span></p>
-      <h2 id="lead-title" class="lead__title" tabindex="-1" autofocus>יש לכם אירוע בקרוב?</h2>
-      <p id="lead-text" class="lead__text">השאירו שם ודרך ליצירת קשר, ונחזור אליכם עם הצעת מחיר מפורטת.</p>
-
+    <div id="lead-form-wrap" class="lead__wrap" hidden data-lead-wrap>
       <form class="lead__form" novalidate data-lead-form="popup" data-endpoint={endpoint} aria-describedby="p-req">
         <div class="lead__summary" tabindex="-1" data-error-summary hidden>
           <h3>צריך לתקן כמה שדות:</h3>
@@ -29,17 +38,15 @@ const endpoint = site.form.endpoint;
           <input id="p-name" name="name" type="text" autocomplete="name" required aria-describedby="p-name-err" />
           <p class="lead__err" id="p-name-err" data-err-for="name"></p>
         </div>
-        <div class="lead__row">
-          <div class="lead__field">
-            <label for="p-phone">טלפון</label>
-            <input id="p-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" aria-describedby="p-phone-err p-req" />
-            <p class="lead__err" id="p-phone-err" data-err-for="phone"></p>
-          </div>
-          <div class="lead__field">
-            <label for="p-email">אימייל</label>
-            <input id="p-email" name="email" type="email" autocomplete="email" dir="ltr" aria-describedby="p-email-err p-req" />
-            <p class="lead__err" id="p-email-err" data-err-for="email"></p>
-          </div>
+        <div class="lead__field">
+          <label for="p-phone">טלפון</label>
+          <input id="p-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" aria-describedby="p-phone-err p-req" />
+          <p class="lead__err" id="p-phone-err" data-err-for="phone"></p>
+        </div>
+        <div class="lead__field">
+          <label for="p-email">אימייל</label>
+          <input id="p-email" name="email" type="email" autocomplete="email" dir="ltr" aria-describedby="p-email-err p-req" />
+          <p class="lead__err" id="p-email-err" data-err-for="email"></p>
         </div>
 
         <div class="hp" aria-hidden="true">
@@ -54,7 +61,7 @@ const endpoint = site.form.endpoint;
         <p class="lead__status" role="status" data-status></p>
 
         <p class="lead__legal">
-          הפרטים נמסרים ל־<span lang="en">{site.name}</span> ({site.owner}) רק כדי לחזור אליכם בעניין הפנייה. יחד איתם נשלחים הדף שממנו פניתם ותגי הקמפיין, אם היו. אין חובה חוקית למסור אותם. אפשר לבקש לעיין בהם, לתקן או למחוק אותם. כל הפרטים ב<a href={u("/privacy")}>מדיניות הפרטיות</a>.
+          הפרטים נמסרים ל־<Brand /> ({site.owner}) רק כדי לחזור אליכם בעניין הפנייה. יחד איתם נשלחים הדף שממנו פניתם ותגי הקמפיין, אם היו. אין חובה חוקית למסור אותם. אפשר לבקש לעיין בהם, לתקן או למחוק אותם. כל הפרטים ב<a href={u("/privacy")}>מדיניות הפרטיות</a>.
         </p>
       </form>
 
@@ -65,105 +72,114 @@ const endpoint = site.form.endpoint;
       </div>
     </div>
   </div>
-</dialog>
+</aside>
 
 <style>
-  .lead { padding: 0; border: 0; background: transparent; color: var(--ink); width: min(31rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: visible; }
-  .lead::backdrop { background: rgb(12 8 18 / 0.72); backdrop-filter: blur(4px); }
-  .lead[open] { animation: lead-in 360ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .lead[open]::backdrop { animation: lead-fade 300ms ease; }
-  @keyframes lead-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
-  @keyframes lead-fade { from { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .lead[open], .lead[open]::backdrop { animation: none; } }
-
-  .lead__card {
-    position: relative; max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain;
-    background: var(--surface); border-radius: var(--r-md);
-    border-block-start: 4px solid var(--signal);
-    box-shadow: 0 40px 90px -40px rgb(0 0 0 / 0.7);
+  .lead {
+    position: fixed; left: 1.5rem; bottom: 1.5rem; z-index: 45;
+    width: min(22.5rem, calc(100vw - 2rem)); max-height: calc(100dvh - var(--header-h) - 3rem);
+    overflow-y: auto; overscroll-behavior: contain;
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); border-block-start: 3px solid var(--signal); border-radius: var(--r-md);
+    box-shadow: 0 30px 60px -28px rgb(var(--shadow-rgb) / 0.55);
   }
-  .lead__body { padding: clamp(1.5rem, 1rem + 2vw, 2.25rem); display: grid; gap: var(--s-4); }
+  .lead:not([hidden]) { animation: lead-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes lead-in { from { opacity: 0; transform: translateY(24px); } }
+  @media (prefers-reduced-motion: reduce) { .lead:not([hidden]) { animation: none; } }
+
+  .lead__body { padding: var(--s-5); display: grid; gap: var(--s-3); }
   .lead__close {
-    position: absolute; inset-block-start: 0.75rem; inset-inline-end: 0.75rem; z-index: 1;
+    position: absolute; top: 0.4rem; left: 0.4rem;
     width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
-    border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
-    transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
+    border: 0; background: transparent; color: var(--ink-2); cursor: pointer;
   }
   .lead__close svg { width: 18px; height: 18px; }
-  @media (hover: hover) { .lead__close:hover { background: var(--ink); color: var(--surface); } }
+  @media (hover: hover) { .lead__close:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); } }
 
-  .lead__kicker { display: flex; align-items: center; gap: var(--s-2); font-size: var(--fs-small); font-weight: 600; color: var(--ink-2); padding-inline-end: 3rem; }
-  .lead__title { font-family: var(--font-display); font-size: clamp(2.4rem, 1.9rem + 2vw, 3.2rem); line-height: 0.95; }
-  .lead__title:focus { outline: none; }
-  .lead__text { color: var(--ink-2); }
+  .lead__title { font-family: var(--font-display); font-size: 2rem; line-height: 0.95; padding-inline-end: 2.5rem; }
+  .lead__text { color: var(--ink-2); font-size: var(--fs-small); }
 
-  .lead__form { display: grid; gap: var(--s-4); margin-block-start: var(--s-2); }
-  .lead__req { font-size: var(--fs-small); color: var(--ink-2); }
-  .lead__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
-  .lead__field { display: grid; gap: 0.35rem; align-content: start; }
-  .lead__field label { font-weight: 600; font-size: 0.95rem; }
+  .lead__toggle {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px; width: 100%;
+    border: 0; border-radius: 999px; background: var(--signal); color: var(--on-signal); font-weight: 700; cursor: pointer;
+  }
+  .lead__toggle svg { width: 20px; height: 20px; transition: transform var(--t-fast) ease; }
+  .lead__toggle[aria-expanded="true"] { background: transparent; color: var(--ink); border: 1.5px solid var(--control-line); }
+  .lead__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+  .lead__form { display: grid; gap: var(--s-3); }
+  .lead__req { font-size: var(--fs-tiny); color: var(--ink-2); }
+  .lead__field { display: grid; gap: 0.25rem; }
+  .lead__field label { font-weight: 600; font-size: 0.9rem; }
   .lead__field input {
-    width: 100%; min-height: 50px; padding: 0.7rem 0.9rem; font-size: 16px;
+    width: 100%; min-height: 46px; padding: 0.55rem 0.8rem; font-size: 16px;
     border: 1.5px solid var(--control-line); border-radius: 8px; background: var(--surface); color: var(--ink);
-    transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
   }
   .lead__field input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 45%, transparent); }
   .lead__field [aria-invalid="true"] { border-color: var(--danger); }
   .lead__err { color: var(--danger); font-size: var(--fs-small); font-weight: 500; }
   .lead__err:empty { display: none; }
-  .lead__summary { border: 2px solid var(--danger); border-radius: 8px; padding: var(--s-3) var(--s-4); }
-  .lead__summary h3 { font-size: 1rem; color: var(--danger); margin-block-end: var(--s-2); }
+  .lead__summary { border: 2px solid var(--danger); border-radius: 8px; padding: var(--s-3); }
+  .lead__summary h3 { font-size: 0.95rem; color: var(--danger); margin-block-end: var(--s-1); }
   .lead__summary ul { display: grid; gap: var(--s-1); margin: 0; }
   .lead__summary a { color: var(--danger); font-weight: 500; }
-  .lead__submit { width: 100%; }
+  .lead__submit { width: 100%; min-height: 48px; }
   .lead__submit[aria-busy="true"] { opacity: 0.75; cursor: progress; }
-  .lead__demo { font-size: var(--fs-small); color: var(--signal-ink); font-weight: 500; }
+  .lead__demo { font-size: var(--fs-tiny); color: var(--signal-ink); font-weight: 600; }
   .lead__status:empty { display: none; }
-  .lead__status { padding: var(--s-3) var(--s-4); border-radius: 8px; background: var(--danger-bg); color: var(--danger); font-weight: 500; }
-  .lead__legal { font-size: var(--fs-tiny); color: var(--ink-2); line-height: 1.55; }
+  .lead__status { padding: var(--s-2) var(--s-3); border-radius: 8px; background: var(--danger-bg); color: var(--danger); font-weight: 500; font-size: var(--fs-small); }
+  .lead__legal { font-size: var(--fs-tiny); color: var(--ink-2); line-height: 1.5; }
   .lead__legal a { color: var(--ink); }
   .hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-  .lead__done { display: grid; gap: var(--s-3); justify-items: start; padding-block: var(--s-4); }
-  .lead__done h3 { font-family: var(--font-display); font-size: 2.6rem; line-height: 0.95; }
-  .lead__done p { color: var(--ink-2); }
+  .lead__done { display: grid; gap: var(--s-2); justify-items: start; }
+  .lead__done h3 { font-family: var(--font-display); font-size: 2rem; line-height: 0.95; }
+  .lead__done p { color: var(--ink-2); font-size: var(--fs-small); }
   .lead__done:focus { outline: none; }
 
-  /* phone: a sheet from the bottom edge */
-  @media (max-width: 560px) {
-    .lead { width: 100%; max-width: none; margin: auto 0 0; max-height: 92dvh; }
-    .lead__card { max-height: 92dvh; border-radius: var(--r-md) var(--r-md) 0 0; padding-block-end: env(safe-area-inset-bottom); }
-    .lead[open] { animation-name: lead-up; }
-    @keyframes lead-up { from { transform: translateY(100%); } }
-    .lead__row { grid-template-columns: 1fr; }
+  /* phones: full width above the bottom CTA bar, never over the header */
+  @media (max-width: 760px) {
+    .lead { left: 0.75rem; right: 0.75rem; width: auto; bottom: calc(0.75rem + env(safe-area-inset-bottom)); max-height: calc(100dvh - var(--header-h) - 1.5rem); }
+    :global(html.mcta-on) .lead { bottom: calc(84px + env(safe-area-inset-bottom)); }
+    /* phones: keep the panel short so it does not cover the page */
+    .lead__text { display: none; }
+    .lead__title { font-size: 1.5rem; }
   }
-  :global(html:has(.lead[open])) { overflow: hidden; }
 </style>
 
 <script>
   import { track } from "../lib/track";
-  const dlg = document.querySelector<HTMLDialogElement>("[data-lead-popup]");
+  const panel = document.querySelector<HTMLElement>("[data-lead-popup]");
   const KEY = "replay:lead-popup"; // sessionStorage: once per visit
   const seen = () => { try { return sessionStorage.getItem(KEY) === "1"; } catch { return true; } };
 
-  if (dlg && typeof dlg.showModal === "function" && !seen()) {
-    // Never interrupt: another dialog is open, the visitor is typing, or the contact form is on screen.
-    let contactVisible = false;
-    const contact = document.querySelector("#contact");
-    if (contact) new IntersectionObserver(([e]) => (contactVisible = e.isIntersecting)).observe(contact);
-    const busy = () => !!document.querySelector("dialog[open]") || contactVisible || !!document.activeElement?.closest("input, textarea, select");
+  if (panel) {
+    const wrap = panel.querySelector<HTMLElement>("[data-lead-wrap]")!;
+    const toggle = panel.querySelector<HTMLButtonElement>("[data-lead-toggle]")!;
+    const close = () => { panel.hidden = true; };
 
-    const open = () => {
-      if (seen()) return;
-      if (busy()) { setTimeout(open, 4000); return; }
-      try { sessionStorage.setItem(KEY, "1"); } catch {}
-      dlg.showModal();
-      track("lead_popup_open");
-    };
-    setTimeout(open, 5000);
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      wrap.hidden = !open;
+      if (open) panel.querySelector<HTMLInputElement>("#p-name")?.focus(); // the visitor asked for the form
+    });
+    panel.querySelector("[data-lead-close]")?.addEventListener("click", close);
+    panel.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
-    dlg.querySelector("[data-lead-close]")?.addEventListener("click", () => dlg.close());
-    // click on the backdrop (the dialog box itself, outside the card) closes
-    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    if (!seen()) {
+      // Never interrupt: a dialog (video) is open, the visitor is typing, or the contact form is on screen.
+      let contactVisible = false;
+      const contact = document.querySelector("#contact");
+      if (contact) new IntersectionObserver(([e]) => (contactVisible = e.isIntersecting)).observe(contact);
+      const busy = () => !!document.querySelector("dialog[open]") || contactVisible || !!document.activeElement?.closest("input, textarea, select");
+      const show = () => {
+        if (seen()) return;
+        if (busy()) { setTimeout(show, 4000); return; }
+        try { sessionStorage.setItem(KEY, "1"); } catch {}
+        panel.hidden = false; // no focus move: the visitor keeps their place
+        track("lead_popup_open");
+      };
+      setTimeout(show, 5000);
+    }
   }
 </script>

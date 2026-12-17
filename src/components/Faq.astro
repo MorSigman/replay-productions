@@ -3,7 +3,10 @@ import { faqs } from "../data/faq";
 ---
 <section id="faq" class="faq section" aria-labelledby="faq-title">
   <div class="wrap faq__grid">
-    <h2 id="faq-title">שאלות לפני שמתחילים</h2>
+    <div class="faq__head">
+      <p class="script" aria-hidden="true" lang="en" dir="ltr">Frequently Asked Questions</p>
+      <h2 id="faq-title">שאלות נפוצות</h2>
+    </div>
     <div class="faq__list">
       {faqs.map((f) => (
         <details class="qa">
@@ -20,7 +23,7 @@ import { faqs } from "../data/faq";
 
 <style>
   .faq__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s-6) var(--s-8); align-items: start; }
-  .faq__grid h2 { position: sticky; top: calc(var(--header-h) + var(--s-6)); }
+  .faq__head { position: sticky; top: calc(var(--header-h) + var(--s-6)); }
   .faq__list { border-block-start: 2px solid var(--ink); }
   .qa { border-block-end: 1px solid var(--line); }
   .qa__q {

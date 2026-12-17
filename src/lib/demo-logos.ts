@@ -1,6 +1,6 @@
 // Neutral placeholder marks for the LOCAL logo-strip preview (npm run dev:logos).
 // They are made-up shapes labelled "לוגו לדוגמה" and resemble no real brand.
-// Credits.astro uses them only when import.meta.env.DEV is true, so a
+// Testimonials.astro uses them only when import.meta.env.DEV is true, so a
 // production build never contains them.
 const shapes = [
   '<circle cx="20" cy="20" r="13" fill="none" stroke="#6b7180" stroke-width="5"/>',

@@ -2,27 +2,45 @@
 import { u } from "../lib/url";
 import site from "../data/site.json";
 import { img } from "../lib/work";
+import Brand from "./Brand.astro";
+import work from "../data/work.json";
+// Counted from the portfolio itself (src/data/work.json): no outside numbers.
+const experience = work.categories
+  .map((c) => ({ label: c.label, count: work.items.filter((i) => i.category === c.key).length }))
+  .filter((e) => e.count > 0);
 ---
 <section id="about" class="about section" aria-labelledby="about-title">
   <div class="wrap about__grid">
     <div class="about__media">
-      <img class="about__wide" src={img("1134224240", 960)} srcset={`${img("1134224240", 960)} 960w, ${img("1134224240", 1600)} 1600w`} sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="900" alt="רקדנים על במה מוארת באירוע של BDO, מתוך סרטון של Re-play Productions" loading="lazy" decoding="async" />
+      <img class="about__wide" src={img("1134224240", 960)} srcset={`${img("1134224240", 960)} 960w, ${img("1134224240", 1600)} 1600w`} sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="900" alt="רקדנים על במה מוארת באירוע של BDO, מתוך סרטון של RE- PLAY הפקות צילום" loading="lazy" decoding="async" />
       <figure class="about__portrait">
         <img src={u("/media/people/hermon.webp")} width="300" height="300" alt={`${site.owner}, מייסד ${site.name}`} loading="lazy" decoding="async" />
         <figcaption><strong>{site.owner}</strong><br />{site.ownerRole}</figcaption>
       </figure>
     </div>
     <div class="about__text">
+      <p class="script" aria-hidden="true" lang="en" dir="ltr">Behind the Lens</p>
       <h2 id="about-title">מאחורי המצלמה: הרמון אזריפר</h2>
       <p class="lead">
-        <span lang="en">Re-play Productions</span> הוא בית ההפקות של הרמון אזריפר, צלם וידאו, במאי ומפיק.
+        אני צלם וידאו, במאי ומפיק, ו־<Brand /> הוא בית ההפקות שלי.
       </p>
       <p>
-        כצלם, כבמאי וכמפיק, הרמון מעורב בהפקה מהתכנון, דרך יום הצילום ועד העריכה. בארכיון של <span lang="en">Re-play Productions</span> יש כנסים מקצועיים גדולים, אירועים של חברות הייטק ותעשייה, סרטים לבתי חולים ולעמותות, והופעות על במות גדולות.
+        אני מעורב בכל הפקה מהתכנון, דרך יום הצילום ועד העריכה, כצלם, כבמאי וכמפיק. בארכיון שלי יש כנסים מקצועיים גדולים, אירועים של חברות הייטק ותעשייה, סרטים לבתי חולים ולעמותות, והופעות על במות גדולות.
       </p>
       <p>
-        השם אומר את זה: האירוע קורה פעם אחת. התפקיד שלנו הוא שיהיה לו <span lang="en">Re-play</span> שווה צפייה.
+        האירוע קורה פעם אחת. התפקיד שלי הוא שיהיה לו <span lang="en" dir="ltr">RE- PLAY</span> שווה צפייה.
       </p>
+
+      <div class="exp">
+        <p class="script script--sm" aria-hidden="true" lang="en" dir="ltr">Our Experience</p>
+        <h3 id="exp-title" class="exp__title">מה יש בתיק העבודות</h3>
+        <ul class="exp__list" role="list">
+          {experience.map((e) => (
+            <li><span class="exp__n num">{e.count}</span><span class="exp__l">{e.label}</span></li>
+          ))}
+        </ul>
+        <p class="exp__note">הספירה היא של העבודות שמוצגות באתר, מתוך הערוץ שלי ב־Vimeo.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -43,6 +61,13 @@ import { img } from "../lib/work";
   .about__text .lead { margin-block-end: var(--s-4); color: var(--ink); }
   .about__text p + p { margin-block-start: var(--s-4); }
   .about__text p { max-width: 54ch; color: var(--ink-2); }
+  .exp { margin-block-start: var(--s-7); padding-block-start: var(--s-5); border-block-start: 1px solid var(--line); }
+  .exp__title { font-size: 1.05rem; margin-block-end: var(--s-4); }
+  .exp__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: var(--s-4) var(--s-4); margin: 0; }
+  .exp__list li { display: grid; gap: var(--s-1); }
+  .exp__n { font-family: var(--font-display); font-size: 2.6rem; line-height: 0.9; color: var(--ink); }
+  .exp__l { font-size: var(--fs-small); color: var(--ink-2); }
+  .about__text .exp__note { font-size: var(--fs-tiny); margin-block-start: var(--s-4); }
   @media (max-width: 900px) {
     .about__grid { grid-template-columns: 1fr; }
     .about__portrait { inset-inline-end: var(--s-4); }

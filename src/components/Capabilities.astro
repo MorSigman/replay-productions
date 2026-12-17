@@ -1,0 +1,62 @@
+---
+// What the crew does technically, in one line each. Only capabilities the site
+// already states (Services, FAQ, Process). Not listed until the owner confirms:
+// 4K/Full HD, camera counts, any equipment brand. No signal-flow diagram here.
+const caps = [
+  { t: "צילום רב־מצלמתי", d: "כמה זוויות במקביל, כדי שבעריכה ובשידור יהיה ממה לבחור." },
+  { t: "שידור חי", d: "לאתר, ליוטיוב, לרשתות או לפלטפורמה של הארגון." },
+  { t: "ניידת שידור ואולפן נייד", d: "עמדת בקרה מלאה שמגיעה לאולם." },
+  { t: "בימוי וניתוב בזמן אמת", d: "חיתוך בין מצלמות, מצגות ודוברים מרחוק." },
+  { t: "הזנה למסכי האולם", d: "מה שקורה על הבמה, גדול וברור לכל הקהל." },
+  { t: "עריכה ופוסט־פרודקשן", d: "סרטון סיכום, הרצאות מלאות וגרסאות לרשתות." },
+];
+---
+<section id="capabilities" class="caps section" aria-labelledby="caps-title">
+  <div class="wrap">
+    <header class="caps__head">
+      <p class="script caps__script" aria-hidden="true" lang="en" dir="ltr">Technology &amp; Expertise</p>
+      <h2 id="caps-title">היכולות המקצועיות שלנו</h2>
+    </header>
+    <ul class="caps__grid" role="list">
+      {caps.map((c, i) => (
+        <li class="cap">
+          <span class="cap__n num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="cap__t">{c.t}</h3>
+          <p class="cap__d">{c.d}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .caps { background: var(--stage); color: #f3f1f6; }
+  .caps h2 { color: #f3f1f6; }
+  .caps__script { color: var(--script-on-stage); }
+  .caps__head { margin-block-end: var(--s-7); }
+  .caps__grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0;
+    border-block-start: 1px solid rgb(255 255 255 / 0.18);
+  }
+  .cap {
+    display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-2);
+    padding: var(--s-6) var(--s-5) var(--s-6) 0;
+    border-block-end: 1px solid rgb(255 255 255 / 0.18);
+  }
+  .cap:not(:nth-child(3n)) { border-inline-end: 1px solid rgb(255 255 255 / 0.18); }
+  .cap:not(:nth-child(3n + 1)) { padding-inline-start: var(--s-5); }
+  .cap__n { font-size: var(--fs-small); font-weight: 600; color: #ff9a52; letter-spacing: 0.08em; }
+  .cap__t { font-family: var(--font-display); font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.6rem); line-height: 0.95; color: #f3f1f6; }
+  .cap__d { color: var(--stage-ink-2); max-width: 32ch; }
+
+  @media (max-width: 900px) {
+    .caps__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cap { padding-inline: 0 var(--s-4) !important; border-inline-end: 0 !important; }
+    .cap:nth-child(odd) { border-inline-end: 1px solid rgb(255 255 255 / 0.18) !important; }
+    .cap:nth-child(even) { padding-inline-start: var(--s-4) !important; }
+  }
+  @media (max-width: 560px) {
+    .caps__grid { grid-template-columns: 1fr; }
+    .cap, .cap:nth-child(odd), .cap:nth-child(even) { border-inline-end: 0 !important; padding-inline: 0 !important; padding-block: var(--s-5); }
+  }
+</style>

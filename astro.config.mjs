@@ -12,6 +12,8 @@ export default defineConfig({
   site: process.env.PAGES_SITE || site.url || undefined,
   base: process.env.PAGES_BASE || undefined,
   output: "static",
+  // Hebrew lives at the root; an English edition would go under /en (no EN pages yet).
+  i18n: { locales: ["he", "en"], defaultLocale: "he", routing: { prefixDefaultLocale: false } },
   build: { inlineStylesheets: "always" }, // ~14KB of CSS: inlining removes the render-blocking request
   devToolbar: { enabled: false },
   markdown: { syntaxHighlight: false }, // no code blocks on the site; Shiki inline styles would conflict with the CSP

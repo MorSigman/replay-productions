@@ -217,3 +217,21 @@ Keep required fields to name + phone/email + event type; the rest optional or st
 - Hebrew-first RTL, one display typeface with real Hebrew support, restrained 2-3 color palette derived from the brand, large numbers for scale ("8 cameras / 3 halls / live").
 - Hero: short muted silent reel (loop) with a clear promise and two CTAs (get a quote / WhatsApp).
 - Sequence: hero -> clients + stats -> case grid with filter -> "how a live event runs" (tech + redundancy) -> services by event type -> process + FAQ with price guidance -> testimonials -> short qualifying form.
+
+## 2026-12-17: Go-Live and SAVS (real browser, desktop and mobile)
+
+| | Go-Live (go-live.co.il) | SAVS (savs.co.il) | RE- PLAY after this round |
+|---|---|---|---|
+| Hero | video of a control room | dark, logo only | live multiview: 8 different works |
+| Proof | "since 2008", testimonials | testimonials with name, role and company | experience counts from the real portfolio. Testimonials section ready, hidden until approved |
+| Contact | phone CTA, floating WhatsApp | phone link | WhatsApp, email and phone in the popup, contact section and footer (inactive until filled) |
+| Services | many separate pages | tiles with video imagery | four short rows with "מתאים ל" and a CTA, plus a capabilities band |
+| Extras | EN switch | blog, accessibility overlay | i18n groundwork only. No blog, no overlay |
+| Weight / axe | 7.1 MB, axe 11 issues | 941 KB, axe 11 issues | ~200 KB on mobile, axe 0 |
+
+**Not added, and why:**
+- **Blog:** no content plan.
+- **Accessibility overlay:** it does not fix code and is criticised by accessibility experts.
+- **"Since year X" and numbers:** not verified.
+- **Testimonials and logos:** not approved yet.
+- **Separate service pages:** the site is a single page for now.

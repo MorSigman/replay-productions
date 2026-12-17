@@ -1,7 +1,9 @@
 ---
+import Brand from "./Brand.astro";
 import { u } from "../lib/url";
 import site from "../data/site.json";
 import Todo from "./Todo.astro";
+import ContactLinks from "./ContactLinks.astro";
 const c = site.contact;
 const pv = site.providers;
 const endpoint = site.form.endpoint;
@@ -13,33 +15,13 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
 <section id="contact" class="contact section" aria-labelledby="contact-title">
   <div class="wrap contact__grid">
     <div class="contact__aside">
+      <p class="script" aria-hidden="true" lang="en" dir="ltr">Let's Talk</p>
       <h2 id="contact-title">ספרו לנו על ההפקה</h2>
       <p class="lead">ספרו לנו בקצרה על האירוע, ונחזור אליכם עם כמה שאלות ועם הצעת מחיר.</p>
       <div class="aside__block">
-        <h3>מה כדאי לכתוב</h3>
-        <ul role="list" class="aside__list">
-          <li>תאריך, מקום ושעות האירוע</li>
-          <li>כמה אולמות או במות מצלמים</li>
-          <li>אם צריך שידור חי או הזנה למסכים</li>
-          <li>מה רוצים לקבל בסוף: סיכום, הרצאות, גרסאות לרשתות</li>
-        </ul>
+        <h3>או ישירות</h3>
+        <ContactLinks />
       </div>
-      {!(c.phone || c.email || c.whatsapp) && (
-        <div class="aside__block">
-          <h3>או ישירות</h3>
-          <p><Todo what="טלפון, וואטסאפ ואימייל" /></p>
-        </div>
-      )}
-      {(c.phone || c.email || c.whatsapp) && (
-        <div class="aside__block">
-          <h3>או ישירות</h3>
-          <ul role="list" class="aside__list aside__list--plain">
-            {c.phone && <li><a href={`tel:${c.phone}`}><span dir="ltr" class="num">{c.phoneDisplay || c.phone}</span></a></li>}
-            {c.whatsapp && <li><a href={`https://wa.me/${c.whatsapp}?text=${encodeURIComponent("היי, הגעתי מהאתר ואשמח לדבר על הפקה")}`} target="_blank" rel="noopener">וואטסאפ</a></li>}
-            {c.email && <li><a href={`mailto:${c.email}`} dir="ltr">{c.email}</a></li>}
-          </ul>
-        </div>
-      )}
       <p class="aside__vimeo">
         רוצים לראות עוד לפני שכותבים? <a href={site.vimeo} target="_blank" rel="noopener">הארכיון המלא ב־Vimeo<span class="visually-hidden"> (נפתח בלשונית חדשה)</span></a>
       </p>
@@ -128,7 +110,7 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
 
         <label class="consent">
           <input type="checkbox" name="marketing" value="yes" />
-          <span>אשמח לקבל מדי פעם עדכונים ודברי פרסומת מ־<span lang="en">{site.name}</span> בדואר אלקטרוני לכתובת שמילאתי. זה לא חובה, ואפשר להסיר בכל עת.</span>
+          <span>אשמח לקבל מדי פעם עדכונים ודברי פרסומת מ־<Brand /> בדואר אלקטרוני לכתובת שמילאתי. זה לא חובה, ואפשר להסיר בכל עת.</span>
         </label>
 
         <div class="form__actions">
@@ -141,7 +123,7 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
         <p class="form__status" role="status" data-status></p>
 
         <p class="form__legal">
-          הפרטים נמסרים ל־<span lang="en">{site.name}</span> ({site.owner}) כדי לחזור אליכם בעניין הפנייה ולהכין הצעת מחיר. יחד איתם נשלחים הדף שממנו פניתם ותגי הקמפיין או האתר שהפנה אליכם, אם היו, כדי שנדע איזה ערוץ פרסום הביא את הפנייה. אין חובה חוקית למסור את הפרטים, אבל בלי שם ודרך ליצירת קשר לא נוכל לחזור אליכם. הפרטים יישמרו אצלנו ואצל {pv.form ? <>{pv.form}{pv.formCountry && <> ({pv.formCountry})</>}</> : "ספק שירות הטפסים שלנו"}, שמעביר אלינו את הפניות. אפשר לבקש לעיין בהם, לתקן או למחוק אותם בפנייה ל{rightsEmail ? <a href={`mailto:${rightsEmail}`} dir="ltr">{rightsEmail}</a> : <Todo what="אימייל לפניות פרטיות" />}. כל הפרטים ב<a href={u("/privacy")}>מדיניות הפרטיות</a>.
+          הפרטים נמסרים ל־<Brand /> ({site.owner}) כדי לחזור אליכם בעניין הפנייה ולהכין הצעת מחיר. יחד איתם נשלחים הדף שממנו פניתם ותגי הקמפיין או האתר שהפנה אליכם, אם היו, כדי שנדע איזה ערוץ פרסום הביא את הפנייה. אין חובה חוקית למסור את הפרטים, אבל בלי שם ודרך ליצירת קשר לא נוכל לחזור אליכם. הפרטים יישמרו אצלנו ואצל {pv.form ? <>{pv.form}{pv.formCountry && <> ({pv.formCountry})</>}</> : "ספק שירות הטפסים שלנו"}, שמעביר אלינו את הפניות. אפשר לבקש לעיין בהם, לתקן או למחוק אותם בפנייה ל{rightsEmail ? <a href={`mailto:${rightsEmail}`} dir="ltr">{rightsEmail}</a> : <Todo what="אימייל לפניות פרטיות" />}. כל הפרטים ב<a href={u("/privacy")}>מדיניות הפרטיות</a>.
         </p>
       </form>
 

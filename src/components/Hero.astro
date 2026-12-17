@@ -1,6 +1,6 @@
 ---
 import { multiview, img, srcset, formatDuration } from "../lib/work";
-// PGM shows one video and the six tiles show six others: nothing on the
+// PGM shows one video and the seven tiles show seven others: nothing on the
 // multiview is ever shown twice. Cutting to a tile swaps it with the PGM.
 const [pgm, ...tiles] = multiview;
 const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
@@ -8,7 +8,7 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <h1 id="hero-title" class="hero__title"><span>האירוע נגמר</span> <span>ה־<span lang="en">Re-play</span> נשאר</span></h1>
+      <h1 id="hero-title" class="hero__title"><span>האירוע נגמר</span> <span>ה־<span lang="en">RE- PLAY</span> נשאר</span></h1>
       <p class="lead hero__lead">
         בית הפקות וידאו לכנסים, ועידות, אירועי חברות ומופעים. צילום רב־מצלמתי, שידור חי מהאולם, וסרטונים שממשיכים לעבוד גם אחרי שהקהל הלך הביתה.
       </p>
@@ -73,9 +73,6 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
             </button>
           </li>
         ))}
-        <li class="mv__cell mv__cell--info" aria-hidden="true">
-          <span>בחרו מקור<br />כדי לחתוך אליו</span>
-        </li>
       </ul>
     </div>
   </div>
@@ -89,7 +86,7 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
     align-items: center;
   }
   .hero__title { font-size: var(--fs-display); margin-block-end: var(--s-5); }
-  /* two columns: the Latin "Re-play" line is wider, keep it clear of the multiview */
+  /* two columns: the Latin "RE- PLAY" line is wider, keep it clear of the multiview */
   @media (min-width: 1101px) { .hero__title { font-size: clamp(3.4rem, 1.2rem + 6vw, 7.6rem); } }
   .hero__title > span { display: block; white-space: nowrap; }
   .hero__lead { margin-block-end: var(--s-6); }
@@ -155,13 +152,18 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
   .mv__btn[hidden] { display: none; }
 
   .mv__sources { display: contents; }
-  .mv__cell { min-width: 0; }
+  .mv__cell { min-width: 0; position: relative; }
+  /* live tile: a muted player under the button; the still stays until playback starts */
+  .mv__tile-video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 3px; opacity: 0; pointer-events: none; transition: opacity 600ms ease; }
+  .mv__cell.is-live .mv__tile-video { opacity: 1; }
+  .mv__cell.is-live .mv__source { background: transparent; }
+  .mv__cell.is-live .mv__source img { opacity: 0; }
   /* side column: three stacked tiles that set the PGM height */
   .mv__cell--1, .mv__cell--2, .mv__cell--3 { grid-column: 4; }
   .mv__cell--1 { grid-row: 1; }
   .mv__cell--2 { grid-row: 2; }
   .mv__cell--3 { grid-row: 3; }
-  .mv__cell--4, .mv__cell--5, .mv__cell--6, .mv__cell--info { grid-row: 4; }
+  .mv__cell--4, .mv__cell--5, .mv__cell--6, .mv__cell--7 { grid-row: 4; }
 
   .mv__source {
     position: relative; display: block; width: 100%; padding: 0; border: 0;
@@ -174,12 +176,6 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
   .mv__source:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 2px #000; z-index: 1; }
   @media (hover: hover) { .mv__source:hover img { opacity: 1; transform: scale(1.04); } }
 
-  .mv__cell--info {
-    display: grid; place-items: center; text-align: center;
-    color: #a9adb6; font-size: var(--fs-tiny); line-height: 1.4;
-    border: 1px dashed #3a3d45; border-radius: 3px; aspect-ratio: 16 / 9;
-  }
-
   @media (max-width: 1100px) {
     .hero__grid { grid-template-columns: 1fr; }
     .hero__copy { max-width: 46rem; }
@@ -190,7 +186,7 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
     .mv__pgm { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 16 / 9; }
     .mv__cell--1, .mv__cell--2, .mv__cell--3 { grid-column: auto; grid-row: 2; }
     .mv__cell--4, .mv__cell--5, .mv__cell--6 { grid-row: 3; }
-    .mv__cell--info { display: none; }
+    .mv__cell--7 { display: none; }
     .mv__umd--pgm { font-size: 0.8rem; }
     .mv__controls { top: 0.5rem; inset-inline-end: 0.5rem; }
     .mv__btn span { font-size: 0.8rem; }
@@ -215,12 +211,21 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
 
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    const wide = matchMedia("(min-width: 768px)").matches;
+    const conn = (navigator as Navigator & { connection?: { effectiveType?: string } }).connection;
+    // phones play the PGM only on a fast connection; tiles stay stills there
+    const wide = matchMedia("(min-width: 768px)").matches || conn?.effectiveType === "4g";
     // the accessibility menu can switch motion off at any time (data-motion="off")
     const motionOff = () => reduceMotion || html.dataset.motion === "off";
     const wantsVideo = () => wide && !saveData && !motionOff();
 
     let frame: HTMLIFrameElement | null = null;
+    // strong desktops also run the three side tiles as muted video
+    const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+    const liveTiles = () => wantsVideo() && !paused && heroVisible && matchMedia("(min-width: 1100px)").matches
+      && (navigator.hardwareConcurrency ?? 0) >= 8 && (mem === undefined || mem >= 8)
+      && (!conn?.effectiveType || conn.effectiveType === "4g");
+    const tileFrames = new Map<HTMLIFrameElement, HTMLElement>();
+    let heroVisible = true;
     let paused = false;
 
     // what the PGM is showing now; swapped into a tile on every cut
@@ -236,7 +241,7 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
       if (!wantsVideo() || paused) return;
       frame?.remove();
       frame = document.createElement("iframe");
-      frame.src = `https://player.vimeo.com/video/${id}?background=1&muted=1&dnt=1&quality=720p`;
+      frame.src = playerUrl(id);
       frame.title = "וידאו רקע ללא סאונד";
       frame.tabIndex = -1;
       frame.setAttribute("aria-hidden", "true");
@@ -246,20 +251,58 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
       screen.appendChild(frame);
     }
 
+    const playerUrl = (id: string) => `https://player.vimeo.com/video/${id}?background=1&muted=1&dnt=1&autopause=0`;
+
+    function stopTile(cell: HTMLElement) {
+      cell.classList.remove("is-live");
+      cell.querySelector("iframe")?.remove();
+      for (const [f, c] of tileFrames) if (c === cell) tileFrames.delete(f);
+    }
+    function startTile(cell: HTMLElement) {
+      stopTile(cell);
+      if (!liveTiles()) return;
+      const f = document.createElement("iframe");
+      f.className = "mv__tile-video";
+      f.src = playerUrl(cell.querySelector<HTMLElement>("[data-source]")!.dataset.id!);
+      f.title = "וידאו רקע ללא סאונד";
+      f.tabIndex = -1;
+      f.setAttribute("aria-hidden", "true");
+      f.allow = "autoplay";
+      f.loading = "lazy";
+      tileFrames.set(f, cell);
+      cell.prepend(f);
+    }
+    const sideCells = () => sources.slice(0, 3).map((s) => s.parentElement as HTMLElement);
+    let tilesStarted = false;
+    function startTiles() {
+      if (tilesStarted || !liveTiles()) return;
+      tilesStarted = true;
+      sideCells().forEach((c, i) => window.setTimeout(() => { if (tilesStarted) startTile(c); }, 1200 * (i + 1)));
+    }
+    function stopTiles() { tilesStarted = false; sideCells().forEach(stopTile); }
+
     function stopVideo() {
       frame?.remove(); frame = null;
       pause.hidden = true;
     }
 
     window.addEventListener("message", (e) => {
-      if (e.origin !== "https://player.vimeo.com" || !frame || e.source !== frame.contentWindow) return;
+      if (e.origin !== "https://player.vimeo.com") return;
       let data: { event?: string };
       try { data = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
+      for (const [f, cell] of tileFrames) {
+        if (e.source !== f.contentWindow) continue;
+        if (data?.event === "ready") f.contentWindow?.postMessage(JSON.stringify({ method: "addEventListener", value: "play" }), "https://player.vimeo.com");
+        else if (data?.event === "play") cell.classList.add("is-live");
+        return;
+      }
+      if (!frame || e.source !== frame.contentWindow) return;
       if (data?.event === "ready") {
         frame.contentWindow?.postMessage(JSON.stringify({ method: "addEventListener", value: "play" }), "https://player.vimeo.com");
       } else if (data?.event === "play" && !frame.classList.contains("is-live")) {
         frame.classList.add("is-live");
         pause.hidden = false;
+        startTiles();
       }
     });
 
@@ -272,8 +315,10 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
       // the tile takes the video that was on the PGM
       Object.assign(d, { id: prev.id, title: prev.title, vertical: prev.vertical, meta: prev.meta, short: prev.short,
         src: u(`/media/work/${prev.id}-960.webp`),
-        srcset: `${thumb(prev.id)} 480w, /media/work/${prev.id}-960.webp 960w, /media/work/${prev.id}-1600.webp 1600w` });
+        srcset: `${thumb(prev.id)} 480w, ${u(`/media/work/${prev.id}-960.webp`)} 960w, ${u(`/media/work/${prev.id}-1600.webp`)} 1600w` });
       btn.querySelector("img")!.src = thumb(prev.id);
+      const cell = btn.parentElement as HTMLElement;
+      if (cell.querySelector("iframe")) startTile(cell);
       const label = btn.querySelector("bdi")!;
       label.textContent = prev.short;
       if (/^[\x20-\x7E]+$/.test(prev.short)) label.lang = "en"; else label.removeAttribute("lang");
@@ -305,16 +350,24 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
     pause.addEventListener("click", () => {
       paused = !paused;
       pauseLabel.textContent = paused ? "הפעלת הווידאו ברקע" : "עצירת הווידאו ברקע";
-      if (paused) post("pause");
+      if (paused) { post("pause"); stopTiles(); }
       else if (frame) post("play");
       else loadVideo(current.id);
+      if (!paused && frame?.classList.contains("is-live")) startTiles();
     });
 
     // accessibility menu: "stop motion" removes the background video, turning it back on restores it
     document.addEventListener("replay:a11y", () => {
-      if (motionOff()) stopVideo();
+      if (motionOff()) { stopVideo(); stopTiles(); }
       else if (!frame && !paused) loadVideo(current.id);
     });
+
+    // off-screen the tiles stop, to save CPU and data
+    new IntersectionObserver(([en]) => {
+      heroVisible = en.isIntersecting;
+      if (!heroVisible) stopTiles();
+      else if (frame?.classList.contains("is-live")) startTiles();
+    }).observe(root);
 
     if (wantsVideo()) {
       const start = () => loadVideo(current.id);

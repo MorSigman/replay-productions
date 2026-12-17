@@ -41,6 +41,7 @@ const c = site.contact;
       const on = pastHero && !atContact;
       bar.classList.toggle("is-on", on);
       bar.setAttribute("aria-hidden", String(!on));
+      document.documentElement.classList.toggle("mcta-on", on); // the lead panel sits above the bar
       links.forEach((a) => (a.tabIndex = on ? 0 : -1));
     };
     new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; update(); }).observe(hero);

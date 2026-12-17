@@ -1,4 +1,4 @@
-# Re-play Productions (ריפליי הפקות צילום)
+# RE- PLAY הפקות צילום
 
 Marketing site and landing page for an Israeli event-video production company: multi-camera conference filming, live streaming, stage shows and event recaps. Hebrew, right-to-left, static.
 
@@ -37,6 +37,8 @@ Marketing site and landing page for an Israeli event-video production company: m
 | `src/lib/track.ts` | measurement layer: events to `window.dataLayer` only, no tags loaded |
 | `src/styles/global.css` | design tokens for day (`:root`) and night (`[data-theme="dark"]`), accessibility settings, base styles |
 | `src/components/A11yMenu.astro` | accessibility settings menu in the header |
+| `src/components/ContactLinks.astro` | WhatsApp, email and phone from `site.json` → `contact`; inactive with an explanation while empty |
+| `src/data/testimonials.json` | approved client testimonials (the section stays hidden while empty) |
 | `src/lib/indexing.ts` | noindex unless `site.url` is set and the build is not a Preview |
 | `public/brand/` | the original logo (unchanged) and generated web versions |
 | `docs/` | research, legal, design decisions, reports, owner approvals |

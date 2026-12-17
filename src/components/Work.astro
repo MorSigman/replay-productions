@@ -1,4 +1,5 @@
 ---
+import Brand from "./Brand.astro";
 import site from "../data/site.json";
 import { items, categories, img, srcset, formatDuration } from "../lib/work";
 // "נבחרות" shows the first 14 (2 featured 2x2 + 12 cards = 5 full rows of 4);
@@ -9,9 +10,12 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
 <section id="work" class="work section" aria-labelledby="work-title">
   <div class="wrap">
     <header class="work__head">
-      <h2 id="work-title">עבודות נבחרות</h2>
+      <div>
+        <p class="script script--stage" aria-hidden="true" lang="en" dir="ltr">Selected Work</p>
+        <h2 id="work-title">עבודות נבחרות</h2>
+      </div>
       <p class="work__intro">
-        מבחר מהארכיון של <span lang="en">Re-play Productions</span>: סיכומי כנסים, הופעות, אירועי חברות וסרטי תדמית. לחיצה על עבודה פותחת אותה כאן, עם סאונד.
+        מבחר מהארכיון של <Brand />: סיכומי כנסים, הופעות, אירועי חברות וסרטי תדמית. לחיצה על עבודה פותחת אותה כאן, עם סאונד.
       </p>
     </header>
 
@@ -67,7 +71,7 @@ const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i)
     </ul>
 
     <div class="work__more">
-      <p>עוד עבודות, גם ישנות יותר, בערוץ ה־Vimeo של <span lang="en">Re-play Productions</span>.</p>
+      <p>עוד עבודות, גם ישנות יותר, בערוץ ה־Vimeo של <Brand />.</p>
       <a class="btn btn--on-dark btn--ghost" href={site.vimeo} target="_blank" rel="noopener">
         לארכיון המלא ב־Vimeo
         <span class="visually-hidden">(נפתח בלשונית חדשה)</span>

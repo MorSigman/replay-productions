@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased: brand and content upgrade (2026-12-17)
+
+- Brand name everywhere is "RE- PLAY הפקות צילום" (title, description, Open Graph, WebSite + Organization JSON-LD, content, forms, footer, legal pages). `Brand.astro` keeps the Latin part isolated so the order stays right in RTL.
+- New section order: Hero, Work, Services, Capabilities, About (with the experience counts), Client Stories, Process, FAQ, Contact.
+- English script headings (Allura, OFL, served locally) above the section headings.
+- Capabilities: six verified capabilities on the dark band, no equipment photos or unverified specs.
+- Client Stories: shown only with approved testimonials or logos; local demo only.
+- About: first person, experience counts computed from the works on the site.
+- Services: shorter rows with "מתאים ל" lists and a closing CTA; the card with children replaced by a wide conference hall (1242843113).
+- Removed: the "צילמנו לאחרונה" strip and the "מה כדאי לכתוב" list.
+- Process heading is "איך אנחנו עובדים". FAQ has six questions, including multi-camera and how to get a quote.
+- Lead popup is now a small non-modal panel in the bottom-left corner after 5 s, once per visit, no focus move, with direct contact icons and a collapsible form.
+- Direct contact (`ContactLinks.astro`): WhatsApp with a preset message, email with a subject, phone with a confirm dialog; inactive with an explanation until the owner fills `site.json`.
+- Header bigger (112 px, logo 92 px; 80/60 px on phones). Footer rebuilt with logo, name, links, contact icons and a dynamic year.
+- Hero: eight different videos (PGM plus seven tiles), automatic Vimeo quality instead of a 720p cap, `autopause=0`. On strong desktops the three side tiles also play muted, staggered, and stop off-screen; phones play the PGM only on a fast connection.
+- i18n groundwork: Astro `i18n` config (Hebrew at the root, `en` reserved); the `lang` prop in `Base.astro` sets `lang`, `dir` and `og:locale`. No English pages yet.
+
 ## Unreleased: design audit fixes (2026-12-17)
 
 - Removed the "שידור חי, מאחורי המסך" section (signal-flow diagram) and its menu links. Live broadcast stays as a service.

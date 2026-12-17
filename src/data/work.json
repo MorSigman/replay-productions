@@ -1,5 +1,5 @@
 {
-  "$comment": "תיק העבודות. כל פריט = סרטון אמיתי בערוץ ה-Vimeo של ריפליי. להוספת עבודה: מוסיפים פריט עם vimeo id ומריצים npm run media. category: conferences | stage | corporate | brand | social",
+  "$comment": "תיק העבודות. כל פריט = סרטון אמיתי בערוץ ה-Vimeo של RE- PLAY. להוספת עבודה: מוסיפים פריט עם vimeo id ומריצים npm run media. category: conferences | stage | corporate | brand | social",
   "categories": [
     {
       "key": "conferences",
@@ -219,6 +219,7 @@
     "863281956",
     "1242736736",
     "1233974931",
-    "1253259408"
+    "1191876490",
+    "702784165"
   ]
 }

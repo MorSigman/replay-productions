@@ -1,0 +1,65 @@
+---
+// "לקוחות מספרים": real, written-approved testimonials (src/data/testimonials.json)
+// and approved client logos (src/data/clients.json). With neither, nothing renders.
+// `npm run dev:logos` shows clearly labelled placeholders locally; a build never does.
+import { u } from "../lib/url";
+import data from "../data/testimonials.json";
+import clients from "../data/clients.json";
+import { demoLogos } from "../lib/demo-logos";
+
+interface Item { quote: string; name: string; role?: string; org?: string; approved: boolean; approvedAt?: string }
+interface Logo { name: string; logo: string; approved: boolean; source: string; width?: number; height?: number }
+const demo = import.meta.env.DEV && process.env.DEMO_LOGOS === "1";
+const demoItems: Item[] = [
+  { quote: "כאן יופיע ציטוט אמיתי מלקוח, רק אחרי אישור בכתב לפרסום.", name: "שם הממליץ", role: "תפקיד", org: "ארגון", approved: true },
+  { quote: "המלצה שנייה לדוגמה. אורך טוב הוא שניים או שלושה משפטים.", name: "שם הממליץ", role: "תפקיד", org: "ארגון", approved: true },
+];
+const items = demo ? demoItems : (data.items as Item[]).filter((t) => t.approved && t.quote && t.name && t.approvedAt);
+const logos = demo ? demoLogos : (clients.logos as Logo[]).filter((l) => l.approved && l.source && l.logo);
+---
+{(items.length > 0 || logos.length > 0) && (
+  <section id="clients" class="stories section" aria-labelledby="stories-title">
+    <div class="wrap">
+      <header class="stories__head">
+        <p class="script" aria-hidden="true" lang="en" dir="ltr">Client Stories</p>
+        <h2 id="stories-title">לקוחות מספרים</h2>
+        {demo && <p class="stories__demo" role="note">תצוגת הדגמה מקומית: תוכן ולוגואים לדוגמה בלבד, לא לקוחות אמיתיים</p>}
+      </header>
+      {items.length > 0 && (
+        <ul class="stories__list" role="list">
+          {items.slice(0, 4).map((t) => (
+            <li class="story">
+              <figure>
+                <blockquote class="story__q"><p>{t.quote}</p></blockquote>
+                <figcaption class="story__by">
+                  <strong>{t.name}</strong>
+                  {(t.role || t.org) && <span>{[t.role, t.org].filter(Boolean).join(", ")}</span>}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )}
+      {logos.length > 0 && (
+        <ul class="stories__logos" role="list" aria-label="לקוחות שאישרו הצגת לוגו">
+          {logos.map((l) => (
+            <li><img src={u(l.logo)} alt={l.name} width={l.width ?? 160} height={l.height ?? 48} loading="lazy" decoding="async" /></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+  .stories__head { margin-block-end: var(--s-7); }
+  .stories__demo { margin-block-start: var(--s-3); font-size: var(--fs-small); color: var(--signal-ink); font-weight: 600; }
+  .stories__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s-7) var(--s-8); margin: 0; }
+  .story figure { margin: 0; display: grid; gap: var(--s-5); padding-inline-start: var(--s-5); border-inline-start: 2px solid var(--signal); }
+  .story__q { margin: 0; }
+  .story__q p { font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); line-height: 1.55; color: var(--ink); }
+  .story__by { display: grid; gap: 0.15rem; font-size: var(--fs-small); color: var(--ink-2); }
+  .story__by strong { color: var(--ink); font-size: 1rem; }
+  .stories__logos { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5) var(--s-7); margin: var(--s-8) 0 0; padding-block-start: var(--s-6); border-block-start: 1px solid var(--line); }
+  .stories__logos img { height: 32px; width: auto; max-width: 140px; object-fit: contain; }
+</style>

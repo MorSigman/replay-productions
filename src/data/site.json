@@ -1,16 +1,18 @@
 {
   "$comment": "פרטי העסק. שדה ריק = לא מוצג באתר. יש למלא רק מידע מאומת מבעל העסק.",
-  "name": "Re-play Productions",
-  "nameEn": "Re-play Productions",
+  "name": "RE- PLAY הפקות צילום",
   "owner": "הרמון אזריפר",
   "ownerRole": "צלם וידאו, במאי ומפיק",
   "url": "",
   "vimeo": "https://vimeo.com/user7974986",
   "contact": {
+    "$comment": "פרטי קשר ישירים. ריק = האפשרות מוצגת כלא פעילה עם הסבר. whatsapp: מספר בפורמט בינלאומי בלי + (למשל 972501234567). phone: לחיוג (למשל +972501234567), phoneDisplay: לתצוגה.",
     "phone": "",
     "phoneDisplay": "",
     "whatsapp": "",
+    "whatsappMessage": "שלום, אשמח לקבל פרטים לגבי צילום והפקת אירוע.",
     "email": "",
+    "emailSubject": "פנייה חדשה דרך אתר RE- PLAY הפקות צילום",
     "city": ""
   },
   "legal": {

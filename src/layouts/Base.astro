@@ -6,6 +6,7 @@ import "@fontsource/ibm-plex-sans-hebrew/latin-400.css";
 import "@fontsource/ibm-plex-sans-hebrew/latin-600.css";
 import "@fontsource/karantina/hebrew-700.css";
 import "@fontsource/karantina/latin-700.css";
+import "@fontsource/allura/latin-400.css"; // English script kicker above section titles
 import "../styles/global.css";
 import karantinaHe from "@fontsource/karantina/files/karantina-hebrew-700-normal.woff2?url";
 import plexHe from "@fontsource/ibm-plex-sans-hebrew/files/ibm-plex-sans-hebrew-hebrew-400-normal.woff2?url";
@@ -20,13 +21,15 @@ interface Props {
   noindex?: boolean;
   jsonLd?: object[];
   ogImage?: string;
+  /** groundwork for an English edition: pages under /en pass lang="en" */
+  lang?: "he" | "en";
 }
-const { title, description, noindex = false, jsonLd = [], ogImage = "/og.jpg" } = Astro.props;
+const { title, description, noindex = false, jsonLd = [], ogImage = "/og.jpg", lang = "he" } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
 const ogAbs = Astro.site ? new URL(u(ogImage), Astro.site).href : u(ogImage);
 ---
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang={lang} dir={lang === "he" ? "rtl" : "ltr"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -55,7 +58,7 @@ const ogAbs = Astro.site ? new URL(u(ogImage), Astro.site).href : u(ogImage);
     <link rel="icon" href={u("/favicon-64.png")} type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href={u("/apple-touch-icon.png")} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="he_IL" />
+    <meta property="og:locale" content={lang === "he" ? "he_IL" : "en_US"} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

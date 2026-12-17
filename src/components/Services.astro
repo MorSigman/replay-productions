@@ -4,38 +4,41 @@ const groups = [
   {
     title: "כנסים, ועידות ואירועים עסקיים",
     text: "צוות צילום שמכיר את סדר היום של כנס: מליאה, פאנלים, אולמות מקבילים, תערוכה ומסדרונות. מתעדים את מה שקורה על הבמה וגם את מה שקורה סביבה.",
-    list: ["כנסים גדולים וועידות מקצועיות", "כנסי הייטק", "תערוכות ואירועים עסקיים", "אירועי חברות וארגונים", "צילום רב־מצלמתי"],
+    fits: ["כנסים וועידות מקצועיות", "כנסי הייטק", "תערוכות", "אירועי חברות וארגונים"],
     image: "1139760326",
   },
   {
     title: "שידור חי וניידת שידור",
     text: "כשהאירוע צריך להגיע גם למי שלא באולם: שידור חי לפלטפורמות, הזנה למסכי האולם, וניתוב בין מצלמות, מצגות ודוברים מרחוק.",
-    list: ["שידורים חיים", "ניידת שידור", "מערכות ניתוב וידאו", "אולפן נייד"],
-    image: "702784165",
+    fits: ["אירועים עם קהל מרוחק", "אולמות עם מסכים", "פאנלים ודוברים מרחוק"],
+    image: "1026849523",
   },
   {
     title: "מופעים, הופעות והפקות במה",
     text: "צילום הופעה דורש לקרוא את הבמה: תאורה שמשתנה, אמן שזז, קהל שמגיב. מצלמים בכמה זוויות כדי שבעריכה יהיה ממה לבחור.",
-    list: ["מופעים והופעות מוזיקליות", "הפקות במה", "קליפים מוזיקליים", "תוכן וידאו למסכי הבמה"],
+    fits: ["מופעים והופעות מוזיקליות", "הפקות במה", "קליפים", "תוכן למסכי הבמה"],
     image: "967945664",
   },
   {
     title: "הפקה, בימוי ועריכה",
     text: "מהתסריט ועד הקובץ הסופי: סרטי תדמית, תוכן שיווקי וכתבות, וגם עריכה של חומרים שצולמו באירוע לסרטון סיכום ולגרסאות קצרות.",
-    list: ["בימוי והפקה", "סרטי תדמית ותוכן שיווקי", "צילום כתבות חדשותיות", "עריכת וידאו ופוסט־פרודקשן", "גרסאות קצרות ואנכיות לרשתות"],
-    image: "733918568",
+    fits: ["סרטי תדמית", "תוכן שיווקי וכתבות", "סרטוני סיכום", "גרסאות קצרות לרשתות"],
+    image: "1242843113",
   },
 ];
 ---
 <section id="services" class="services section" aria-labelledby="services-title">
   <div class="wrap">
     <header class="services__head">
-      <h2 id="services-title">מה מפיקים איתנו</h2>
+      <div>
+        <p class="script" aria-hidden="true" lang="en" dir="ltr">Our Expertise</p>
+        <h2 id="services-title">מה מפיקים איתנו</h2>
+      </div>
       <p class="lead">אפשר להזמין צילום בלבד, ואפשר להעביר אלינו את כל שרשרת הווידאו של האירוע: מהמצלמה, דרך השידור והמסכים, ועד הסרטון הערוך.</p>
     </header>
 
     <ol class="rows" role="list">
-      {groups.map((g) => (
+      {groups.map((g, i) => (
         <li class="row">
           <div class="row__media">
             <img src={img(g.image, 480)} srcset={`${img(g.image, 480)} 480w, ${img(g.image, 960)} 960w`} sizes="(min-width: 900px) 22vw, 40vw" width="480" height="270" alt="" loading="lazy" decoding="async" />
@@ -44,13 +47,19 @@ const groups = [
             <h3 class="row__title">{g.title}</h3>
             <p class="row__text">{g.text}</p>
           </div>
-          <ul class="row__list" role="list">
-            {g.list.map((x) => <li>{x}</li>)}
-          </ul>
+          <div class="row__fits">
+            <p class="row__fits-t" id={`fits-${i}`}>מתאים ל</p>
+            <ul class="row__list" role="list" aria-labelledby={`fits-${i}`}>
+              {g.fits.map((x) => <li>{x}</li>)}
+            </ul>
+          </div>
         </li>
       ))}
     </ol>
-    <p class="services__no">לא מצלמים חתונות ואירועים פרטיים. ההתמחות היא אירועים מקצועיים, במה ומסך.</p>
+    <div class="services__foot">
+      <p class="services__no">לא מצלמים חתונות ואירועים פרטיים.</p>
+      <p class="services__cta">לא בטוחים מה מתאים לאירוע שלכם? <a href="#contact" data-track="cta_click" data-track-label="services">ספרו לנו עליו ונחזור עם הצעה</a></p>
+    </div>
   </div>
 </section>
 
@@ -74,15 +83,19 @@ const groups = [
   .row__list { display: grid; gap: var(--s-2); margin: 0; padding-block-start: 0.4rem; }
   .row__list li { display: flex; gap: var(--s-3); align-items: baseline; font-weight: 500; }
   .row__list li::before { content: ""; width: 0.5rem; height: 2px; background: var(--signal); flex: none; transform: translateY(-0.3em); }
-  .services__no { margin-block-start: var(--s-6); color: var(--ink-2); font-size: var(--fs-small); }
+  .row__fits-t { font-size: var(--fs-small); color: var(--ink-2); margin-block-end: var(--s-2); }
+  .services__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s-3) var(--s-6); margin-block-start: var(--s-6); }
+  .services__no { color: var(--ink-2); font-size: var(--fs-small); }
+  .services__cta { font-weight: 600; }
+  .services__cta a { color: var(--ink); text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
   @media (max-width: 960px) {
     .services__head { grid-template-columns: 1fr; }
     .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
-    .row__list { grid-column: 2; }
+    .row__fits { grid-column: 2; }
   }
   @media (max-width: 600px) {
     .row { grid-template-columns: 1fr; gap: var(--s-4); }
-    .row__list { grid-column: auto; }
+    .row__fits { grid-column: auto; }
   }
 </style>

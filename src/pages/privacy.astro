@@ -1,4 +1,5 @@
 ---
+import Brand from "../components/Brand.astro";
 // Written for this site's actual data flows (docs/legal/legal-research.md, section I.2).
 // Every fact that only the owner can supply comes from site.json and shows a
 // visible <Todo> until it is filled in.
@@ -15,7 +16,7 @@ const privacyEmail = legal.privacyEmail || c.email;
 
   <h2>מי אחראי על המידע</h2>
   <ul>
-    <li><span lang="en">{site.name}</span>, בבעלות {site.owner}.</li>
+    <li><Brand />, בבעלות {site.owner}.</li>
     <li>{legal.businessIdLabel}: {legal.businessId ? <span class="num">{legal.businessId}</span> : <Todo what="מספר עוסק" />}</li>
     <li>כתובת למכתבים: {legal.mailingAddress || <Todo what="כתובת או עיר למכתבים" />}</li>
     <li>אימייל לפניות פרטיות: {privacyEmail ? <a href={`mailto:${privacyEmail}`} dir="ltr">{privacyEmail}</a> : <Todo what="אימייל" />}</li>
