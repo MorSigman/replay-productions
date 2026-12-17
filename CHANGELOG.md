@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: no labels on info lines, stacked FAQ (2026-12-17)
+
+- Services and Process: the "מתאים ל:" and "כולל:" labels were removed; only the orange comma-separated line stays, right under each small title (Process moved it above the description).
+- FAQ: the heading is now on top and the questions below it, like the other sections (no side column).
+- Contact form is shorter: type, need and date share one row, a 2-line details box, tighter spacing (section 1075→851px at 1440, 1757→1487px at 390). On phones name and phone sit side by side.
+- Lead popup: a reload shows it again until the visitor closes it (before, it was marked as seen the moment it appeared).
+
 ## Unreleased: Re-Play name, shorter lead forms, new service images (2026-12-17)
 
 - Brand name is now "Re-Play הפקות צילום" (owner decision): one hyphen, no spaces, everywhere including the hero ("ה-Re-Play נשאר"), titles, schema and docs.

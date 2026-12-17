@@ -170,7 +170,6 @@ h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; }
 .section-head { max-width: 56rem; margin-block-end: var(--s-7); }
 /* "מתאים ל" / "כולל:": one accent line of plain, comma-separated text (no chips, no bullets) */
 .fits { color: var(--signal-ink); font-weight: 600; line-height: 1.55; }
-.fits__t { font-weight: 700; }
 .section-head__lead { margin-block-start: var(--s-4); max-width: 52ch; font-size: var(--fs-lead); line-height: 1.6; color: var(--ink-2); }
 .script--stage { color: var(--script-on-stage); }
 .script--sm { font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2.1rem); }

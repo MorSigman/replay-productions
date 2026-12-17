@@ -134,11 +134,11 @@ const endpoint = site.form.endpoint;
 <script>
   import { track } from "../lib/track";
   const panel = document.querySelector<HTMLElement>("[data-lead-popup]");
-  const KEY = "replay:lead-popup"; // sessionStorage: once per visit
+  const KEY = "replay:lead-popup"; // sessionStorage: set when the visitor closes it, then not shown again this visit
   const seen = () => { try { return sessionStorage.getItem(KEY) === "1"; } catch { return true; } };
 
   if (panel) {
-    const close = () => { panel.hidden = true; };
+    const close = () => { panel.hidden = true; try { sessionStorage.setItem(KEY, "1"); } catch {} };
     panel.querySelector("[data-lead-close]")?.addEventListener("click", close);
     panel.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
@@ -151,7 +151,6 @@ const endpoint = site.form.endpoint;
       const show = () => {
         if (seen()) return;
         if (busy()) { setTimeout(show, 4000); return; }
-        try { sessionStorage.setItem(KEY, "1"); } catch {}
         panel.hidden = false; // no focus move: the visitor keeps their place
         track("lead_popup_open");
       };
