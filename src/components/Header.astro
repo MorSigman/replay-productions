@@ -5,7 +5,6 @@ import A11yMenu from "./A11yMenu.astro";
 const links = [
   { href: u("/#work"), label: "עבודות" },
   { href: u("/#services"), label: "שירותים" },
-  { href: u("/#live"), label: "שידור חי" },
   { href: u("/#process"), label: "איך עובדים" },
   { href: u("/#about"), label: "הרמון" },
   { href: u("/#faq"), label: "שאלות" },
@@ -52,7 +51,7 @@ const links = [
     display: flex; align-items: center; justify-content: space-between; gap: var(--s-5);
   }
   .brand { display: block; flex: 0 1 auto; min-width: 0; }
-  .brand img { width: auto; height: 60px; max-width: 100%; object-fit: contain; object-position: right center; }
+  .brand img { width: auto; height: 70px; max-width: 100%; object-fit: contain; object-position: right center; }
 
   .nav__list { display: flex; align-items: center; gap: clamp(0.75rem, 0.2rem + 1.2vw, 1.75rem); margin: 0; }
   .nav__list a:not(.btn) {

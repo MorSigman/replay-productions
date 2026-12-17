@@ -5,13 +5,13 @@ import Hero from "../components/Hero.astro";
 import Credits from "../components/Credits.astro";
 import Work from "../components/Work.astro";
 import Services from "../components/Services.astro";
-import LiveFlow from "../components/LiveFlow.astro";
 import Process from "../components/Process.astro";
 import About from "../components/About.astro";
 import Faq from "../components/Faq.astro";
 import Contact from "../components/Contact.astro";
 import MobileCta from "../components/MobileCta.astro";
 import VideoDialog from "../components/VideoDialog.astro";
+import LeadPopup from "../components/LeadPopup.astro";
 import site from "../data/site.json";
 import { faqs } from "../data/faq";
 import { items, multiview, img, isoDuration } from "../lib/work";
@@ -22,7 +22,6 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "Organization",
     name: site.name,
-    alternateName: site.nameEn,
     ...(Astro.site && { url: Astro.site.href }),
     logo: abs("/brand/replay-logo-transparent.png"),
     image: abs("/og.jpg"),
@@ -59,7 +58,7 @@ const jsonLd = [
 ];
 ---
 <Base
-  title="ריפליי הפקות צילום | וידאו ושידור חי לכנסים ואירועים"
+  title="Re-play Productions | וידאו ושידור חי לכנסים ואירועים"
   description="צילום רב־מצלמתי, שידור חי וניידת שידור לכנסים, ועידות ואירועי חברות. צפו בעבודות ושלחו פרטי הפקה, ונחזור עם הצעת מחיר מפורטת."
   jsonLd={jsonLd}
 >
@@ -68,11 +67,11 @@ const jsonLd = [
   <Credits />
   <Work />
   <Services />
-  <LiveFlow />
   <Process />
   <About />
   <Faq />
   <Contact />
   <MobileCta />
   <VideoDialog />
+  <LeadPopup />
 </Base>

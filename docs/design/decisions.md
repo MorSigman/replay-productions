@@ -1,5 +1,11 @@
 # החלטות עיצוב: ריפליי הפקות צילום
 
+## 2026-12-17: design audit
+
+- Brand name shown as "Re-play Productions" everywhere in visible text and SEO (owner request). The hero keeps its pun as "ה־Re-play נשאר".
+- The live signal-flow section was removed on request; nothing replaces it.
+- A lead popup was added on request. Guard rails: once per visit, 5 s delay, never interrupts typing, another dialog or the visible contact form.
+
 ## עדכון 2026-12-16: חזרה לעיצוב המקורי, עם מצב יום ולילה
 
 **ההחלטה:** בעלת הפרויקט בחרה לחזור לעיצוב המקורי (הבהיר) של האתר, כפי שהיה ב־commit `de80f45`, במקום שני סבבי העיצוב הכהה. העיצוב המקורי הוא מצב היום. מצב הלילה עוצב כגרסה של אותו עיצוב: אותה פריסה, אותן צורות (כפתורים מעוגלים), אותה כותרת, וערכי צבע מכדור הלוגו.

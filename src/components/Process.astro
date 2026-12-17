@@ -39,6 +39,8 @@ const steps = [
 </section>
 
 <style>
+  /* same background as Services right above it: one section gap, not two */
+  :global(#services) + .process { padding-block-start: 0; }
   .process__head {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end;
     gap: var(--s-5) var(--s-8); margin-block-end: var(--s-7);

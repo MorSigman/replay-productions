@@ -128,7 +128,7 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
 
         <label class="consent">
           <input type="checkbox" name="marketing" value="yes" />
-          <span>אשמח לקבל מדי פעם עדכונים ודברי פרסומת מ{site.name} בדואר אלקטרוני לכתובת שמילאתי. זה לא חובה, ואפשר להסיר בכל עת.</span>
+          <span>אשמח לקבל מדי פעם עדכונים ודברי פרסומת מ־<span lang="en">{site.name}</span> בדואר אלקטרוני לכתובת שמילאתי. זה לא חובה, ואפשר להסיר בכל עת.</span>
         </label>
 
         <div class="form__actions">
@@ -141,7 +141,7 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
         <p class="form__status" role="status" data-status></p>
 
         <p class="form__legal">
-          הפרטים נמסרים ל{site.name} ({site.owner}) כדי לחזור אליכם בעניין הפנייה ולהכין הצעת מחיר. יחד איתם נשלחים הדף שממנו פניתם ותגי הקמפיין או האתר שהפנה אליכם, אם היו, כדי שנדע איזה ערוץ פרסום הביא את הפנייה. אין חובה חוקית למסור את הפרטים, אבל בלי שם ודרך ליצירת קשר לא נוכל לחזור אליכם. הפרטים יישמרו אצלנו ואצל {pv.form ? <>{pv.form}{pv.formCountry && <> ({pv.formCountry})</>}</> : "ספק שירות הטפסים שלנו"}, שמעביר אלינו את הפניות. אפשר לבקש לעיין בהם, לתקן או למחוק אותם בפנייה ל{rightsEmail ? <a href={`mailto:${rightsEmail}`} dir="ltr">{rightsEmail}</a> : <Todo what="אימייל לפניות פרטיות" />}. כל הפרטים ב<a href={u("/privacy")}>מדיניות הפרטיות</a>.
+          הפרטים נמסרים ל־<span lang="en">{site.name}</span> ({site.owner}) כדי לחזור אליכם בעניין הפנייה ולהכין הצעת מחיר. יחד איתם נשלחים הדף שממנו פניתם ותגי הקמפיין או האתר שהפנה אליכם, אם היו, כדי שנדע איזה ערוץ פרסום הביא את הפנייה. אין חובה חוקית למסור את הפרטים, אבל בלי שם ודרך ליצירת קשר לא נוכל לחזור אליכם. הפרטים יישמרו אצלנו ואצל {pv.form ? <>{pv.form}{pv.formCountry && <> ({pv.formCountry})</>}</> : "ספק שירות הטפסים שלנו"}, שמעביר אלינו את הפניות. אפשר לבקש לעיין בהם, לתקן או למחוק אותם בפנייה ל{rightsEmail ? <a href={`mailto:${rightsEmail}`} dir="ltr">{rightsEmail}</a> : <Todo what="אימייל לפניות פרטיות" />}. כל הפרטים ב<a href={u("/privacy")}>מדיניות הפרטיות</a>.
         </p>
       </form>
 
@@ -231,8 +231,8 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
 
 <script>
   import { track, getAttribution } from "../lib/track";
-  const form = document.querySelector<HTMLFormElement>("[data-lead-form]");
-  if (form) initForm(form);
+  // Drives every lead form on the page: this one and the popup (LeadPopup.astro).
+  document.querySelectorAll<HTMLFormElement>("[data-lead-form]").forEach(initForm);
 
   function initForm(form: HTMLFormElement) {
     const summary = form.querySelector<HTMLElement>("[data-error-summary]")!;
@@ -240,11 +240,13 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
     const status = form.querySelector<HTMLElement>("[data-status]")!;
     const submit = form.querySelector<HTMLButtonElement>("[data-submit]")!;
     const submitLabel = form.querySelector<HTMLElement>("[data-submit-label]")!;
-    const done = document.querySelector<HTMLElement>("[data-done]")!;
+    const done = form.parentElement!.querySelector<HTMLElement>("[data-done]")!;
+    const label = submitLabel.textContent ?? "";
+    const formName = form.dataset.leadForm || "contact";
     const endpoint = form.dataset.endpoint ?? "";
     const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement;
 
-    const rules: [string, (f: FormData) => string][] = [
+    const allRules: [string, (f: FormData) => string][] = [
       ["name", (f) => (String(f.get("name") ?? "").trim().length < 2 ? "נא לכתוב שם מלא." : "")],
       ["phone", (f) => {
         const p = String(f.get("phone") ?? "").trim();
@@ -260,6 +262,7 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
       }],
       ["type", (f) => (!f.get("type") ? "נא לבחור את סוג ההפקה." : "")],
     ];
+    const rules = allRules.filter(([n]) => form.elements.namedItem(n)); // the popup has no "type"
 
     function showErrors(errs: [string, string][]) {
       form.querySelectorAll("[data-err-for]").forEach((p) => (p.textContent = ""));
@@ -296,7 +299,7 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
     function setBusy(busy: boolean) {
       submit.setAttribute("aria-busy", String(busy));
       submit.disabled = busy;
-      submitLabel.textContent = busy ? "שולחים…" : "שליחת פרטי ההפקה";
+      submitLabel.textContent = busy ? "שולחים…" : label;
     }
 
     form.addEventListener("submit", async (e) => {
@@ -320,7 +323,7 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
       const attribution = getAttribution();
       // Marketing consent record (s.30A): when, and which wording was shown. The form provider's own timestamp is the primary record.
       const consent = data.get("marketing") && { consentAt: new Date().toISOString(), consentTextVersion: "2026-12-16" };
-      const body = { ...payload, ...consent, source: location.origin + location.pathname, ...(Object.keys(attribution).length && { attribution }) };
+      const body = { ...payload, ...consent, form: formName, source: location.origin + location.pathname, ...(Object.keys(attribution).length && { attribution }) };
 
       setBusy(true);
       try {
@@ -330,12 +333,12 @@ const needs = ["צילום רב־מצלמתי", "שידור חי", "ניידת �
           body: JSON.stringify(body),
         });
         if (!res.ok) throw new Error(String(res.status));
-        track("lead_form_success", { production_type: String(data.get("type") ?? "") });
+        track("lead_form_success", { form: formName, production_type: String(data.get("type") ?? "") });
         form.hidden = true;
         done.hidden = false;
         done.focus();
       } catch (err) {
-        track("lead_form_error", { reason: err instanceof Error ? err.message : "network" });
+        track("lead_form_error", { form: formName, reason: err instanceof Error ? err.message : "network" });
         status.textContent = "השליחה נכשלה בגלל תקלה בחיבור. הפרטים שמילאתם נשמרו בטופס. נסו שוב בעוד רגע.";
       } finally {
         setBusy(false);

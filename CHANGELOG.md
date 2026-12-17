@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: design audit fixes (2026-12-17)
+
+- Removed the "שידור חי, מאחורי המסך" section (signal-flow diagram) and its menu links. Live broadcast stays as a service.
+- Lead popup (`LeadPopup.astro`): opens 5 s after arrival, once per visit (sessionStorage), never over another dialog, while typing or while the contact form is on screen. Native `<dialog>` (focus trap, Escape, backdrop click), bottom sheet on phones, both themes. Uses the same submit script as the contact form, so with no endpoint it says it is not connected (no fake success). Short privacy notice with a link to the policy; the privacy page mentions the popup flag.
+- Brand name in visible text, titles and SEO is now "Re-play Productions" (`site.name`). Hero: "האירוע נגמר / ה־Re-play נשאר", without full stops; 404 heading without a full stop.
+- Header: logo 60→70 px, header 80→88 px.
+- Hero: heading scaled in the two-column layout so the wider Latin line never touches the multiview; Latin tile titles truncate at their own end.
+- One section gap between Services and Process (same background).
+
 ## Unreleased: GitHub Pages deployment
 
 - The old Pages build failed because Pages ran Jekyll on the raw Astro source. Added `.github/workflows/pages.yml` (official Astro/GitHub flow: build with Node, upload `dist`, `deploy-pages`). Push = build and `astro check`; deploy = manual run.
