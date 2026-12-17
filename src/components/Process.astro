@@ -30,7 +30,7 @@ const steps = [
           <span class="step__n num" aria-hidden="true">{i + 1}</span>
           <h3 class="step__t">{s.t}</h3>
           <p class="step__d">{s.d}</p>
-          <p class="step__out"><span class="step__out-t">כולל:</span> {s.out.join(", ")}</p>
+          <p class="fits step__out"><span class="fits__t">כולל:</span> {s.out.join(", ")}</p>
         </li>
       ))}
     </ol>
@@ -47,9 +47,7 @@ const steps = [
   }
   .step__t { font-family: var(--font-display); font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem); line-height: 0.95; margin-block-end: var(--s-3); }
   .step__d { color: var(--ink-2); margin-block-end: var(--s-5); max-width: 42ch; }
-  /* same voice as the "מתאים ל" line in Services: plain text, no chips */
-  .step__out { color: var(--ink-2); max-width: 42ch; }
-  .step__out-t { font-weight: 600; }
+  .step__out { max-width: 42ch; }
   @media (max-width: 900px) {
     .steps { grid-template-columns: 1fr; gap: var(--s-7); }
   }

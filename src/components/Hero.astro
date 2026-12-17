@@ -8,7 +8,7 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <h1 id="hero-title" class="hero__title"><span>האירוע נגמר</span> <span>ה-<bdi lang="en" dir="ltr">RE- PLAY</bdi> נשאר</span></h1>
+      <h1 id="hero-title" class="hero__title"><span>האירוע נגמר</span> <span>ה-<bdi lang="en" dir="ltr">Re-Play</bdi> נשאר</span></h1>
       <p class="lead hero__lead">
         בית הפקות וידאו לכנסים, ועידות, אירועי חברות ומופעים. צילום רב־מצלמתי, שידור חי מהאולם, וסרטונים שממשיכים לעבוד גם אחרי שהקהל הלך הביתה.
       </p>
@@ -90,8 +90,8 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
     .hero__grid { min-height: min(calc(100svh - var(--header-h) - 2.25 * var(--hero-pad)), 42rem); }
   }
   .hero__title { font-size: var(--fs-display); margin-block-end: var(--s-5); }
-  /* two columns: the Latin "RE- PLAY" line is wider, keep it clear of the multiview */
-  /* sized by its own column (the "ה-RE- PLAY נשאר" line is about 5em wide), so it never reaches the multiview */
+  /* two columns: the Latin "Re-Play" line is wider, keep it clear of the multiview */
+  /* sized by its own column (the "ה-Re-Play נשאר" line is about 5em wide), so it never reaches the multiview */
   .hero__copy { container-type: inline-size; }
   @media (min-width: 1101px), (min-width: 900px) and (orientation: landscape) { .hero__title { font-size: min(7.6rem, 18cqi); } }
   .hero__title > span { display: block; white-space: nowrap; }

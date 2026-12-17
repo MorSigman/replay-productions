@@ -220,7 +220,7 @@ Keep required fields to name + phone/email + event type; the rest optional or st
 
 ## 2026-12-17: Go-Live and SAVS (real browser, desktop and mobile)
 
-| | Go-Live (go-live.co.il) | SAVS (savs.co.il) | RE- PLAY after this round |
+| | Go-Live (go-live.co.il) | SAVS (savs.co.il) | Re-Play after this round |
 |---|---|---|---|
 | Hero | video of a control room | dark, logo only | live multiview: 8 different works |
 | Proof | "since 2008", testimonials | testimonials with name, role and company | experience counts from the real portfolio. Testimonials section ready, hidden until approved |

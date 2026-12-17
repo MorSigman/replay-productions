@@ -11,19 +11,19 @@ const groups = [
     title: "שידור חי וניידת שידור",
     text: "כשהאירוע צריך להגיע גם למי שלא באולם: שידור חי לפלטפורמות, הזנה למסכי האולם, וניתוב בין מצלמות, מצגות ודוברים מרחוק.",
     fits: ["אירועים עם קהל מרוחק", "אולמות עם מסכים", "פאנלים ודוברים מרחוק"],
-    image: "1026849523",
+    image: "702784165",
   },
   {
     title: "מופעים, הופעות והפקות במה",
     text: "צילום הופעה דורש לקרוא את הבמה: תאורה שמשתנה, אמן שזז, קהל שמגיב. מצלמים בכמה זוויות כדי שבעריכה יהיה ממה לבחור.",
     fits: ["מופעים והופעות מוזיקליות", "הפקות במה", "קליפים", "תוכן למסכי הבמה"],
-    image: "967945664",
+    image: "863281956",
   },
   {
     title: "הפקה, בימוי ועריכה",
     text: "מהתסריט ועד הקובץ הסופי: סרטי תדמית, תוכן שיווקי וכתבות, וגם עריכה של חומרים שצולמו באירוע לסרטון סיכום ולגרסאות קצרות.",
     fits: ["סרטי תדמית", "תוכן שיווקי וכתבות", "סרטוני סיכום", "גרסאות קצרות לרשתות"],
-    image: "1242843113",
+    image: "1221150721",
   },
 ];
 ---
@@ -36,20 +36,15 @@ const groups = [
     </header>
 
     <ol class="rows" role="list">
-      {groups.map((g, i) => (
+      {groups.map((g) => (
         <li class="row">
           <div class="row__media">
             <img src={img(g.image, 480)} srcset={`${img(g.image, 480)} 480w, ${img(g.image, 960)} 960w`} sizes="(min-width: 900px) 22vw, 40vw" width="480" height="270" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="row__body">
             <h3 class="row__title">{g.title}</h3>
+            <p class="fits"><span class="fits__t">מתאים ל:</span> {g.fits.join(", ")}</p>
             <p class="row__text">{g.text}</p>
-          </div>
-          <div class="row__fits">
-            <p class="row__fits-t" id={`fits-${i}`}>מתאים ל</p>
-            <ul class="row__list" role="list" aria-labelledby={`fits-${i}`}>
-              {g.fits.map((x) => <li>{x}</li>)}
-            </ul>
           </div>
         </li>
       ))}
@@ -65,30 +60,21 @@ const groups = [
   .rows { border-block-start: 2px solid var(--ink); margin: 0; }
   .row {
     display: grid; align-items: start;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: var(--s-6);
     padding-block: var(--s-6);
     border-block-end: 1px solid var(--line);
   }
   .row__media { border-radius: 6px; overflow: hidden; background: var(--line); aspect-ratio: 16 / 9; }
   .row__media img { width: 100%; height: 100%; object-fit: cover; }
-  .row__title { font-family: var(--font-display); font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem); font-weight: 700; line-height: 0.95; margin-block-end: var(--s-3); }
+  .row__title { font-family: var(--font-display); font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem); font-weight: 700; line-height: 0.95; margin-block-end: var(--s-2); }
+  .row .fits { margin-block-end: var(--s-3); max-width: 60ch; }
   .row__text { color: var(--ink-2); max-width: 48ch; }
-  .row__list { display: grid; gap: var(--s-2); margin: 0; padding-block-start: 0.4rem; }
-  .row__list li { display: flex; gap: var(--s-3); align-items: baseline; font-weight: 500; }
-  .row__list li::before { content: ""; width: 0.5rem; height: 2px; background: var(--signal); flex: none; transform: translateY(-0.3em); }
-  .row__fits-t { font-size: var(--fs-small); color: var(--ink-2); margin-block-end: var(--s-2); }
   .services__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s-3) var(--s-6); margin-block-start: var(--s-6); }
   .services__no { color: var(--ink-2); font-size: var(--fs-small); }
   .services__cta { font-weight: 600; }
   .services__cta a { color: var(--ink); text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
-  @media (max-width: 960px) {
-    .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
-    .row__fits { grid-column: 2; }
-  }
-  @media (max-width: 600px) {
-    .row { grid-template-columns: 1fr; gap: var(--s-4); }
-    .row__fits { grid-column: auto; }
-  }
+  @media (max-width: 960px) { .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; gap: var(--s-4); } }
 </style>

@@ -1,4 +1,4 @@
-# RE- PLAY הפקות צילום
+# Re-Play הפקות צילום
 
 Marketing site and landing page for an Israeli event-video production company: multi-camera conference filming, live streaming, stage shows and event recaps. Hebrew, right-to-left, static.
 

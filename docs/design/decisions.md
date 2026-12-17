@@ -1,4 +1,4 @@
-# החלטות עיצוב: RE- PLAY הפקות צילום
+# החלטות עיצוב: Re-Play הפקות צילום
 
 ## 2026-12-17: design audit
 
@@ -88,7 +88,7 @@
 
 ## 2026-12-17: שדרוג מותג ותוכן
 
-- **שם:** "RE- PLAY הפקות צילום", דרך `<Brand />`. החלק הלטיני מבודד ב־`dir="ltr"` כדי שבעברית הוא יופיע ראשון.
+- **שם:** "Re-Play הפקות צילום", דרך `<Brand />`. החלק הלטיני מבודד ב־`dir="ltr"` כדי שבעברית הוא יופיע ראשון.
 - **כותרות script:** Allura (OFL 1.1, מתארח מקומית דרך @fontsource).
   - נבחר מתוך עשרה פונטים: Great Vibes, Allura, Mrs Saint Delafield, Monsieur La Doulaise, Pinyon Script, Alex Brush, Herr Von Muellerhoff, Corinthia, Ephesis, Birthstone Bounce.
   - הוא מחובר, קריא ואלגנטי, ופחות שחוק מ־Great Vibes.

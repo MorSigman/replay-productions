@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: Re-Play name, shorter lead forms, new service images (2026-12-17)
+
+- Brand name is now "Re-Play הפקות צילום" (owner decision): one hyphen, no spaces, everywhere including the hero ("ה-Re-Play נשאר"), titles, schema and docs.
+- Services: "מתאים ל:" moved under each service title as one orange line of comma-separated text (shared `.fits` style, also used for "כולל:" in Process). Images: live broadcast back to 702784165, stage now 863281956 (large stage, LED screens, crowd), production now 1221150721.
+- About: the wide image is now 1233974931 instead of the dancers frame.
+- Work: removed the "עוד עבודות…" line (the Vimeo button stays).
+- Lead popup: a small corner message after 5 s with name, phone and a short note, plus a close button. Contact icons and the form toggle were removed.
+- Contact form trimmed to the essentials: name, phone, event type (required), what is needed (dropdown instead of chips), date and details (optional). Removed company, email, venue, audience size and the marketing consent; the privacy page now says no marketing mail is sent.
+
 ## Unreleased: layout, typography and hero fixes (2026-12-17)
 
 - Hero multiview: fixed a bug where the live side-tile iframes (created by script) missed the scoped CSS, rendered in normal flow and stretched the whole wall past the screen. The wall's width is now capped by the dynamic viewport height (`100svh` minus header), so it never runs below the fold or under the header. The main screen keeps the player box exactly 16:9 (container query units), and stills use `object-fit: contain`; there is no crop or zoom (hover scale removed). Two columns are kept on landscape screens from 900 px up. The heading size follows its own column (`cqi`), so it never touches the wall. Checked at 3840×2160 to 390×844.
