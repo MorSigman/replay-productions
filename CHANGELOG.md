@@ -1,5 +1,57 @@
 # Changelog
 
+## Unreleased: black, orange and white palette (2026-12-17)
+
+- Owner decision: no blue or violet. Day: page #f2f2f2, white surfaces, band #e4e4e4, ink #111, the Work band black (#0b0b0b). Night: #0a0a0a / #161616 / #1f1f1f, white text, the Work band and footer pure black. All tinted greys (#eceef1, #dde2ea, #15161a, the plum night values, the violet overlays) replaced; an automated scan finds no blue/violet colour left in src. The logo file is unchanged (it keeps its ring). axe 0 (day/night × 1440/390).
+
+## Unreleased: four works per view (2026-12-17)
+
+- Work: the intro line ("מבחר מהארכיון…") removed; the row shows 4 cards per view on desktop, 3 up to 1100px, about 1.25 on phones (`--per-view`). axe 0.
+
+## Unreleased: standard footer (2026-12-17)
+
+- Footer rebuilt as four columns: brand (logo, one-line description, "להשארת פרטים" button), navigation, services, contact (contact links + Vimeo). Bottom bar: copyright, privacy and accessibility links, and a "לראש העמוד" button (scrolls up and clears the #section). Orange top rule; two columns on tablets and phones. axe 0 (day/night × 1440/390).
+
+## Unreleased: back to the roomy layout, works row, hover tiles, top on reload (2026-12-17)
+
+- The "every section fits one screen" change was undone at the owner's request (too crowded): services rows, process, capabilities, about, contact and section spacing are back to the previous version.
+- Kept: Work shows its videos in one sideways row (scroll-snap, arrows on larger screens) with the previous text spacing. Card `position: relative` keeps the visually-hidden text inside the scroller.
+- FAQ fills one screen below the header, centred, with normal type sizes.
+- Hero: only the PGM plays by itself. A small tile plays muted in place while the mouse rests on it and stops when the mouse leaves; a click still cuts it to the PGM, where it plays. The hardware-gated auto-playing side tiles were removed.
+- A page reload always starts at the top (no #section kept), and the logo on the home page scrolls back to the top.
+- Lead popup: shown 5 s after every page load; closing hides it until the next load (it had stayed hidden for the whole tab after one close).
+
+## Unreleased: tighter sections, a different background per section (2026-12-17)
+
+- Section padding cut from up to 144px to up to 88px per side (`--section`), section-head gap 48→32px.
+- New token `--band` (day #dde2ea, night #1e1726). Order: hero paper, work violet, services surface, capabilities stage, about band, process surface, FAQ band, contact paper, so neighbouring sections never share a colour. axe 0 in day/night × 1440/390.
+- About: the wide image is now an owner-supplied AI illustration of a control room (`public/media/about/control-room-*.webp`), cropped to drop an AI-drawn copy of the logo with a misspelt name; alt text says it is an illustration (הדמיה).
+
+## Unreleased: no labels on info lines, stacked FAQ (2026-12-17)
+
+- Services and Process: the "מתאים ל:" and "כולל:" labels were removed; only the orange comma-separated line stays, right under each small title (Process moved it above the description).
+- FAQ: the heading is now on top and the questions below it, like the other sections (no side column).
+- Contact form is shorter: type, need and date share one row, a 2-line details box, tighter spacing (section 1075→851px at 1440, 1757→1487px at 390). On phones name and phone sit side by side.
+- Lead popup: a reload shows it again until the visitor closes it (before, it was marked as seen the moment it appeared).
+
+## Unreleased: Re-Play name, shorter lead forms, new service images (2026-12-17)
+
+- Brand name is now "Re-Play הפקות צילום" (owner decision): one hyphen, no spaces, everywhere including the hero ("ה-Re-Play נשאר"), titles, schema and docs.
+- Services: "מתאים ל:" moved under each service title as one orange line of comma-separated text (shared `.fits` style, also used for "כולל:" in Process). Images: live broadcast back to 702784165, stage now 863281956 (large stage, LED screens, crowd), production now 1221150721.
+- About: the wide image is now 1233974931 instead of the dancers frame.
+- Work: removed the "עוד עבודות…" line (the Vimeo button stays).
+- Lead popup: a small corner message after 5 s with name, phone and a short note, plus a close button. Contact icons and the form toggle were removed.
+- Contact form trimmed to the essentials: name, phone, event type (required), what is needed (dropdown instead of chips), date and details (optional). Removed company, email, venue, audience size and the marketing consent; the privacy page now says no marketing mail is sent.
+
+## Unreleased: layout, typography and hero fixes (2026-12-17)
+
+- Hero multiview: fixed a bug where the live side-tile iframes (created by script) missed the scoped CSS, rendered in normal flow and stretched the whole wall past the screen. The wall's width is now capped by the dynamic viewport height (`100svh` minus header), so it never runs below the fold or under the header. The main screen keeps the player box exactly 16:9 (container query units), and stills use `object-fit: contain`; there is no crop or zoom (hover scale removed). Two columns are kept on landscape screens from 900 px up. The heading size follows its own column (`cqi`), so it never touches the wall. Checked at 3840×2160 to 390×844.
+- Section heads: one shared `.section-head` (script line, Hebrew heading, intro, stacked on the same edge) replaces the two-column heads in Work, Services, Process and Capabilities.
+- Process: the white pill tags are now a plain "כולל:" line in the same colour as "מתאים ל" in Services.
+- About: removed the portfolio counts block ("מה יש בתיק העבודות") and its note.
+- Script headings use the logo orange (`--script`: #d4580e by day, the night signal orange by night). "Behind the Lens" was grey because a section rule overrode it.
+- Brand name: `<Brand prefix="ו" />` joins a Hebrew prefix with a mid-height hyphen (the maqaf sits at cap height and read as an inverted dash next to "RE-"). The Latin part is in `<bdi dir="ltr">`, and the whole name never breaks across lines.
+
 ## Unreleased: brand and content upgrade (2026-12-17)
 
 - Brand name everywhere is "RE- PLAY הפקות צילום" (title, description, Open Graph, WebSite + Organization JSON-LD, content, forms, footer, legal pages). `Brand.astro` keeps the Latin part isolated so the order stays right in RTL.

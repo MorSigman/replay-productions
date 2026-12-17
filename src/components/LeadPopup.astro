@@ -6,7 +6,6 @@
 import site from "../data/site.json";
 import { u } from "../lib/url";
 import Brand from "./Brand.astro";
-import ContactLinks from "./ContactLinks.astro";
 const endpoint = site.form.endpoint;
 ---
 <aside class="lead" aria-labelledby="lead-title" hidden data-lead-popup>
@@ -16,37 +15,29 @@ const endpoint = site.form.endpoint;
 
   <div class="lead__body">
     <h2 id="lead-title" class="lead__title">נדבר על האירוע שלכם?</h2>
-    <p class="lead__text">השאירו פרטים או פנו ישירות, ונחזור עם הצעת מחיר.</p>
+    <p class="lead__text">השאירו שם וטלפון ומשפט על האירוע, ונחזור אליכם עם הצעת מחיר.</p>
 
-    <ContactLinks compact />
-
-    <button class="lead__toggle" type="button" aria-expanded="false" aria-controls="lead-form-wrap" data-lead-toggle>
-      להשארת פרטים
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-
-    <div id="lead-form-wrap" class="lead__wrap" hidden data-lead-wrap>
+    <div class="lead__wrap">
       <form class="lead__form" novalidate data-lead-form="popup" data-endpoint={endpoint} aria-describedby="p-req">
         <div class="lead__summary" tabindex="-1" data-error-summary hidden>
           <h3>צריך לתקן כמה שדות:</h3>
           <ul role="list" data-error-list></ul>
         </div>
-        <p id="p-req" class="lead__req">שדות עם <span aria-hidden="true">*</span><span class="visually-hidden">כוכבית</span> הם חובה. מספיק טלפון או אימייל.</p>
+        <p id="p-req" class="visually-hidden">שדות עם כוכבית הם חובה.</p>
 
         <div class="lead__field">
-          <label for="p-name">שם מלא <span aria-hidden="true">*</span></label>
+          <label for="p-name">שם <span aria-hidden="true">*</span></label>
           <input id="p-name" name="name" type="text" autocomplete="name" required aria-describedby="p-name-err" />
           <p class="lead__err" id="p-name-err" data-err-for="name"></p>
         </div>
         <div class="lead__field">
-          <label for="p-phone">טלפון</label>
-          <input id="p-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" aria-describedby="p-phone-err p-req" />
+          <label for="p-phone">טלפון <span aria-hidden="true">*</span></label>
+          <input id="p-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required aria-describedby="p-phone-err" />
           <p class="lead__err" id="p-phone-err" data-err-for="phone"></p>
         </div>
         <div class="lead__field">
-          <label for="p-email">אימייל</label>
-          <input id="p-email" name="email" type="email" autocomplete="email" dir="ltr" aria-describedby="p-email-err p-req" />
-          <p class="lead__err" id="p-email-err" data-err-for="email"></p>
+          <label for="p-details">על האירוע בקצרה</label>
+          <textarea id="p-details" name="details" rows="2" placeholder="סוג האירוע, תאריך, מה צריך"></textarea>
         </div>
 
         <div class="hp" aria-hidden="true">
@@ -61,14 +52,14 @@ const endpoint = site.form.endpoint;
         <p class="lead__status" role="status" data-status></p>
 
         <p class="lead__legal">
-          הפרטים נמסרים ל־<Brand /> ({site.owner}) רק כדי לחזור אליכם בעניין הפנייה. יחד איתם נשלחים הדף שממנו פניתם ותגי הקמפיין, אם היו. אין חובה חוקית למסור אותם. אפשר לבקש לעיין בהם, לתקן או למחוק אותם. כל הפרטים ב<a href={u("/privacy")}>מדיניות הפרטיות</a>.
+          הפרטים נמסרים <Brand prefix="ל" /> ({site.owner}) רק כדי לחזור אליכם בעניין הפנייה. יחד איתם נשלחים הדף שממנו פניתם ותגי הקמפיין, אם היו. אין חובה חוקית למסור אותם. אפשר לבקש לעיין בהם, לתקן או למחוק אותם. כל הפרטים ב<a href={u("/privacy")}>מדיניות הפרטיות</a>.
         </p>
       </form>
 
       <div class="lead__done" data-done hidden tabindex="-1">
         <span class="tally" aria-hidden="true"></span>
         <h3>הפרטים התקבלו</h3>
-        <p>תודה. נחזור אליכם בטלפון או במייל שהשארתם.</p>
+        <p>תודה. נחזור אליכם בטלפון שהשארתם.</p>
       </div>
     </div>
   </div>
@@ -99,23 +90,15 @@ const endpoint = site.form.endpoint;
   .lead__title { font-family: var(--font-display); font-size: 2rem; line-height: 0.95; padding-inline-end: 2.5rem; }
   .lead__text { color: var(--ink-2); font-size: var(--fs-small); }
 
-  .lead__toggle {
-    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px; width: 100%;
-    border: 0; border-radius: 999px; background: var(--signal); color: var(--on-signal); font-weight: 700; cursor: pointer;
-  }
-  .lead__toggle svg { width: 20px; height: 20px; transition: transform var(--t-fast) ease; }
-  .lead__toggle[aria-expanded="true"] { background: transparent; color: var(--ink); border: 1.5px solid var(--control-line); }
-  .lead__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-
   .lead__form { display: grid; gap: var(--s-3); }
-  .lead__req { font-size: var(--fs-tiny); color: var(--ink-2); }
   .lead__field { display: grid; gap: 0.25rem; }
   .lead__field label { font-weight: 600; font-size: 0.9rem; }
-  .lead__field input {
+  .lead__field input, .lead__field textarea {
     width: 100%; min-height: 46px; padding: 0.55rem 0.8rem; font-size: 16px;
     border: 1.5px solid var(--control-line); border-radius: 8px; background: var(--surface); color: var(--ink);
   }
-  .lead__field input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 45%, transparent); }
+  .lead__field textarea { min-height: 0; resize: vertical; font: inherit; font-size: 16px; }
+  .lead__field input:focus, .lead__field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 45%, transparent); }
   .lead__field [aria-invalid="true"] { border-color: var(--danger); }
   .lead__err { color: var(--danger); font-size: var(--fs-small); font-weight: 500; }
   .lead__err:empty { display: none; }
@@ -143,39 +126,31 @@ const endpoint = site.form.endpoint;
     /* phones: keep the panel short so it does not cover the page */
     .lead__text { display: none; }
     .lead__title { font-size: 1.5rem; }
+    .lead__body { padding: var(--s-4); gap: var(--s-2); }
+    .lead__form { gap: var(--s-2); }
   }
 </style>
 
 <script>
   import { track } from "../lib/track";
   const panel = document.querySelector<HTMLElement>("[data-lead-popup]");
-  const KEY = "replay:lead-popup"; // sessionStorage: once per visit
-  const seen = () => { try { return sessionStorage.getItem(KEY) === "1"; } catch { return true; } };
+  // owner decision 2026-12-17: shown 5 s after every page load; closing hides it until the next load
+  let closed = false;
 
   if (panel) {
-    const wrap = panel.querySelector<HTMLElement>("[data-lead-wrap]")!;
-    const toggle = panel.querySelector<HTMLButtonElement>("[data-lead-toggle]")!;
-    const close = () => { panel.hidden = true; };
-
-    toggle.addEventListener("click", () => {
-      const open = toggle.getAttribute("aria-expanded") !== "true";
-      toggle.setAttribute("aria-expanded", String(open));
-      wrap.hidden = !open;
-      if (open) panel.querySelector<HTMLInputElement>("#p-name")?.focus(); // the visitor asked for the form
-    });
+    const close = () => { panel.hidden = true; closed = true; };
     panel.querySelector("[data-lead-close]")?.addEventListener("click", close);
     panel.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
-    if (!seen()) {
+    {
       // Never interrupt: a dialog (video) is open, the visitor is typing, or the contact form is on screen.
       let contactVisible = false;
       const contact = document.querySelector("#contact");
       if (contact) new IntersectionObserver(([e]) => (contactVisible = e.isIntersecting)).observe(contact);
       const busy = () => !!document.querySelector("dialog[open]") || contactVisible || !!document.activeElement?.closest("input, textarea, select");
       const show = () => {
-        if (seen()) return;
+        if (closed) return;
         if (busy()) { setTimeout(show, 4000); return; }
-        try { sessionStorage.setItem(KEY, "1"); } catch {}
         panel.hidden = false; // no focus move: the visitor keeps their place
         track("lead_popup_open");
       };

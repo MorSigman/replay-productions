@@ -1,5 +1,10 @@
 ---
-// The brand name as written in the logo: Latin "RE- PLAY", then Hebrew.
-// lang/dir on the Latin part keep the order right inside RTL text and help screen readers.
+// The brand name as written in the logo: Latin "Re-Play", then Hebrew.
+// <bdi dir="ltr"> isolates the Latin part so the RTL sentence keeps its order.
+// A Hebrew prefix (ה, ו, ל, מ…) is joined with a mid-height hyphen: the Hebrew
+// maqaf sits at cap height and reads as an inverted dash next to Latin "RE-".
+// The whole name never breaks across lines.
+interface Props { prefix?: string; hebrew?: boolean }
+const { prefix, hebrew = true } = Astro.props;
 ---
-<span class="brand-name"><span lang="en" dir="ltr">RE- PLAY</span> הפקות צילום</span>
+<span class="brand-name">{prefix && `${prefix}-`}<bdi lang="en" dir="ltr">Re-Play</bdi>{hebrew && " הפקות צילום"}</span>

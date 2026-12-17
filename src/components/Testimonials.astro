@@ -52,6 +52,7 @@ const logos = demo ? demoLogos : (clients.logos as Logo[]).filter((l) => l.appro
 )}
 
 <style>
+  .stories { background: var(--paper); }
   .stories__head { margin-block-end: var(--s-7); }
   .stories__demo { margin-block-start: var(--s-3); font-size: var(--fs-small); color: var(--signal-ink); font-weight: 600; }
   .stories__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s-7) var(--s-8); margin: 0; }

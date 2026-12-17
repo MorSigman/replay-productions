@@ -2,11 +2,11 @@
 import { faqs } from "../data/faq";
 ---
 <section id="faq" class="faq section" aria-labelledby="faq-title">
-  <div class="wrap faq__grid">
-    <div class="faq__head">
+  <div class="wrap">
+    <header class="section-head">
       <p class="script" aria-hidden="true" lang="en" dir="ltr">Frequently Asked Questions</p>
       <h2 id="faq-title">שאלות נפוצות</h2>
-    </div>
+    </header>
     <div class="faq__list">
       {faqs.map((f) => (
         <details class="qa">
@@ -22,9 +22,10 @@ import { faqs } from "../data/faq";
 </section>
 
 <style>
-  .faq__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s-6) var(--s-8); align-items: start; }
-  .faq__head { position: sticky; top: calc(var(--header-h) + var(--s-6)); }
-  .faq__list { border-block-start: 2px solid var(--ink); }
+  .faq { background: var(--band); }
+  /* fills one screen below the header, centred; type keeps its normal size */
+  .faq { min-height: calc(100svh - var(--header-h)); display: flex; flex-direction: column; justify-content: center; }
+  .faq__list { border-block-start: 2px solid var(--ink); max-width: 56rem; }
   .qa { border-block-end: 1px solid var(--line); }
   .qa__q {
     display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
@@ -36,8 +37,4 @@ import { faqs } from "../data/faq";
   .qa[open] .qa__q svg { transform: rotate(45deg); }
   .qa__a { color: var(--ink-2); padding-block-end: var(--s-5); max-width: 60ch; }
   @media (hover: hover) { .qa__q:hover span { text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; } }
-  @media (max-width: 900px) {
-    .faq__grid { grid-template-columns: 1fr; }
-    .faq__grid h2 { position: static; }
-  }
 </style>
