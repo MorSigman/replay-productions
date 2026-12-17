@@ -1,0 +1,50 @@
+---
+import site from "../data/site.json";
+const c = site.contact;
+---
+<div class="mcta" data-mcta aria-hidden="true">
+  <div class="mcta__bar">
+    {c.whatsapp && <a class="mcta__alt" tabindex="-1" href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener">וואטסאפ</a>}
+    {c.phone && <a class="mcta__alt" tabindex="-1" href={`tel:${c.phone}`}>התקשרו</a>}
+    <a class="btn btn--signal mcta__main" tabindex="-1" href="#contact" data-track="cta_click" data-track-label="mobile_bar">להשארת פרטים</a>
+  </div>
+</div>
+
+<style>
+  .mcta { display: none; }
+  @media (max-width: 760px) {
+    .mcta {
+      display: block; position: fixed; inset-inline: 0; bottom: 0; z-index: 40;
+      padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom));
+      background: var(--surface); /* solid: a fixed backdrop-filter cost ~1s of main thread on high-DPR phones */
+      box-shadow: 0 -8px 24px -16px rgb(var(--shadow-rgb) / 0.35);
+      border-block-start: 1px solid var(--line);
+      transform: translateY(110%); visibility: hidden;
+      transition: transform var(--t-med) var(--ease-out), visibility 0s linear var(--t-med);
+    }
+    .mcta.is-on { transform: none; visibility: visible; transition-delay: 0s; }
+    .mcta__bar { display: flex; gap: var(--s-2); }
+    .mcta__main { flex: 1; }
+    .mcta__alt { display: inline-flex; align-items: center; padding: 0 var(--s-4); min-height: 52px; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 600; text-decoration: none; }
+  }
+</style>
+
+<script>
+  // Shown on phones after the hero, hidden again when the contact form is on screen.
+  const bar = document.querySelector<HTMLElement>("[data-mcta]");
+  const hero = document.querySelector(".hero");
+  const contact = document.querySelector("#contact");
+  if (bar && hero && contact) {
+    let pastHero = false, atContact = false;
+    const links = [...bar.querySelectorAll<HTMLElement>("a")];
+    const update = () => {
+      const on = pastHero && !atContact;
+      bar.classList.toggle("is-on", on);
+      bar.setAttribute("aria-hidden", String(!on));
+      document.documentElement.classList.toggle("mcta-on", on); // the lead panel sits above the bar
+      links.forEach((a) => (a.tabIndex = on ? 0 : -1));
+    };
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; update(); }).observe(hero);
+    new IntersectionObserver(([e]) => { atContact = e.isIntersecting; update(); }, { rootMargin: "0px 0px -30% 0px" }).observe(contact);
+  }
+</script>

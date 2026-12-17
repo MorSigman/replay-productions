@@ -1,0 +1,22 @@
+---
+import Base from "./Base.astro";
+interface Props { title: string; description: string; heading: string; updated: string }
+const { title, description, heading, updated } = Astro.props;
+---
+<Base title={title} description={description} noindex>
+  <article class="legal wrap">
+    <h1>{heading}</h1>
+    <p class="legal__updated">עודכן לאחרונה: <span class="num">{updated}</span></p>
+    <slot />
+  </article>
+</Base>
+
+<style>
+  .legal { max-width: 46rem; padding-block: var(--s-8) var(--section); }
+  .legal h1 { font-size: clamp(3.2rem, 2rem + 4vw, 5.5rem); margin-block-end: var(--s-3); }
+  .legal__updated { color: var(--ink-2); margin-block-end: var(--s-7); }
+  .legal :global(h2) { font-family: var(--font-body); font-size: 1.3rem; font-weight: 600; line-height: 1.35; margin-block: var(--s-7) var(--s-3); }
+  .legal :global(p), .legal :global(li) { color: var(--ink-2); }
+  .legal :global(p + p) { margin-block-start: var(--s-3); }
+  .legal :global(ul) { padding-inline-start: var(--s-5); display: grid; gap: var(--s-2); }
+</style>

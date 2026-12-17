@@ -1,0 +1,314 @@
+{
+  "tool": "axe-core 4.13.0 via @axe-core/playwright 4.13.0, playwright 1.63.0, Chromium 1255",
+  "ranAt": "2026-12-16T17:48:48.241Z",
+  "results": [
+    {
+      "name": "desktop /",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 28,
+          "nodes": [
+            {
+              "target": "li[data-astro-cid-nen7h5rs=\"\"]:nth-child(1) > a[href$=\"/#work\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "li[data-astro-cid-nen7h5rs=\"\"]:nth-child(2) > a[href$=\"/#services\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "li[data-astro-cid-nen7h5rs=\"\"]:nth-child(3) > a[href$=\"/#live\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "li[data-astro-cid-nen7h5rs=\"\"]:nth-child(4) > a[href$=\"/#process\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            }
+          ]
+        }
+      ],
+      "passes": 49
+    },
+    {
+      "name": "desktop / after expand + empty submit",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 44,
+          "nodes": [
+            {
+              "target": "a[href$=\"/#work\"][data-astro-cid-nen7h5rs=\"\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "a[href$=\"/#services\"][data-astro-cid-nen7h5rs=\"\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "a[href$=\"/#live\"][data-astro-cid-nen7h5rs=\"\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "a[href$=\"/#process\"][data-astro-cid-nen7h5rs=\"\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            }
+          ]
+        }
+      ],
+      "passes": 49
+    },
+    {
+      "name": "desktop / video dialog open",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 44,
+          "nodes": [
+            {
+              "target": "a[href$=\"/#work\"][data-astro-cid-nen7h5rs=\"\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "a[href$=\"/#services\"][data-astro-cid-nen7h5rs=\"\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "a[href$=\"/#live\"][data-astro-cid-nen7h5rs=\"\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "a[href$=\"/#process\"][data-astro-cid-nen7h5rs=\"\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            }
+          ]
+        }
+      ],
+      "passes": 52
+    },
+    {
+      "name": "desktop /privacy",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 6,
+          "nodes": [
+            {
+              "target": "#nav-menu > li:nth-child(1) > a[href$=\"/#work\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "#nav-menu > li:nth-child(2) > a[href$=\"/#services\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "#nav-menu > li:nth-child(3) > a[href$=\"/#live\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "#nav-menu > li:nth-child(4) > a[href$=\"/#process\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            }
+          ]
+        }
+      ],
+      "passes": 42
+    },
+    {
+      "name": "desktop /accessibility",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 6,
+          "nodes": [
+            {
+              "target": "#nav-menu > li:nth-child(1) > a[href$=\"/#work\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "#nav-menu > li:nth-child(2) > a[href$=\"/#services\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "#nav-menu > li:nth-child(3) > a[href$=\"/#live\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "#nav-menu > li:nth-child(4) > a[href$=\"/#process\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            }
+          ]
+        }
+      ],
+      "passes": 41
+    },
+    {
+      "name": "desktop /404",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 6,
+          "nodes": [
+            {
+              "target": "#nav-menu > li:nth-child(1) > a[href$=\"/#work\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "#nav-menu > li:nth-child(2) > a[href$=\"/#services\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "#nav-menu > li:nth-child(3) > a[href$=\"/#live\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "#nav-menu > li:nth-child(4) > a[href$=\"/#process\"]",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"11.8pt (15.68px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            }
+          ]
+        }
+      ],
+      "passes": 40
+    },
+    {
+      "name": "mobile /",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 28,
+          "nodes": [
+            {
+              "target": ".mv__umd-tag",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"9.6pt (12.8px)\",\"fontWeight\":\"bold\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": ".mv__umd-title",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"9.6pt (12.8px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": ".mv__umd-meta",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"9.6pt (12.8px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "button[data-meta=\"0:21\"] > .mv__umd[data-astro-cid-ge2uvauf=\"\"] > bdi",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"7.9pt (10.56px)\",\"fontWeight\":\"normal\",\"messageKey\":\"imgNode\",\"expectedContrastRatio\":\"4.5:1\"}"
+            }
+          ]
+        }
+      ],
+      "passes": 50
+    },
+    {
+      "name": "mobile / after expand + empty submit",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 44,
+          "nodes": [
+            {
+              "target": ".mv__umd-tag",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"9.6pt (12.8px)\",\"fontWeight\":\"bold\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": ".mv__umd-title",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"9.6pt (12.8px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": ".mv__umd-meta",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"9.6pt (12.8px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": "button[data-meta=\"0:21\"] > .mv__umd[data-astro-cid-ge2uvauf=\"\"] > bdi",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"7.9pt (10.56px)\",\"fontWeight\":\"normal\",\"messageKey\":\"imgNode\",\"expectedContrastRatio\":\"4.5:1\"}"
+            }
+          ]
+        }
+      ],
+      "passes": 50
+    },
+    {
+      "name": "mobile / menu open",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 53,
+          "nodes": [
+            {
+              "target": ".hero__kicker",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"10.9pt (14.575px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgOverlap\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": ".hero__line[data-astro-cid-ge2uvauf=\"\"]:nth-child(2)",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"43.2pt (57.6px)\",\"fontWeight\":\"bold\",\"messageKey\":\"bgOverlap\",\"expectedContrastRatio\":\"3:1\"}"
+            },
+            {
+              "target": ".hero__line[data-astro-cid-ge2uvauf=\"\"]:nth-child(3)",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"43.2pt (57.6px)\",\"fontWeight\":\"bold\",\"messageKey\":\"bgOverlap\",\"expectedContrastRatio\":\"3:1\"}"
+            },
+            {
+              "target": ".hero__lead",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"13.0pt (17.365px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgOverlap\",\"expectedContrastRatio\":\"4.5:1\"}"
+            }
+          ]
+        }
+      ],
+      "passes": 50
+    },
+    {
+      "name": "mobile / video dialog open",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 45,
+          "nodes": [
+            {
+              "target": ".nav__toggle-label",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"12.8pt (17px)\",\"fontWeight\":\"normal\",\"messageKey\":\"elmPartiallyObscured\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": ".mv__umd-tag",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"9.6pt (12.8px)\",\"fontWeight\":\"bold\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": ".mv__umd-title",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"9.6pt (12.8px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            },
+            {
+              "target": ".mv__umd-meta",
+              "data": "{\"contrastRatio\":0,\"fontSize\":\"9.6pt (12.8px)\",\"fontWeight\":\"normal\",\"messageKey\":\"bgGradient\",\"expectedContrastRatio\":\"4.5:1\"}"
+            }
+          ]
+        }
+      ],
+      "passes": 53
+    },
+    {
+      "name": "mobile /privacy",
+      "violations": [],
+      "incomplete": [],
+      "passes": 43
+    },
+    {
+      "name": "mobile /accessibility",
+      "violations": [],
+      "incomplete": [],
+      "passes": 42
+    },
+    {
+      "name": "mobile /404",
+      "violations": [],
+      "incomplete": [],
+      "passes": 41
+    }
+  ]
+}

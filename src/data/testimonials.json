@@ -1,0 +1,5 @@
+{
+  "$comment": "המלצות לקוחות. רק המלצה אמיתית עם אישור בכתב של הממליץ לפרסום (approved: true, approvedAt). ריק = האזור לא מוצג באתר. לוגו של הארגון מגיע רק דרך clients.json.",
+  "$template": { "quote": "", "name": "", "role": "", "org": "", "approved": false, "approvedAt": "" },
+  "items": []
+}

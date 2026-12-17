@@ -1,0 +1,86 @@
+---
+import { u } from "../lib/url";
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Capabilities from "../components/Capabilities.astro";
+import Testimonials from "../components/Testimonials.astro";
+import Work from "../components/Work.astro";
+import Services from "../components/Services.astro";
+import Process from "../components/Process.astro";
+import About from "../components/About.astro";
+import Faq from "../components/Faq.astro";
+import Contact from "../components/Contact.astro";
+import MobileCta from "../components/MobileCta.astro";
+import VideoDialog from "../components/VideoDialog.astro";
+import LeadPopup from "../components/LeadPopup.astro";
+import site from "../data/site.json";
+import { faqs } from "../data/faq";
+import { items, multiview, img, isoDuration } from "../lib/work";
+
+const abs = (p: string) => (Astro.site ? new URL(u(p), Astro.site).href : u(p));
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    inLanguage: "he-IL",
+    ...(Astro.site && { url: Astro.site.href }),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: site.name,
+    ...(Astro.site && { url: Astro.site.href }),
+    logo: abs("/brand/replay-logo-transparent.png"),
+    image: abs("/og.jpg"),
+    founder: { "@type": "Person", name: site.owner, jobTitle: site.ownerRole },
+    sameAs: [site.vimeo],
+    knowsAbout: ["הפקות וידאו", "צילום כנסים", "צילום רב־מצלמתי", "שידור חי", "ניידת שידור", "צילום מופעים", "סרטי תדמית", "עריכת וידאו"],
+    ...(site.contact.phone && { telephone: site.contact.phone }),
+    ...(site.contact.email && { email: site.contact.email }),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "עבודות נבחרות",
+    itemListElement: items.filter((i) => i.uploaded).map((i, n) => ({
+      "@type": "ListItem",
+      position: n + 1,
+      item: {
+        "@type": "VideoObject",
+        name: i.title,
+        description: `${i.categoryLabel}: ${i.title}. הפקת וידאו של ${site.name}.`,
+        thumbnailUrl: abs(img(i.id, 960)),
+        uploadDate: i.uploaded,
+        duration: isoDuration(i.duration),
+        embedUrl: `https://player.vimeo.com/video/${i.id}`,
+        contentUrl: `https://vimeo.com/${i.id}`,
+      },
+    })),
+  },
+];
+---
+<Base
+  title="RE- PLAY הפקות צילום | וידאו ושידור חי לכנסים ואירועים"
+  description="RE- PLAY הפקות צילום: צילום רב־מצלמתי, שידור חי וניידת שידור לכנסים, ועידות, אירועי חברות ומופעים. צפו בעבודות ושלחו פרטי הפקה לקבלת הצעת מחיר."
+  jsonLd={jsonLd}
+>
+  <link slot="head" rel="preload" as="image" href={img(multiview[0].id, 960)} imagesrcset={`${img(multiview[0].id, 480)} 480w, ${img(multiview[0].id, 960)} 960w, ${img(multiview[0].id, 1600)} 1600w`} imagesizes="(min-width: 1100px) 50vw, 100vw" fetchpriority="high" />
+  <Hero />
+  <Work />
+  <Services />
+  <Capabilities />
+  <About />
+  <Testimonials />
+  <Process />
+  <Faq />
+  <Contact />
+  <MobileCta />
+  <VideoDialog />
+  <LeadPopup />
+</Base>

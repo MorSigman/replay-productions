@@ -1,0 +1,186 @@
+---
+import Brand from "./Brand.astro";
+import site from "../data/site.json";
+import { items, categories, img, srcset, formatDuration } from "../lib/work";
+// "נבחרות" shows the first 14 (2 featured 2x2 + 12 cards = 5 full rows of 4);
+// each category filter shows every work in that category, so nothing is hidden for good.
+const INITIAL = 14;
+const counts = Object.fromEntries(categories.map((c) => [c.key, items.filter((i) => i.category === c.key).length]));
+---
+<section id="work" class="work section" aria-labelledby="work-title">
+  <div class="wrap">
+    <header class="work__head">
+      <div>
+        <p class="script script--stage" aria-hidden="true" lang="en" dir="ltr">Selected Work</p>
+        <h2 id="work-title">עבודות נבחרות</h2>
+      </div>
+      <p class="work__intro">
+        מבחר מהארכיון של <Brand />: סיכומי כנסים, הופעות, אירועי חברות וסרטי תדמית. לחיצה על עבודה פותחת אותה כאן, עם סאונד.
+      </p>
+    </header>
+
+    <div class="filters" role="group" aria-label="סינון לפי סוג הפקה" data-filters>
+      <button type="button" class="filter" aria-pressed="true" data-filter="all">
+        נבחרות <span class="filter__count num">{Math.min(INITIAL, items.length)}</span>
+      </button>
+      {categories.map((c) => (
+        <button type="button" class="filter" aria-pressed="false" data-filter={c.key}>
+          {c.label} <span class="filter__count num">{counts[c.key]}</span>
+        </button>
+      ))}
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+
+    <ul class="grid" id="work-grid" role="list" data-grid>
+      {items.map((w, i) => (
+        <li class:list={["card", { "card--feature": w.featured }]} data-category={w.category} data-extra={i >= INITIAL ? "" : undefined} hidden={i >= INITIAL}>
+          <button
+            type="button"
+            class="card__btn"
+            data-video-open
+            data-id={w.id}
+            data-title={w.title}
+            data-vertical={String(w.vertical)}
+          >
+            <span class="card__media">
+              <img
+                src={img(w.id, w.featured ? 960 : 480)}
+                srcset={srcset(w.id)}
+                sizes={w.featured ? "(min-width: 900px) 66vw, 100vw" : "(min-width: 1200px) 25vw, (min-width: 700px) 33vw, 50vw"}
+                width={w.vertical ? 1080 : 1600}
+                height={w.vertical ? 1920 : 900}
+                alt=""
+                loading={i < 2 ? "eager" : "lazy"}
+                decoding="async"
+              />
+              <span class="card__play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+              </span>
+              <span class="card__dur num" aria-hidden="true">{formatDuration(w.duration)}</span>
+            </span>
+            <span class="card__text">
+              <span class="card__title" lang={/^[\x20-\x7E]+$/.test(w.title) ? "en" : undefined}>{w.title}</span>
+              <span class="card__meta">
+                {w.categoryLabel}<span aria-hidden="true">, </span><span class="num">{w.year}</span>
+                <span class="visually-hidden">, אורך {formatDuration(w.duration)}. הפעלת הסרטון</span>
+              </span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <div class="work__more">
+      <p>עוד עבודות, גם ישנות יותר, בערוץ ה־Vimeo של <Brand />.</p>
+      <a class="btn btn--on-dark btn--ghost" href={site.vimeo} target="_blank" rel="noopener">
+        לארכיון המלא ב־Vimeo
+        <span class="visually-hidden">(נפתח בלשונית חדשה)</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .work { background: var(--violet); color: var(--on-dark); }
+  .work__head {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end;
+    gap: var(--s-5) var(--s-8); margin-block-end: var(--s-7);
+  }
+  .work__intro { color: var(--on-dark-2); max-width: 46ch; font-size: var(--fs-lead); line-height: 1.6; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-block-end: var(--s-6); }
+  .filter {
+    display: inline-flex; align-items: center; gap: var(--s-2);
+    min-height: 44px; padding: 0 var(--s-4);
+    border: 1px solid rgb(243 241 246 / 0.28); border-radius: 999px;
+    background: transparent; color: var(--on-dark); font-weight: 500; font-size: 0.95rem;
+    transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease;
+  }
+  .filter__count { font-size: 0.78rem; opacity: 0.7; }
+  .filter[aria-pressed="true"] { background: var(--on-dark); color: var(--violet); border-color: var(--on-dark); }
+  @media (hover: hover) { .filter[aria-pressed="false"]:hover { border-color: var(--on-dark); } }
+
+  .grid {
+    display: grid; gap: clamp(1rem, 0.5rem + 1.4vw, 1.75rem) clamp(0.75rem, 0.4rem + 1vw, 1.25rem);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: dense;
+  }
+  .card--feature { grid-column: span 2; grid-row: span 2; }
+  .card[hidden] { display: none; }
+
+  .card__btn {
+    display: flex; flex-direction: column; gap: var(--s-3);
+    width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: start;
+  }
+  .card__media {
+    position: relative; display: block; overflow: hidden; border-radius: 6px; background: var(--violet-2);
+    aspect-ratio: 16 / 9;
+  }
+  .card--feature .card__media { aspect-ratio: auto; flex: 1; min-height: 0; }
+  .card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+  .card__play {
+    position: absolute; inset-inline-start: 0.75rem; bottom: 0.75rem;
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--signal); color: var(--on-signal);
+    transform: scale(0.86); opacity: 0;
+    transition: transform var(--t-med) var(--ease-out), opacity var(--t-med) ease;
+  }
+  .card--feature .card__play { width: 64px; height: 64px; opacity: 1; transform: none; }
+  .card__play svg { width: 45%; height: 45%; transform: translateX(2px); /* play glyphs stay LTR; optical centring */ }
+  .card__dur {
+    position: absolute; inset-inline-end: 0.6rem; bottom: 0.6rem;
+    background: rgb(0 0 0 / 0.72); color: #fff; font-size: var(--fs-tiny); font-weight: 600;
+    padding: 0.1rem 0.45rem; border-radius: 3px;
+  }
+  .card__text { display: grid; gap: 0.15rem; }
+  .card__title { font-weight: 600; line-height: 1.35; }
+  .card--feature .card__title { font-size: 1.35rem; }
+  .card__meta { color: var(--on-dark-2); font-size: var(--fs-small); }
+  @media (hover: hover) {
+    .card__btn:hover img { transform: scale(1.035); }
+    .card__btn:hover .card__play { opacity: 1; transform: none; }
+  }
+  .card__btn:focus-visible { outline: none; }
+  .card__btn:focus-visible .card__media { outline: 3px solid var(--signal); outline-offset: 3px; }
+  .card__btn:focus-visible .card__play { opacity: 1; transform: none; }
+
+  .work__more {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4);
+    margin-block-start: var(--s-8); padding-block-start: var(--s-6);
+    border-block-start: 1px solid rgb(243 241 246 / 0.18);
+    color: var(--on-dark-2);
+  }
+
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .work__head { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card__title { font-size: 0.95rem; }
+    .card--feature { grid-row: auto; }
+    .card--feature .card__media { aspect-ratio: 16 / 9; flex: none; }
+    .card--feature .card__title { font-size: 1.1rem; }
+    .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+    .filter { flex: none; }
+  }
+</style>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>("[data-filters]");
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-grid] > .card")];
+  const status = document.querySelector<HTMLElement>("[data-filter-status]");
+  let filter = "all";
+  const isOn = (c: HTMLElement) => (filter === "all" ? !c.hasAttribute("data-extra") : c.dataset.category === filter);
+  const render = () => cards.forEach((c) => { c.hidden = !isOn(c); });
+  wrap?.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-filter]");
+    if (!btn) return;
+    filter = btn.dataset.filter!;
+    wrap.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    const shown = cards.filter(isOn).length;
+    const apply = render;
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
+    if (doc.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) doc.startViewTransition(apply);
+    else apply();
+    if (status) status.textContent = `מוצגות ${shown} עבודות`;
+  });
+</script>

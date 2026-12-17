@@ -1,0 +1,13 @@
+{
+  "$comment": "רצועת הלקוחות וההפקות. להוספת לוגו: שמים את הקובץ הרשמי (גרסה לרקע כהה) ב-public/media/clients/ ומוסיפים רשומה ל-logos לפי $template. לוגו מוצג באתר רק כש-approved=true ויש source, approvedBy, approvedAt וקובץ קיים. הבנייה נעצרת אם רשומה מאושרת חסרה אחד מהם (scripts/check-clients.mjs). להסרה: מוחקים את הרשומה או מסמנים approved=false. תצוגת הדגמה מקומית עם לוגואים ניטרליים: npm run dev:logos. ראו docs/legal/logo-permissions.md.",
+  "$template": {
+    "name": "שם החברה כפי שיופיע ב-alt",
+    "relation": "client | production | partner",
+    "logo": "/media/clients/company.svg",
+    "approved": false,
+    "source": "קישור או תיאור של האישור בכתב",
+    "approvedBy": "מי אישר (שם ותפקיד)",
+    "approvedAt": "YYYY-MM-DD"
+  },
+  "logos": []
+}
