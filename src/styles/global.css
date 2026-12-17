@@ -8,6 +8,7 @@
   /* color */
   --paper: #eceef1;        /* page background, cool studio grey */
   --surface: #ffffff;      /* header, cards, form — the logo's own white */
+  --band: #dde2ea;         /* third light section background, so neighbouring sections never share a colour */
   --ink: #15161a;          /* text */
   --ink-2: #4d535d;        /* secondary text, 7.1:1 on paper */
   --line: #c9ced6;         /* rules and borders */
@@ -48,7 +49,7 @@
   /* space (8pt) */
   --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
   --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem; --s-10: 8rem;
-  --section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --section: clamp(3rem, 2rem + 3vw, 5.5rem);
   --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
   --max: 1360px;
 
@@ -69,6 +70,7 @@
 :root[data-theme="dark"] {
   --paper: #0c0910;
   --surface: #161119;
+  --band: #1e1726;
   --ink: #f4f1f6;          /* 17.7:1 */
   --ink-2: #bdb4c6;        /* 9.9:1 */
   --line: #2e2636;
@@ -105,8 +107,8 @@
   --ink-2: var(--ink); --line: var(--ink-2); --control-line: var(--ink);
   --signal-ink: #8a3205; --script: #8a3205; --on-dark-2: var(--on-dark); --stage-ink-2: #fff; --placeholder: var(--ink-2);
 }
-:root[data-contrast="high"][data-theme="dark"] { --paper: #000; --surface: #0b0b0b; --ink: #fff; --ink-2: #fff; --line: #bdb4c6; --signal-ink: #ffb27a; --violet: #000; }
-:root[data-contrast="high"]:not([data-theme="dark"]) { --paper: #fff; --ink: #000; }
+:root[data-contrast="high"][data-theme="dark"] { --paper: #000; --surface: #0b0b0b; --band: #000; --ink: #fff; --ink-2: #fff; --line: #bdb4c6; --signal-ink: #ffb27a; --violet: #000; }
+:root[data-contrast="high"]:not([data-theme="dark"]) { --paper: #fff; --band: #fff; --ink: #000; }
 :root[data-links="on"] a:not(.btn) { text-decoration: underline 2px !important; text-underline-offset: 0.2em; font-weight: 700; }
 :root[data-links="on"] a.btn { outline: 2px dashed currentColor; outline-offset: 3px; }
 /* "הפחתת אנימציות" (data-anim) and "עצירת וידאו ותוכן נע" (data-motion, also stops the hero video) */
@@ -167,7 +169,7 @@ h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; }
 }
 .brand-name { white-space: nowrap; }
 /* one section head for every main section: script line, Hebrew heading, intro, stacked on the same start edge */
-.section-head { max-width: 56rem; margin-block-end: var(--s-7); }
+.section-head { max-width: 56rem; margin-block-end: var(--s-6); }
 /* "מתאים ל" / "כולל:": one accent line of plain, comma-separated text (no chips, no bullets) */
 .fits { color: var(--signal-ink); font-weight: 600; line-height: 1.55; }
 .section-head__lead { margin-block-start: var(--s-4); max-width: 52ch; font-size: var(--fs-lead); line-height: 1.6; color: var(--ink-2); }

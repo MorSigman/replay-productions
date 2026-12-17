@@ -1,13 +1,12 @@
 ---
 import { u } from "../lib/url";
 import site from "../data/site.json";
-import { img } from "../lib/work";
 import Brand from "./Brand.astro";
 ---
 <section id="about" class="about section" aria-labelledby="about-title">
   <div class="wrap about__grid">
     <div class="about__media">
-      <img class="about__wide" src={img("1233974931", 960)} srcset={`${img("1233974931", 960)} 960w, ${img("1233974931", 1600)} 1600w`} sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="900" alt="דובר על במה בתאורה כחולה, מתוך סרטון של Re-Play הפקות צילום" loading="lazy" decoding="async" />
+      <img class="about__wide" src={u("/media/about/control-room-800.webp")} srcset={`${u("/media/about/control-room-800.webp")} 800w, ${u("/media/about/control-room-1200.webp")} 1200w`} sizes="(min-width: 900px) 45vw, 100vw" width="1200" height="750" alt="עמדת בימוי בכנס: מסכי מצלמות, מסך שידור חי ומיקסר וידאו (הדמיה)" loading="lazy" decoding="async" />
       <figure class="about__portrait">
         <img src={u("/media/people/hermon.webp")} width="300" height="300" alt={`${site.owner}, מייסד ${site.name}`} loading="lazy" decoding="async" />
         <figcaption><strong>{site.owner}</strong><br />{site.ownerRole}</figcaption>
@@ -30,6 +29,7 @@ import Brand from "./Brand.astro";
 </section>
 
 <style>
+  .about { background: var(--band); }
   .about__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: center; }
   .about__media { position: relative; padding-block-end: var(--s-8); }
   .about__wide { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-md); }

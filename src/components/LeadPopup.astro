@@ -134,22 +134,22 @@ const endpoint = site.form.endpoint;
 <script>
   import { track } from "../lib/track";
   const panel = document.querySelector<HTMLElement>("[data-lead-popup]");
-  const KEY = "replay:lead-popup"; // sessionStorage: set when the visitor closes it, then not shown again this visit
-  const seen = () => { try { return sessionStorage.getItem(KEY) === "1"; } catch { return true; } };
+  // owner decision 2026-12-17: shown 5 s after every page load; closing hides it until the next load
+  let closed = false;
 
   if (panel) {
-    const close = () => { panel.hidden = true; try { sessionStorage.setItem(KEY, "1"); } catch {} };
+    const close = () => { panel.hidden = true; closed = true; };
     panel.querySelector("[data-lead-close]")?.addEventListener("click", close);
     panel.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
-    if (!seen()) {
+    {
       // Never interrupt: a dialog (video) is open, the visitor is typing, or the contact form is on screen.
       let contactVisible = false;
       const contact = document.querySelector("#contact");
       if (contact) new IntersectionObserver(([e]) => (contactVisible = e.isIntersecting)).observe(contact);
       const busy = () => !!document.querySelector("dialog[open]") || contactVisible || !!document.activeElement?.closest("input, textarea, select");
       const show = () => {
-        if (seen()) return;
+        if (closed) return;
         if (busy()) { setTimeout(show, 4000); return; }
         panel.hidden = false; // no focus move: the visitor keeps their place
         track("lead_popup_open");

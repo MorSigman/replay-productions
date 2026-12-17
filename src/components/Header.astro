@@ -112,6 +112,15 @@ const links = [
   const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
   const menu = document.querySelector<HTMLElement>("[data-nav-menu]");
 
+  // the logo on the home page goes back to the very top (and clears any #section from the address)
+  const home = document.querySelector<HTMLAnchorElement>(".brand");
+  home?.addEventListener("click", (e) => {
+    if (home.pathname.replace(/\/$/, "") !== location.pathname.replace(/\/$/, "")) return;
+    e.preventDefault();
+    history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+
   const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 8);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });

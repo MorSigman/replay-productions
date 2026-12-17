@@ -239,11 +239,8 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
     const wantsVideo = () => wide && !saveData && !motionOff();
 
     let frame: HTMLIFrameElement | null = null;
-    // strong desktops also run the three side tiles as muted video
-    const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
-    const liveTiles = () => wantsVideo() && !paused && heroVisible && matchMedia("(min-width: 1100px)").matches
-      && (navigator.hardwareConcurrency ?? 0) >= 8 && (mem === undefined || mem >= 8)
-      && (!conn?.effectiveType || conn.effectiveType === "4g");
+    // only the PGM plays on its own; a small tile plays (muted, in place) only while the mouse rests on it
+    const liveTiles = () => wantsVideo() && !paused && heroVisible && matchMedia("(hover: hover) and (pointer: fine)").matches;
     const tileFrames = new Map<HTMLIFrameElement, HTMLElement>();
     let heroVisible = true;
     let paused = false;
@@ -292,14 +289,17 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
       tileFrames.set(f, cell);
       cell.prepend(f);
     }
-    const sideCells = () => sources.slice(0, 3).map((s) => s.parentElement as HTMLElement);
-    let tilesStarted = false;
-    function startTiles() {
-      if (tilesStarted || !liveTiles()) return;
-      tilesStarted = true;
-      sideCells().forEach((c, i) => window.setTimeout(() => { if (tilesStarted) startTile(c); }, 1200 * (i + 1)));
-    }
-    function stopTiles() { tilesStarted = false; sideCells().forEach(stopTile); }
+    const cells = () => sources.map((s) => s.parentElement as HTMLElement);
+    function stopTiles() { cells().forEach(stopTile); }
+    // hover: start after a short rest (so passing over the grid does not load players), stop on leave
+    cells().forEach((cell) => {
+      let t = 0;
+      cell.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse") return;
+        t = window.setTimeout(() => startTile(cell), 180);
+      });
+      cell.addEventListener("pointerleave", () => { window.clearTimeout(t); stopTile(cell); });
+    });
 
     function stopVideo() {
       frame?.remove(); frame = null;
@@ -322,7 +322,6 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
       } else if (data?.event === "play" && !frame.classList.contains("is-live")) {
         frame.classList.add("is-live");
         pause.hidden = false;
-        startTiles();
       }
     });
 
@@ -373,7 +372,6 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
       if (paused) { post("pause"); stopTiles(); }
       else if (frame) post("play");
       else loadVideo(current.id);
-      if (!paused && frame?.classList.contains("is-live")) startTiles();
     });
 
     // accessibility menu: "stop motion" removes the background video, turning it back on restores it
@@ -386,7 +384,6 @@ const en = (t: string) => (/^[\x20-\x7E]+$/.test(t) ? "en" : undefined);
     new IntersectionObserver(([en]) => {
       heroVisible = en.isIntersecting;
       if (!heroVisible) stopTiles();
-      else if (frame?.classList.contains("is-live")) startTiles();
     }).observe(root);
 
     if (wantsVideo()) {

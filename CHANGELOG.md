@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased: back to the roomy layout, works row, hover tiles, top on reload (2026-12-17)
+
+- The "every section fits one screen" change was undone at the owner's request (too crowded): services rows, process, capabilities, about, contact and section spacing are back to the previous version.
+- Kept: Work shows its videos in one sideways row (scroll-snap, arrows on larger screens) with the previous text spacing. Card `position: relative` keeps the visually-hidden text inside the scroller.
+- FAQ fills one screen below the header, centred, with normal type sizes.
+- Hero: only the PGM plays by itself. A small tile plays muted in place while the mouse rests on it and stops when the mouse leaves; a click still cuts it to the PGM, where it plays. The hardware-gated auto-playing side tiles were removed.
+- A page reload always starts at the top (no #section kept), and the logo on the home page scrolls back to the top.
+- Lead popup: shown 5 s after every page load; closing hides it until the next load (it had stayed hidden for the whole tab after one close).
+
+## Unreleased: tighter sections, a different background per section (2026-12-17)
+
+- Section padding cut from up to 144px to up to 88px per side (`--section`), section-head gap 48→32px.
+- New token `--band` (day #dde2ea, night #1e1726). Order: hero paper, work violet, services surface, capabilities stage, about band, process surface, FAQ band, contact paper, so neighbouring sections never share a colour. axe 0 in day/night × 1440/390.
+- About: the wide image is now an owner-supplied AI illustration of a control room (`public/media/about/control-room-*.webp`), cropped to drop an AI-drawn copy of the logo with a misspelt name; alt text says it is an illustration (הדמיה).
+
 ## Unreleased: no labels on info lines, stacked FAQ (2026-12-17)
 
 - Services and Process: the "מתאים ל:" and "כולל:" labels were removed; only the orange comma-separated line stays, right under each small title (Process moved it above the description).

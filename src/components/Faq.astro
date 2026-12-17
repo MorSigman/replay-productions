@@ -22,6 +22,9 @@ import { faqs } from "../data/faq";
 </section>
 
 <style>
+  .faq { background: var(--band); }
+  /* fills one screen below the header, centred; type keeps its normal size */
+  .faq { min-height: calc(100svh - var(--header-h)); display: flex; flex-direction: column; justify-content: center; }
   .faq__list { border-block-start: 2px solid var(--ink); max-width: 56rem; }
   .qa { border-block-end: 1px solid var(--line); }
   .qa__q {
