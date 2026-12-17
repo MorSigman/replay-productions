@@ -50,6 +50,6 @@ const phone = legal.accessibilityPhone || c.phone;
   <ul>
     <li>איש קשר לנגישות: {name}</li>
     <li>אימייל: {email ? <a href={`mailto:${email}`} dir="ltr">{email}</a> : <Todo what="אימייל לנגישות" />}</li>
-    <li>טלפון: {phone ? <a href={`tel:${phone}`}><span dir="ltr" class="num">{c.phoneDisplay || phone}</span></a> : <Todo what="טלפון לנגישות" />}</li>
+    <li>טלפון: {phone ? <a href={`tel:${phone}`}><span dir="ltr" class="num">{legal.accessibilityPhone || c.phoneDisplay || phone}</span></a> : <Todo what="טלפון לנגישות" />}</li>
   </ul>
 </Legal>
